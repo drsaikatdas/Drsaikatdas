@@ -154,11 +154,19 @@ const CONFIG = {
   chambers: {
     dl: {
       whatsapp: '8801791526158',
+      phone: '+8801791526158',
+      phoneDisplay: '01791-526158',
+      nameKey: 'chamber_dl_long',
+      hoursKey: 'chamber_dl_hours',
       // JS day: 0=Sun ... 5=Fri, 6=Sat | Doctors Lab: Fri 9-20, others 15-22
       hoursForDay: (day) => (day === 5 ? [9, 20] : [15, 22])
     },
     med: {
       whatsapp: '8801741852610',
+      phone: '+8801741852610',
+      phoneDisplay: '01741-852610',
+      nameKey: 'chamber_med_long',
+      hoursKey: 'chamber_med_hours',
       // Medico Jamalganj: Sunday only 14-19
       hoursForDay: (day) => (day === 0 ? [14, 19] : null)
     }
@@ -304,7 +312,7 @@ const I18N = {
     footer_addr: 'হাছন নগর, সুনামগঞ্জ সদর, সিলেট',
     rights: 'ডাঃ সৈকত দাস, সুনামগঞ্জ। সর্বস্বত্ব সংরক্ষিত।',
     disclaimer: 'এই ওয়েবসাইটের চেম্বার তথ্য পাবলিক listing অনুযায়ী — সময়সূচী পরিবর্তন হতে পারে, ফোন করে নিশ্চিত করুন। জরুরি চিকিৎসার জন্য সরাসরি নিকটস্থ হাসপাতালে যোগাযোগ করুন। এই সাইটের স্বাস্থ্য তথ্য সাধারণ সচেতনতার জন্য, চিকিৎসকের পরামর্শের বিকল্প নয়।',
-    mb1: 'সুনামগঞ্জ সিরিয়াল', mb2: 'জামালগঞ্জ সিরিয়াল', mb3: 'বার্তা পাঠান',
+    mb1: 'সুনামগঞ্জ সিরিয়াল', mb2: 'জামালগঞ্জ সিরিয়াল', mb3: 'সিরিয়াল নিন',
     /* dynamic / JS-only */
     status_open_until: 'এখন খোলা আছে — বন্ধ হবে {time}টায়',
     status_opens_today: 'এখন বন্ধ — আজ {time}টায় খুলবে',
@@ -507,7 +515,7 @@ const I18N = {
     footer_addr: 'Hasnanagar, Sunamganj Sadar, Sylhet',
     rights: 'Dr. Saikat Das, Sunamganj. All rights reserved.',
     disclaimer: 'Chamber information on this website is based on public listings — schedules may change, please confirm by phone. For emergency care, contact your nearest hospital directly. Health information here is for general awareness and is not a substitute for a doctor\'s advice.',
-    mb1: 'Sunamganj Serial', mb2: 'Jamalganj Serial', mb3: 'Send Message',
+    mb1: 'Sunamganj Serial', mb2: 'Jamalganj Serial', mb3: 'Book appointment',
     status_open_until: 'Open now — closes at {time}',
     status_opens_today: 'Closed now — opens today at {time}',
     status_opens_tomorrow: 'Closed now — opens tomorrow at {time}',
@@ -586,6 +594,10 @@ Object.assign(I18N.bn, {
   booking_whatsapp_opened: 'WhatsApp খুলেছে। এটি নিশ্চিতকৃত সিরিয়াল নয়—চেম্বারের উত্তর অপেক্ষা করুন।',
   call_dl_short: "ডক্টর'স ল্যাব: 01791-526158",
   call_med_short: 'মেডিকো ডিজিটাল: 01741-852610',
+  chamber_dl_hours: 'শনি–বৃহস্পতিবার: বিকাল ৩:০০ – রাত ১০:০০; শুক্রবার: সকাল ৯:০০ – রাত ৮:০০',
+  chamber_med_hours: 'প্রতি রবিবার: দুপুর ২:০০ – সন্ধ্যা ৭:০০; অন্যান্য দিন বন্ধ',
+  selected_chamber: 'নির্বাচিত চেম্বার',
+  selected_chamber_hint: 'চেম্বার বদলালে সময় ও WhatsApp নম্বর স্বয়ংক্রিয়ভাবে আপডেট হবে।',
   nav_open: 'মেনু খুলুন', nav_close: 'মেনু বন্ধ করুন'
 });
 Object.assign(I18N.en, {
@@ -599,6 +611,10 @@ Object.assign(I18N.en, {
   booking_whatsapp_opened: 'WhatsApp should open. This is not a confirmed appointment—wait for the chamber to reply.',
   call_dl_short: 'Doctors Lab: 01791-526158',
   call_med_short: 'Medico Digital: 01741-852610',
+  chamber_dl_hours: 'Sat–Thu: 3:00 PM – 10:00 PM; Friday: 9:00 AM – 8:00 PM',
+  chamber_med_hours: 'Every Sunday: 2:00 PM – 7:00 PM; closed on other days',
+  selected_chamber: 'Selected chamber',
+  selected_chamber_hint: 'The schedule and WhatsApp number update automatically when you change chambers.',
   nav_open: 'Open navigation menu', nav_close: 'Close navigation menu'
 });
 
@@ -868,6 +884,7 @@ function refreshDynamic() {
   refreshStatus();
   buildSlots();
   updateBookingCall();
+  updateChamberDetails();
   if (activeSymptom) renderSymptom(activeSymptom);
 }
 
@@ -919,10 +936,33 @@ const slotHint = $('#slotHint');
 function updateBookingCall() {
   const call = $('#bookingCall');
   if (!call || !chamberSelect) return;
-  const isMed = chamberSelect.value === 'med';
-  call.href = isMed ? 'tel:+8801741852610' : 'tel:+8801791526158';
+  const chamber = CONFIG.chambers[chamberSelect.value] || CONFIG.chambers.dl;
+  call.href = 'tel:' + chamber.phone;
   const label = call.querySelector('span');
-  if (label) label.textContent = t(isMed ? 'call_med_short' : 'call_dl_short');
+  if (label) label.textContent = t(chamberSelect.value === 'med' ? 'call_med_short' : 'call_dl_short');
+}
+
+function updateChamberDetails() {
+  const preview = $('#chamberPreview');
+  if (!preview || !chamberSelect) return;
+  const chamberId = CONFIG.chambers[chamberSelect.value] ? chamberSelect.value : 'dl';
+  const chamber = CONFIG.chambers[chamberId];
+  preview.setAttribute('data-chamber', chamberId);
+
+  const name = $('#chamberPreviewName');
+  const hours = $('#chamberPreviewHours');
+  if (name) name.textContent = t(chamber.nameKey);
+  if (hours) hours.textContent = t(chamber.hoursKey);
+
+  const call = $('#chamberPreviewCall');
+  if (call) call.href = 'tel:' + chamber.phone;
+  const phone = $('#chamberPreviewPhone');
+  if (phone) phone.textContent = chamber.phoneDisplay;
+
+  const whatsapp = $('#chamberPreviewWhatsapp');
+  if (whatsapp) whatsapp.href = 'https://wa.me/' + chamber.whatsapp;
+  const whatsappNumber = $('#chamberPreviewWhatsappNumber');
+  if (whatsappNumber) whatsappNumber.textContent = chamber.phoneDisplay;
 }
 
 function buildSlots() {
@@ -1023,11 +1063,16 @@ function showBookingStatus(url) {
 }
 
 if (form) {
+  const requestedChamber = new URLSearchParams(window.location.search).get('chamber');
+  if (chamberSelect && requestedChamber && CONFIG.chambers[requestedChamber]) {
+    chamberSelect.value = requestedChamber;
+  }
+
   const todayISO = localISODate(new Date());
   dateInput.min = todayISO;
   if (!dateInput.value) dateInput.value = todayISO;
 
-  const refreshChamber = () => { buildSlots(); updateBookingCall(); };
+  const refreshChamber = () => { buildSlots(); updateBookingCall(); updateChamberDetails(); };
   [chamberSelect, dateInput].forEach((el) => el.addEventListener('change', () => {
     refreshChamber();
     clearFieldError(dateInput, 'err-date');
@@ -1152,6 +1197,7 @@ $$('.faq-list details').forEach((d) => {
   refreshStatus();
   buildSlots();
   updateBookingCall();
+  updateChamberDetails();
   onScroll();
   setInterval(refreshStatus, 60000);
 })();

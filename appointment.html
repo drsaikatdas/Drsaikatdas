@@ -153,6 +153,18 @@ try {
               <option value="med" data-i18n="opt_med">মেডিকো ডিজিটাল, জামালগঞ্জ (শুধু রবিবার)</option>
             </select>
           </label>
+          <div class="sd-chamber-preview" id="chamberPreview" data-chamber="dl">
+            <div class="sd-chamber-preview-info" aria-live="polite" aria-atomic="true">
+              <span class="sd-chamber-preview-label" data-i18n="selected_chamber">নির্বাচিত চেম্বার</span>
+              <strong id="chamberPreviewName" data-bn="ডক্টর'স ল্যাব, সুনামগঞ্জ" data-en="Doctors Lab, Sunamganj">ডক্টর'স ল্যাব, সুনামগঞ্জ</strong>
+              <p id="chamberPreviewHours" data-bn="শনি–বৃহস্পতিবার: বিকাল ৩:০০ – রাত ১০:০০; শুক্রবার: সকাল ৯:০০ – রাত ৮:০০" data-en="Sat–Thu: 3:00 PM – 10:00 PM; Friday: 9:00 AM – 8:00 PM">শনি–বৃহস্পতিবার: বিকাল ৩:০০ – রাত ১০:০০; শুক্রবার: সকাল ৯:০০ – রাত ৮:০০</p>
+            </div>
+            <div class="sd-chamber-preview-actions">
+              <a id="chamberPreviewCall" href="tel:+8801791526158"><span data-bn="কল" data-en="Call">কল</span> <strong id="chamberPreviewPhone">01791-526158</strong></a>
+              <a id="chamberPreviewWhatsapp" href="https://wa.me/8801791526158" target="_blank" rel="noopener"><span>WhatsApp</span> <strong id="chamberPreviewWhatsappNumber">01791-526158</strong></a>
+            </div>
+            <p class="sd-chamber-preview-hint" data-i18n="selected_chamber_hint">চেম্বার বদলালে সময় ও WhatsApp নম্বর স্বয়ংক্রিয়ভাবে আপডেট হবে।</p>
+          </div>
           <div class="form-row">
             <label>
               <span data-i18n="f_date">পছন্দের তারিখ *</span>
@@ -229,7 +241,7 @@ try {
 <div class="mobile-bar" aria-label="দ্রুত কল">
   <a href="tel:+8801791526158">☎ <span data-i18n="mb1">সুনামগঞ্জ সিরিয়াল</span></a>
   <a href="tel:+8801741852610">☎ <span data-i18n="mb2">জামালগঞ্জ সিরিয়াল</span></a>
-  <a href="appointment.html" data-i18n="mb3">বার্তা পাঠান</a>
+  <a href="#bookingForm" data-i18n="mb3">সিরিয়াল নিন</a>
 </div>
 <button type="button" class="to-top" id="toTop" aria-label="উপরে যান">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

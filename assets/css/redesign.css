@@ -554,6 +554,20 @@ html[lang="bn"] .sd-booking-copy h2 { font-family: "Noto Serif Bengali", var(--s
 .sd-field-hint { color: var(--sd-muted); font-size: 11px; font-weight: 400; }
 .sd-slot-hint, .slot-hint { min-height: 20px; margin: -5px 0 0; color: var(--sd-teal-dark); font-size: 11px; font-weight: 700; }
 .sd-slot-hint.warn, .slot-hint.warn { color: var(--sd-danger); }
+.sd-chamber-preview {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px;
+  padding: 15px; border: 1px solid var(--sd-line-strong); border-radius: 14px;
+  background: var(--sd-mint); color: var(--sd-ink);
+}
+.sd-chamber-preview-info { min-width: 0; }
+.sd-chamber-preview-label { display: block; color: var(--sd-teal-dark); font-family: var(--sd-font-display); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.sd-chamber-preview-info strong { display: block; margin-top: 3px; color: var(--sd-heading); font-family: var(--sd-font-display); font-size: 14px; line-height: 1.45; }
+.sd-chamber-preview-info p { margin: 4px 0 0; color: var(--sd-muted); font-size: 12px; line-height: 1.6; }
+.sd-chamber-preview-actions { display: flex; flex-direction: column; gap: 7px; min-width: 184px; }
+.sd-chamber-preview-actions a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 7px 10px; border: 1px solid var(--sd-line-strong); border-radius: 9px; background: var(--sd-surface); color: var(--sd-blue); font-size: 11px; font-weight: 700; }
+.sd-chamber-preview-actions a:last-child { border-color: var(--sd-whatsapp); background: var(--sd-whatsapp); color: #fff; }
+.sd-chamber-preview-actions strong { color: inherit; font-family: var(--sd-font-display); font-size: 12px; white-space: nowrap; }
+.sd-chamber-preview-hint { grid-column: 1 / -1; margin: 0; color: var(--sd-muted); font-size: 10px; line-height: 1.5; }
 .sd-form-note { margin: -4px 0 0; color: var(--sd-muted); font-size: 11px; line-height: 1.6; text-align: center; }
 .sd-form-status { padding: 13px 15px; border: 1px solid #b9ddd0; border-radius: 9px; background: var(--sd-mint); color: var(--sd-teal-dark); font-size: 12px; line-height: 1.6; }
 .sd-form-status strong { display: block; margin-bottom: 3px; }
@@ -701,6 +715,8 @@ html[lang="bn"] .prose h2, html[lang="bn"] .prose h3, html[lang="bn"] .info-card
 .mobile-bar { background: var(--sd-navy-deep); }
 .mobile-bar a { background: #214b58; color: #fff; }
 .mobile-bar a:last-child { background: var(--sd-whatsapp); }
+.mobile-bar a[data-i18n="mb3"] { background: var(--sd-blue) !important; }
+[data-theme="dark"] .mobile-bar a[data-i18n="mb3"] { background: #246f96 !important; }
 .footer-grid-4 { display: grid; grid-template-columns: 1.3fr .8fr .8fr 1.1fr; gap: 30px; }
 .footer-bottom .disclaimer { color: #91adb6; }
 
@@ -789,6 +805,10 @@ html[lang="bn"] .prose h2, html[lang="bn"] .prose h3, html[lang="bn"] .info-card
   .sd-booking-grid { gap: 28px; }
   .sd-form { padding: 21px 17px; border-radius: 18px; }
   .sd-form-grid { grid-template-columns: 1fr; }
+  .sd-chamber-preview { grid-template-columns: 1fr; gap: 11px; padding: 13px; }
+  .sd-chamber-preview-actions { display: grid; grid-template-columns: 1fr 1fr; min-width: 0; }
+  .sd-chamber-preview-actions a { align-items: flex-start; flex-direction: column; gap: 2px; min-width: 0; min-height: 44px; }
+  .sd-chamber-preview-actions strong { font-size: 11px; }
   .sd-form-heading h3 { font-size: 21px; }
   .sd-article-toolbar { align-items: flex-start; flex-direction: column; gap: 10px; }
   .sd-search { width: 100%; }
@@ -846,6 +866,9 @@ html[lang="bn"] .prose h2, html[lang="bn"] .prose h3, html[lang="bn"] .info-card
   .sd-footer-grid, .footer-grid-4 { grid-template-columns: 1fr; }
   .sd-mobile-bar a, .mobile-bar a { font-size: 10px; gap: 4px; }
   .sd-mobile-bar .sd-icon, .mobile-bar .sd-icon { width: 15px; height: 15px; }
+}
+@media (max-width: 360px) {
+  .sd-chamber-preview-actions { grid-template-columns: 1fr; }
 }
 
 /* ---------- Visual polish: warm, editorial healthcare ---------- */
