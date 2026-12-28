@@ -1,20 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!--
-    নোট: ডোমেইন ঠিক হলে প্রতিটি URL-এর আগে আপনার আসল ডোমেইন বসান।
-    উদাহরণ: https://drsaikatdas.github.io/Drsaikatdas/index.html
-    আপাতত relative path হিসেবে রাখা হলো — GitHub Pages-এ merge-এর পর
-    absolute URL-এ বদলে নিলে search engine-এর জন্য ভালো হবে।
-  -->
-  <url><loc>index.html</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>about.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>services.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>chamber.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>appointment.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>health.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>articles.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>vaccine.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>contact.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>resources.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://drsaikatdas.github.io/Drsaikatdas/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://drsaikatdas.github.io/Drsaikatdas/about.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://drsaikatdas.github.io/Drsaikatdas/services.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://drsaikatdas.github.io/Drsaikatdas/chamber.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://drsaikatdas.github.io/Drsaikatdas/appointment.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://drsaikatdas.github.io/Drsaikatdas/health.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://drsaikatdas.github.io/Drsaikatdas/articles.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://drsaikatdas.github.io/Drsaikatdas/vaccine.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://drsaikatdas.github.io/Drsaikatdas/faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drsaikatdas.github.io/Drsaikatdas/contact.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drsaikatdas.github.io/Drsaikatdas/resources.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

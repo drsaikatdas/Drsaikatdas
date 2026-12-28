@@ -428,6 +428,34 @@ const I18N = {
   }
 };
 
+/* Additional strings for the redesigned booking and navigation experience. */
+Object.assign(I18N.bn, {
+  err_problem: 'অনুগ্রহ করে সমস্যার সংক্ষিপ্ত বিবরণ লিখুন (কমপক্ষে ৩ অক্ষর)।',
+  err_date_med: 'মেডিকো ডিজিটালে শুধু রবিবার রোগী দেখা হয় — একটি রবিবারের তারিখ বেছে নিন।',
+  err_slot_invalid: 'চেম্বারের সময়সূচী অনুযায়ী একটি সময় বেছে নিন।',
+  slot_pick_date: '— প্রথমে তারিখ বেছে নিন —',
+  wa_request_note: 'এটি সিরিয়ালের অনুরোধ। চেম্বার থেকে নিশ্চিতকরণ পাওয়ার পরই সময় চূড়ান্ত হবে।',
+  booking_request_ready: 'WhatsApp বার্তা প্রস্তুত। WhatsApp খুললে বার্তা পাঠিয়ে দিন এবং চেম্বারের উত্তর অপেক্ষা করুন।',
+  booking_open_whatsapp: 'WhatsApp আবার খুলুন',
+  booking_whatsapp_opened: 'WhatsApp খুলেছে। এটি নিশ্চিতকৃত সিরিয়াল নয়—চেম্বারের উত্তর অপেক্ষা করুন।',
+  call_dl_short: "ডক্টর'স ল্যাব: 01791-526158",
+  call_med_short: 'মেডিকো ডিজিটাল: 01741-852610',
+  nav_open: 'মেনু খুলুন', nav_close: 'মেনু বন্ধ করুন'
+});
+Object.assign(I18N.en, {
+  err_problem: 'Please enter a short description of the problem (at least 3 characters).',
+  err_date_med: 'Medico Digital sees patients on Sundays only — please choose a Sunday.',
+  err_slot_invalid: 'Please choose a time from the selected chamber schedule.',
+  slot_pick_date: '— choose a date first —',
+  wa_request_note: 'This is an appointment request. The time is final only after confirmation from the chamber.',
+  booking_request_ready: 'Your WhatsApp message is ready. Send it in WhatsApp and wait for the chamber to reply.',
+  booking_open_whatsapp: 'Open WhatsApp again',
+  booking_whatsapp_opened: 'WhatsApp should open. This is not a confirmed appointment—wait for the chamber to reply.',
+  call_dl_short: 'Doctors Lab: 01791-526158',
+  call_med_short: 'Medico Digital: 01741-852610',
+  nav_open: 'Open navigation menu', nav_close: 'Close navigation menu'
+});
+
 /* Fix a typo guard: ensure bn q3a is clean */
 I18N.bn.q3a = I18N.bn.q3a.replace('পর্যায়... ', '');
 
@@ -443,8 +471,11 @@ const SYMPTOMS = {
 };
 
 /* ---------------- State & helpers ---------------- */
-let LANG = localStorage.getItem('sd-lang') || 'bn';
-if (LANG !== 'bn' && LANG !== 'en') LANG = 'bn';
+let LANG = 'bn';
+try {
+  const savedLang = localStorage.getItem('sd-lang');
+  if (savedLang === 'en' || savedLang === 'bn') LANG = savedLang;
+} catch (e) {}
 
 const $ = (s, c) => (c || document).querySelector(s);
 const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
@@ -456,7 +487,9 @@ function toBnDigits(v) {
   return String(v).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
 }
 function fmtDigits(v) { return LANG === 'bn' ? toBnDigits(v) : String(v); }
-
+function normalizeDigits(v) {
+  return String(v).replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+}
 function bnPeriod(h) {
   if (h < 5) return 'রাত';
   if (h < 12) return 'সকাল';
@@ -472,9 +505,19 @@ function fmtTime(h, m) {
   return h12 + ':' + pad(m) + ' ' + (h < 12 ? 'AM' : 'PM');
 }
 function fmtRange(range) { return fmtTime(range[0]) + ' – ' + fmtTime(range[1]); }
+function localISODate(d) {
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+function parseLocalDate(str) {
+  const p = String(str || '').split('-').map(Number);
+  if (p.length !== 3 || p.some((n) => !Number.isFinite(n))) return new Date(NaN);
+  const date = new Date(p[0], p[1] - 1, p[2]);
+  return localISODate(date) === str ? date : new Date(NaN);
+}
 
 function chamberStatus(id, now) {
   const ch = CONFIG.chambers[id];
+  if (!ch) return { open: false, text: '' };
   const todayHours = ch.hoursForDay(now.getDay());
   const mins = now.getHours() * 60 + now.getMinutes();
   if (todayHours) {
@@ -483,7 +526,8 @@ function chamberStatus(id, now) {
     if (mins < o * 60) return { open: false, text: t('status_opens_today').replace('{time}', fmtTime(o)) };
   }
   for (let add = 1; add <= 7; add++) {
-    const d = new Date(now); d.setDate(d.getDate() + add);
+    const d = new Date(now);
+    d.setDate(d.getDate() + add);
     const hrs = ch.hoursForDay(d.getDay());
     if (hrs) {
       const key = add === 1 ? 'status_opens_tomorrow' : 'status_opens_day';
@@ -501,22 +545,28 @@ function toast(msg, isError) {
   el.classList.toggle('error', !!isError);
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 4200);
 }
 
 /* ---------------- Language ---------------- */
+function inlineTranslation(el, lang, suffix) {
+  const value = el.getAttribute('data-' + lang + (suffix || ''));
+  return value == null ? undefined : value;
+}
 function applyLanguage(lang) {
   LANG = lang === 'en' ? 'en' : 'bn';
-  localStorage.setItem('sd-lang', LANG);
-  document.documentElement.lang = LANG === 'bn' ? 'bn' : 'en';
-  $$('[data-i18n]').forEach((el) => {
+  try { localStorage.setItem('sd-lang', LANG); } catch (e) {}
+  document.documentElement.lang = LANG;
+  $$('[data-i18n], [data-bn][data-en]').forEach((el) => {
+    const inline = inlineTranslation(el, LANG);
     const key = el.getAttribute('data-i18n');
-    const val = (I18N[LANG] && I18N[LANG][key]) || I18N.bn[key];
+    const val = inline !== undefined ? inline : ((I18N[LANG] && I18N[LANG][key]) || I18N.bn[key]);
     if (val !== undefined) el.innerHTML = val;
   });
-  $$('[data-i18n-ph]').forEach((el) => {
+  $$('[data-i18n-ph], [data-bn-ph][data-en-ph]').forEach((el) => {
+    const inline = inlineTranslation(el, LANG, '-ph');
     const key = el.getAttribute('data-i18n-ph');
-    const val = (I18N[LANG] && I18N[LANG][key]) || I18N.bn[key];
+    const val = inline !== undefined ? inline : ((I18N[LANG] && I18N[LANG][key]) || I18N.bn[key]);
     if (val !== undefined) el.setAttribute('placeholder', val);
   });
   const langBtn = $('#langToggle');
@@ -524,76 +574,91 @@ function applyLanguage(lang) {
     langBtn.textContent = LANG === 'bn' ? 'EN' : 'বাংলা';
     langBtn.setAttribute('aria-label', LANG === 'bn' ? 'Switch language to English' : 'ভাষা বাংলায় বদলান');
   }
+  if (navToggle && mainNav) {
+    navToggle.setAttribute('aria-label', mainNav.classList.contains('open') ? t('nav_close') : t('nav_open'));
+  }
   $$('.counter').forEach((el) => { el.textContent = fmtDigits(el.getAttribute('data-count')); });
   updateShareLink();
   refreshDynamic();
+  document.dispatchEvent(new CustomEvent('sd:languagechange', { detail: { lang: LANG } }));
 }
 
 const langToggle = $('#langToggle');
-if (langToggle) {
-  langToggle.addEventListener('click', () => applyLanguage(LANG === 'bn' ? 'en' : 'bn'));
-}
+if (langToggle) langToggle.addEventListener('click', () => applyLanguage(LANG === 'bn' ? 'en' : 'bn'));
 
 /* ---------------- Theme ---------------- */
 const themeToggle = $('#themeToggle');
 function setTheme(mode) {
-  document.documentElement.dataset.theme = mode;
-  try { localStorage.setItem('sd-theme', mode); } catch (e) {}
-  if (themeToggle) themeToggle.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  const next = mode === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('sd-theme', next); } catch (e) {}
+  if (themeToggle) themeToggle.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  const themeMeta = $('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#0d222b' : '#123b49');
 }
 if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    const cur = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    setTheme(cur);
-  });
+  themeToggle.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 }
 
-/* ---------------- Mobile nav ---------------- */
+/* ---------------- Mobile navigation ---------------- */
 const navToggle = $('#navToggle');
 const mainNav = $('#mainNav');
+function setNav(open, returnFocus) {
+  if (!navToggle || !mainNav) return;
+  mainNav.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  navToggle.setAttribute('aria-label', open ? t('nav_close') : t('nav_open'));
+  const icon = navToggle.querySelector('span');
+  if (icon) icon.textContent = open ? '✕' : '☰';
+  else navToggle.textContent = open ? '✕' : '☰';
+  if (!open && returnFocus) navToggle.focus();
+}
 if (navToggle && mainNav) {
-  navToggle.addEventListener('click', () => {
-    const open = mainNav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    navToggle.textContent = open ? '✕' : '☰';
+  navToggle.addEventListener('click', () => setNav(!mainNav.classList.contains('open')));
+  mainNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setNav(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mainNav.classList.contains('open')) setNav(false, true);
   });
-  mainNav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      mainNav.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.textContent = '☰';
-    });
+  document.addEventListener('click', (event) => {
+    if (mainNav.classList.contains('open') && !mainNav.contains(event.target) && !navToggle.contains(event.target)) setNav(false);
   });
+  window.addEventListener('resize', () => { if (window.innerWidth > 760) setNav(false); });
 }
 
 /* ---------------- Header / progress / to-top ---------------- */
-const headerEl = $('.header');
+const headerEl = $('.header') || $('.sd-header');
 const progressEl = $('#scrollProgress');
 const toTopBtn = $('#toTop');
+let scrollTicking = false;
 function onScroll() {
   const y = window.scrollY || 0;
   if (headerEl) headerEl.classList.toggle('scrolled', y > 8);
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  if (progressEl) progressEl.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+  if (progressEl) progressEl.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
   if (toTopBtn) toTopBtn.classList.toggle('show', y > 600);
+  scrollTicking = false;
 }
-window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScroll); }
+}, { passive: true });
 if (toTopBtn) toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-/* Active nav link */
-const navSections = ['home', 'about', 'services', 'chamber', 'tips', 'faq'];
+/* Active section navigation */
 if ('IntersectionObserver' in window) {
+  const navLinks = $$('#mainNav a[href^="#"]');
   const navObs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        $$('#mainNav a').forEach((a) => a.classList.toggle('active-nav', a.getAttribute('href') === '#' + entry.target.id));
-      }
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((a) => a.classList.toggle('active-nav', a.getAttribute('href') === '#' + entry.target.id));
     });
   }, { rootMargin: '-35% 0px -55% 0px' });
-  navSections.forEach((id) => { const s = document.getElementById(id); if (s) navObs.observe(s); });
+  navLinks.forEach((link) => {
+    const section = document.getElementById(link.getAttribute('href').slice(1));
+    if (section) navObs.observe(section);
+  });
 }
 
-/* ---------------- Reveal on scroll ---------------- */
+/* Reveal is intentionally subtle; content remains visible without JS. */
 const revealEls = $$('.reveal');
 if ('IntersectionObserver' in window && revealEls.length) {
   const revealObs = new IntersectionObserver((entries) => {
@@ -602,20 +667,17 @@ if ('IntersectionObserver' in window && revealEls.length) {
     });
   }, { threshold: 0.08 });
   revealEls.forEach((el) => revealObs.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add('visible'));
-}
+} else revealEls.forEach((el) => el.classList.add('visible'));
 
-/* ---------------- Counters ---------------- */
+/* ---------------- Counters (legacy homepage) ---------------- */
 function animateCounter(el) {
   const target = Number(el.getAttribute('data-count')) || 0;
-  const dur = 1100; const start = performance.now();
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) { el.textContent = fmtDigits(target); return; }
+  const start = performance.now();
   function step(nowT) {
-    const p = Math.min((nowT - start) / dur, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = fmtDigits(Math.round(target * eased));
+    const p = Math.min((nowT - start) / 900, 1);
+    el.textContent = fmtDigits(Math.round(target * (1 - Math.pow(1 - p, 3))));
     if (p < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
@@ -628,17 +690,14 @@ if ('IntersectionObserver' in window && counters.length) {
     });
   }, { threshold: 0.4 });
   counters.forEach((el) => cObs.observe(el));
-} else {
-  counters.forEach((el) => { el.textContent = fmtDigits(el.getAttribute('data-count')); });
-}
+} else counters.forEach((el) => { el.textContent = fmtDigits(el.getAttribute('data-count')); });
 
 /* ---------------- Live chamber status + clock ---------------- */
 function refreshStatus() {
   const now = new Date();
-  // Hero pill mirrors Doctors Lab (main chamber)
   const dl = chamberStatus('dl', now);
   const heroText = $('#heroStatusText');
-  const heroDot = $('#heroStatus .live-dot');
+  const heroDot = $('#heroStatus .sd-status-dot') || $('#heroStatus .live-dot');
   if (heroText) heroText.textContent = dl.text;
   if (heroDot) { heroDot.classList.toggle('open', dl.open); heroDot.classList.toggle('closed', !dl.open); }
 
@@ -654,7 +713,6 @@ function refreshStatus() {
         : t('today_closed').replace('{day}', dayName(now));
     }
   });
-
   const clock = $('#liveClock');
   if (clock) clock.textContent = '🕐 ' + t('clock_now').replace('{day}', dayName(now)).replace('{time}', fmtTime(now.getHours(), now.getMinutes()));
 }
@@ -662,11 +720,16 @@ function refreshStatus() {
 function refreshDynamic() {
   refreshStatus();
   buildSlots();
+  updateBookingCall();
   if (activeSymptom) renderSymptom(activeSymptom);
 }
 
 /* ---------------- Symptom helper ---------------- */
 let activeSymptom = null;
+function symptomTitle(value) {
+  // Remove the legacy leading emoji while retaining the authored title.
+  return String(value).replace(/^[^\p{L}\p{N}]+\s*/u, '');
+}
 function renderSymptom(id) {
   const wrap = $('#symDetail');
   if (!wrap || !SYMPTOMS[id]) return;
@@ -674,21 +737,28 @@ function renderSymptom(id) {
   const c = LANG === 'bn' ? s.bn : s.en;
   wrap.classList.toggle('urgent', !!s.urgent);
   wrap.innerHTML =
-    '<h3>' + c.t + '</h3>' +
+    '<h3>' + symptomTitle(c.t) + '</h3>' +
     '<span class="sym-urgency">' + (s.urgent ? t('sym_urgent') : t('sym_normal')) + '</span>' +
     '<p>' + c.d + '</p>' +
-    '<div class="hero-actions" style="margin:0">' +
-      '<a class="btn btn-primary" href="#appointment">' + t('sym_book') + ' →</a>' +
-      '<a class="btn btn-outline" href="tel:+8801791526158">☎ ' + t('sym_call') + '</a>' +
+    '<div class="sd-hero-actions">' +
+      '<a class="btn btn-primary" href="#booking">' + t('sym_book') + ' →</a>' +
+      '<a class="btn btn-secondary" href="tel:+8801791526158">☎ ' + t('sym_call') + '</a>' +
     '</div>';
 }
-$$('.sym-chip').forEach((chip) => {
+$$('.sym-chip').forEach((chip, index, chips) => {
   chip.addEventListener('click', () => {
-    $$('.sym-chip').forEach((c) => { c.classList.remove('active'); c.setAttribute('aria-selected', 'false'); });
+    chips.forEach((c) => { c.classList.remove('active'); c.setAttribute('aria-selected', 'false'); c.tabIndex = -1; });
     chip.classList.add('active');
     chip.setAttribute('aria-selected', 'true');
+    chip.tabIndex = 0;
     activeSymptom = chip.getAttribute('data-symptom');
     renderSymptom(activeSymptom);
+  });
+  chip.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const next = event.key === 'ArrowRight' ? (index + 1) % chips.length : (index - 1 + chips.length) % chips.length;
+    chips[next].focus(); chips[next].click();
   });
 });
 
@@ -699,64 +769,79 @@ const dateInput = $('#visitDate');
 const slotSelect = $('#slotSelect');
 const slotHint = $('#slotHint');
 
-function localISODate(d) {
-  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-}
-function parseLocalDate(str) {
-  const p = str.split('-').map(Number);
-  return new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+function updateBookingCall() {
+  const call = $('#bookingCall');
+  if (!call || !chamberSelect) return;
+  const isMed = chamberSelect.value === 'med';
+  call.href = isMed ? 'tel:+8801741852610' : 'tel:+8801791526158';
+  const label = call.querySelector('span');
+  if (label) label.textContent = t(isMed ? 'call_med_short' : 'call_dl_short');
 }
 
 function buildSlots() {
   if (!slotSelect || !chamberSelect || !dateInput) return;
   const chamberId = chamberSelect.value;
   const dateStr = dateInput.value;
+  const previous = slotSelect.value;
   slotSelect.innerHTML = '';
   const placeholder = document.createElement('option');
   placeholder.value = '';
-  placeholder.textContent = t('slot_pick');
+  placeholder.textContent = dateStr ? t('slot_pick') : t('slot_pick_date');
   slotSelect.appendChild(placeholder);
+  slotSelect.disabled = false;
+  slotSelect.removeAttribute('data-available');
+  if (slotHint) { slotHint.textContent = ''; slotHint.classList.remove('warn'); }
+  if (!dateStr) return;
 
-  if (!dateStr) { if (slotHint) slotHint.textContent = ''; return; }
   const date = parseLocalDate(dateStr);
-  const hours = CONFIG.chambers[chamberId].hoursForDay(date.getDay());
-
+  if (Number.isNaN(date.getTime())) {
+    if (slotHint) { slotHint.textContent = t('err_date'); slotHint.classList.add('warn'); }
+    slotSelect.disabled = true;
+    return;
+  }
+  const hours = CONFIG.chambers[chamberId] && CONFIG.chambers[chamberId].hoursForDay(date.getDay());
   if (!hours) {
     if (slotHint) { slotHint.textContent = t('slot_hint_med_closed'); slotHint.classList.add('warn'); }
+    slotSelect.disabled = true;
     return;
   }
 
   const now = new Date();
   const isToday = localISODate(date) === localISODate(now);
   let count = 0;
+  const available = [];
   for (let mins = hours[0] * 60; mins < hours[1] * 60; mins += 30) {
     if (isToday) {
-      const slotDate = new Date(date); slotDate.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
+      const slotDate = new Date(date);
+      slotDate.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
       if (slotDate <= now) continue;
     }
+    const value = pad(Math.floor(mins / 60)) + ':' + pad(mins % 60);
+    available.push(value);
     const opt = document.createElement('option');
-    opt.value = pad(Math.floor(mins / 60)) + ':' + pad(mins % 60);
+    opt.value = value;
     opt.textContent = fmtTime(Math.floor(mins / 60), mins % 60);
     slotSelect.appendChild(opt);
     count++;
   }
-
-  if (slotHint) {
-    slotHint.classList.remove('warn');
-    if (count === 0) {
-      slotHint.textContent = t('slot_hint_none');
-      slotHint.classList.add('warn');
-    } else {
-      const key = chamberId === 'med' ? 'slot_hint_med_ok' : 'slot_hint_dl';
-      slotHint.textContent = t(key).replace('{day}', dayName(date)).replace('{range}', fmtRange(hours));
-    }
+  slotSelect.setAttribute('data-available', available.join(','));
+  if (available.includes(previous)) slotSelect.value = previous;
+  if (count === 0) {
+    slotSelect.disabled = true;
+    if (slotHint) { slotHint.textContent = t('slot_hint_none'); slotHint.classList.add('warn'); }
+  } else if (slotHint) {
+    const key = chamberId === 'med' ? 'slot_hint_med_ok' : 'slot_hint_dl';
+    slotHint.textContent = t(key).replace('{day}', dayName(date)).replace('{range}', fmtRange(hours));
   }
 }
 
 function setFieldError(inputId, errId, msgKey) {
   const input = document.getElementById(inputId);
   const err = document.getElementById(errId);
-  if (input) input.classList.toggle('invalid', !!msgKey);
+  if (input) {
+    input.classList.toggle('invalid', !!msgKey);
+    input.setAttribute('aria-invalid', msgKey ? 'true' : 'false');
+  }
   if (err) {
     err.hidden = !msgKey;
     err.textContent = msgKey ? t(msgKey) : '';
@@ -764,27 +849,47 @@ function setFieldError(inputId, errId, msgKey) {
   return !msgKey;
 }
 
+function clearFieldError(input, errId) {
+  if (!input) return;
+  input.classList.remove('invalid');
+  input.setAttribute('aria-invalid', 'false');
+  const err = document.getElementById(errId);
+  if (err) { err.hidden = true; err.textContent = ''; }
+}
+
+function showBookingStatus(url) {
+  const status = $('#bookingStatus');
+  if (!status) { toast(t('booking_whatsapp_opened')); return; }
+  status.hidden = false;
+  status.classList.remove('error');
+  status.innerHTML = '';
+  const strong = document.createElement('strong');
+  strong.textContent = t('booking_request_ready');
+  const note = document.createElement('span');
+  note.textContent = ' ' + t('wa_request_note') + ' ';
+  const fallback = document.createElement('a');
+  fallback.href = url;
+  fallback.target = '_blank';
+  fallback.rel = 'noopener noreferrer';
+  fallback.textContent = t('booking_open_whatsapp');
+  status.append(strong, note, fallback);
+}
+
 if (form) {
-  // Default date = today, min = today
   const todayISO = localISODate(new Date());
   dateInput.min = todayISO;
-  dateInput.value = todayISO;
+  if (!dateInput.value) dateInput.value = todayISO;
 
-  [chamberSelect, dateInput].forEach((el) => {
-    el.addEventListener('change', () => {
-      buildSlots();
-      setFieldError('visitDate', 'err-date', null);
-      setFieldError('slotSelect', 'err-slot', null);
-    });
-  });
-  slotSelect.addEventListener('change', () => setFieldError('slotSelect', 'err-slot', null));
-  [['patientName', 'err-name'], ['patientAge', 'err-age'], ['guardianPhone', 'err-phone']].forEach(([id, errId]) => {
+  const refreshChamber = () => { buildSlots(); updateBookingCall(); };
+  [chamberSelect, dateInput].forEach((el) => el.addEventListener('change', () => {
+    refreshChamber();
+    clearFieldError(dateInput, 'err-date');
+    clearFieldError(slotSelect, 'err-slot');
+  }));
+  slotSelect.addEventListener('change', () => clearFieldError(slotSelect, 'err-slot'));
+  [['patientName', 'err-name'], ['patientAge', 'err-age'], ['guardianPhone', 'err-phone'], ['problemText', 'err-problem']].forEach(([id, errId]) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener('input', () => {
-      el.classList.remove('invalid');
-      const err = document.getElementById(errId);
-      if (err) err.hidden = true;
-    });
+    if (el) el.addEventListener('input', () => clearFieldError(el, errId));
   });
 
   form.addEventListener('submit', (event) => {
@@ -796,7 +901,7 @@ if (form) {
     const dateStr = dateInput.value;
     const slot = slotSelect.value;
     const problem = $('#problemText').value.trim();
-
+    const today = localISODate(new Date());
     let ok = true;
     let firstBad = null;
     const check = (good, inputId, errId, key) => {
@@ -805,12 +910,18 @@ if (form) {
     };
 
     check(name.length >= 2, 'patientName', 'err-name', 'err_name');
-    check(age.length >= 1, 'patientAge', 'err-age', 'err_age');
-    const phoneClean = phoneRaw.replace(/[\s-]/g, '');
-    check(/^(\+880|00880|0)1[3-9]\d{8}$/.test(phoneClean), 'guardianPhone', 'err-phone', 'err_phone');
-    const dateOk = !!dateStr && dateStr >= todayISO;
+    check(age.length >= 1 && age.length <= 80, 'patientAge', 'err-age', 'err_age');
+    const phoneClean = normalizeDigits(phoneRaw).replace(/[\s\-()]/g, '');
+    check(/^(?:\+880|00880|0)1[3-9]\d{8}$/.test(phoneClean), 'guardianPhone', 'err-phone', 'err_phone');
+    const date = parseLocalDate(dateStr);
+    const dateOk = !!dateStr && !Number.isNaN(date.getTime()) && dateStr >= today;
     check(dateOk, 'visitDate', 'err-date', 'err_date');
-    check(!!slot, 'slotSelect', 'err-slot', 'err_slot');
+    if (dateOk && chamberId === 'med' && date.getDay() !== 0) {
+      check(false, 'visitDate', 'err-date', 'err_date_med');
+    }
+    const available = (slotSelect.getAttribute('data-available') || '').split(',').filter(Boolean);
+    check(!!slot && available.includes(slot) && !slotSelect.disabled, 'slotSelect', 'err-slot', 'err_slot_invalid');
+    check(problem.length >= 3 && problem.length <= 300, 'problemText', 'err-problem', 'err_problem');
 
     if (!ok) {
       toast(t('toast_fix'), true);
@@ -818,14 +929,12 @@ if (form) {
       return;
     }
 
-    const date = parseLocalDate(dateStr);
     const dateLabel = date.toLocaleDateString(LANG === 'bn' ? 'bn-BD' : 'en-GB', {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     });
     const [sh, sm] = slot.split(':').map(Number);
     const slotLabel = fmtTime(sh, sm);
     const chamberName = chamberId === 'med' ? t('chamber_med_long') : t('chamber_dl_long');
-
     const lines = [
       t('wa_greeting'), '',
       t('wa_name') + ': ' + name,
@@ -833,21 +942,28 @@ if (form) {
       t('wa_phone') + ': ' + phoneRaw,
       t('wa_chamber') + ': ' + chamberName,
       t('wa_date') + ': ' + dateLabel,
-      t('wa_time') + ': ' + slotLabel
+      t('wa_time') + ': ' + slotLabel,
+      t('wa_problem') + ': ' + problem,
+      '', t('wa_request_note')
     ];
-    if (problem) lines.push(t('wa_problem') + ': ' + problem);
-
     const number = CONFIG.chambers[chamberId].whatsapp;
-    window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    const url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(lines.join('\n'));
+    showBookingStatus(url);
+    // A user-initiated link click avoids popup-blocker surprises and keeps a fallback visible.
+    const whatsappLink = document.createElement('a');
+    whatsappLink.href = url;
+    whatsappLink.target = '_blank';
+    whatsappLink.rel = 'noopener noreferrer';
+    document.body.appendChild(whatsappLink);
+    whatsappLink.click();
+    whatsappLink.remove();
   });
 }
 
 /* ---------------- Share / copy ---------------- */
 function updateShareLink() {
   const waBtn = $('#waShareBtn');
-  if (waBtn) {
-    waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(t('share_text') + ' ' + location.href);
-  }
+  if (waBtn) waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(t('share_text') + ' ' + location.href);
 }
 function copyLink() {
   const done = () => toast(t('toast_copied'));
@@ -863,37 +979,32 @@ function copyLink() {
   }
 }
 const shareBtn = $('#shareBtn');
-if (shareBtn) {
-  shareBtn.addEventListener('click', () => {
-    const data = { title: document.title, text: t('share_text'), url: location.href };
-    if (navigator.share) {
-      navigator.share(data).catch(() => {});
-    } else {
-      copyLink();
-    }
-  });
-}
+if (shareBtn) shareBtn.addEventListener('click', () => {
+  const data = { title: document.title, text: t('share_text'), url: location.href };
+  if (navigator.share) navigator.share(data).catch(() => {});
+  else copyLink();
+});
 const copyBtn = $('#copyBtn');
 if (copyBtn) copyBtn.addEventListener('click', copyLink);
 
-/* ---------------- FAQ: close others ---------------- */
+/* ---------------- FAQ: one open item at a time ---------------- */
 $$('.faq-list details').forEach((d) => {
-  d.addEventListener('click', () => {
-    if (!d.open) {
-      $$('.faq-list details').forEach((o) => { if (o !== d) o.removeAttribute('open'); });
-    }
+  d.addEventListener('toggle', () => {
+    if (d.open) $$('.faq-list details').forEach((other) => { if (other !== d) other.removeAttribute('open'); });
   });
 });
 
 /* ---------------- Init ---------------- */
 (function init() {
-  const storedTheme = localStorage.getItem('sd-theme');
-  setTheme(storedTheme === 'dark' ? 'dark' : 'light');
+  let storedTheme = 'light';
+  try { storedTheme = localStorage.getItem('sd-theme') || 'light'; } catch (e) {}
+  setTheme(storedTheme);
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = fmtDigits(new Date().getFullYear());
   applyLanguage(LANG);
   refreshStatus();
   buildSlots();
+  updateBookingCall();
   onScroll();
   setInterval(refreshStatus, 60000);
 })();
