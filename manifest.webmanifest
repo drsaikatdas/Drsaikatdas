@@ -1,0 +1,19 @@
+{
+  "name": "ডাঃ সৈকত দাস — Dr. Saikat Das",
+  "short_name": "Dr Saikat Das",
+  "description": "নবজাতক ও শিশুরোগ চিকিৎসক, সুনামগঞ্জ — চেম্বার, সময়সূচী ও সিরিয়াল",
+  "lang": "bn",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07332f",
+  "theme_color": "#0a4a44",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
