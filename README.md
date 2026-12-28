@@ -85,7 +85,10 @@ Static site (HTML + CSS + JavaScript) — GitHub Pages-এ সরাসরি de
 - [ ] দুই চেম্বারের বর্তমান সময় ও visit fee
 - [ ] BMDC Reg. No. 81395 — BMDC portal-এ যাচাই
 - [ ] ব্যক্তিগত মোবাইল (01726-701012) সাইটে **ইচ্ছাকৃতভাবে দেওয়া হয়নি** — দিতে চাইলে নিশ্চিত হয়ে যোগ করুন
-- [x] প্রোফাইলের আসল ছবি — স্যারের Facebook থেকে পাওয়া `doctor.jpg` যোগ করা হয়েছে
+- [x] প্রোফাইলের আসল ছবি — `doctor.jpg` যোগ করা হয়েছে (ব্যবহারের অনুমতি আলাদা যাচাই প্রয়োজন)
+- [ ] প্রোফাইলের ছবি ও Facebook profile ব্যবহারের permission confirm করা
+
+> **বর্তমান local QA report:** [VERIFICATION-QA.md](VERIFICATION-QA.md) — completed browser checks এবং বাকি real-world verification items রেকর্ড আছে।
 
 ## 💻 Local-এ দেখা
 
