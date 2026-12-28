@@ -622,7 +622,7 @@ if (navToggle && mainNav) {
   document.addEventListener('click', (event) => {
     if (mainNav.classList.contains('open') && !mainNav.contains(event.target) && !navToggle.contains(event.target)) setNav(false);
   });
-  window.addEventListener('resize', () => { if (window.innerWidth > 760) setNav(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 1024) setNav(false); });
 }
 
 /* ---------------- Header / progress / to-top ---------------- */
