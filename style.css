@@ -188,7 +188,27 @@ a:hover { text-decoration: underline; }
   border-radius: 50%; background: var(--amber); display: grid; place-items: center;
   border: 3px solid var(--surface);
 }
-.doctor-photo { width: 150px; height: 150px; object-fit: cover; object-position: center 18%; border-radius: 50%; margin: 2px auto 16px; display: block; border: 5px solid var(--teal-100); box-shadow: 0 12px 28px rgba(7,51,47,0.25); }
+/* Doctor portrait — full 3:4 frame, nothing important cropped */
+.doctor-frame {
+  width: min(272px, 84%); margin: 6px auto 20px; padding: 5px;
+  border-radius: 28px; line-height: 0;
+  background: linear-gradient(150deg, var(--teal-600), var(--amber) 55%, var(--teal-800));
+  box-shadow: 0 20px 40px rgba(7,51,47,0.24);
+}
+.doctor-photo {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 4;
+  object-fit: cover; object-position: center 10%;
+  border-radius: 23px; background: var(--teal-100);
+}
+.doctor-frame-about { width: 100%; margin: 0; }
+.hero-fb { margin: -6px 0 18px; }
+.hero-fb a {
+  display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px;
+  color: var(--teal-700); border: 1.5px solid var(--line); background: var(--alt);
+  border-radius: 999px; padding: 7px 18px; transition: all .18s ease;
+}
+.hero-fb a:hover { text-decoration: none; border-color: var(--teal-600); transform: translateY(-1px); }
+[data-theme="dark"] .hero-fb a { color: #8fd0c2; }
 .hero-card h2 { font-family: "Noto Serif Bengali", serif; font-size: 28px; color: var(--teal-900); }
 .hero-card-sub { color: var(--muted); margin: 6px 0 4px; }
 .hero-card-reg { color: var(--amber-dark); font-weight: 700; font-size: 14px; margin-bottom: 18px; }
