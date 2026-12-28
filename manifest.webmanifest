@@ -1,13 +1,13 @@
 {
-  "name": "ডাঃ সৈকত দাস — Dr. Saikat Das",
+  "name": "Dr. Saikat Das — Neonatal & Child Health, Sunamganj",
   "short_name": "Dr Saikat Das",
-  "description": "নবজাতক ও শিশুরোগ চিকিৎসক, সুনামগঞ্জ — চেম্বার, সময়সূচী ও সিরিয়াল",
+  "description": "Neonatal and child disease specialist in Sunamganj — chambers, schedules and appointment requests.",
   "lang": "bn",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07332f",
-  "theme_color": "#0a4a44",
+  "background_color": "#fbfdfe",
+  "theme_color": "#123b49",
   "icons": [
     {
       "src": "favicon.svg",

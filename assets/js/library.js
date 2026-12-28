@@ -317,7 +317,7 @@
       const topicSel = $('#contactTopic');
       const topic = topicSel ? topicSel.options[topicSel.selectedIndex].textContent : '';
       const msg = $('#contactMsg').value.trim();
-      const phoneClean = phone.replace(/[\s-]/g, '');
+      const phoneClean = (typeof normalizeDigits === 'function' ? normalizeDigits(phone) : phone).replace(/[\s\-()]/g, '');
       const phoneOk = /^(\+880|00880|0)1[3-9]\d{8}$/.test(phoneClean);
       if (name.length < 2 || !phoneOk || msg.length < 3) {
         if (typeof toast === 'function') toast(s().contactErr, true);
