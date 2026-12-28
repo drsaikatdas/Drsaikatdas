@@ -4,6 +4,152 @@
    চেম্বারের তথ্য বদলাতে চাইলে শুধু নিচের CONFIG অংশটি বদলান।
    (ফোন নম্বর index.html-এও আছে — দুই জায়গাতেই মিলিয়ে নিন)
    ============================================================ */
+
+/* Decorative emoji are replaced with local vector icons. This keeps the
+   interface consistent on devices without an emoji font and also covers
+   content rendered later by the library and homepage scripts. */
+(() => {
+  'use strict';
+  const paths = {
+    cross: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor" stroke="none"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    map: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
+    phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01M16 18h.01"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+    alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    baby: '<circle cx="12" cy="8" r="4"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M9 8h.01M15 8h.01"/>',
+    lungs: '<path d="M12 3v9M9 8 5 13v6c0 1 1 2 2 2h2c1 0 2-1 2-2v-6M15 8l4 5v6c0 1-1 2-2 2h-2c-1 0-2-1-2-2"/>',
+    drop: '<path d="M12 2.7 6.5 9.1a7 7 0 1 0 11 0z"/>',
+    stomach: '<path d="M8 3v5c0 3 2 5 5 5h3a5 5 0 0 1 0 10H9a6 6 0 0 1-6-6v-2"/><path d="M8 8h5"/>',
+    growth: '<path d="M4 20V4M4 20h17M7 16l4-5 4 3 5-8"/><path d="M15 6h5v5"/>',
+    syringe: '<path d="m18 2 4 4M17 7l-1-1M14 4l6 6M3 21l3-3M15 5l4 4M13 7l4 4M8 12l4 4M5 15l4 4M3 21l4-4"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-5"/>',
+    home: '<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    printer: '<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    thermometer: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v6"/>',
+    soap: '<rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M9 4h.01M15 3h.01"/>',
+    pill: '<path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7z"/><path d="m8 8 8 8"/>',
+    food: '<path d="M12 21c-4 0-7-3-7-7 0-5 4-9 7-11 3 2 7 6 7 11 0 4-3 7-7 7z"/><path d="M12 3c0-2 1-3 3-3"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>',
+    receipt: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+    bulb: '<path d="M9 18h6M10 22h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 4H9c0-2 0-3-1-4z"/><path d="M12 2v2M4 5l1.5 1.5M20 5l-1.5 1.5"/>',
+    repeat: '<path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',
+    pointer: '<path d="M9 11V5a2 2 0 0 1 4 0v6M13 11V9a2 2 0 0 1 4 0v3M17 12v-1a2 2 0 0 1 4 0v5c0 4-3 6-7 6h-2c-3 0-5-1-7-4l-3-5a2 2 0 0 1 3-2l2 2"/>',
+    speech: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8M8 13h5"/>'
+  };
+  const aliases = {
+    menu: ['☰'],
+    close: ['✕', '✖'],
+    map: ['📍', '🚩', '🏛', '🧭', '🚗'],
+    phone: ['☎', '📞', '📱'],
+    calendar: ['📅', '🗓'],
+    clock: ['⏱', '🕐'],
+    search: ['🔍'],
+    eye: ['👁'],
+    file: ['📰', '📚', '📄', '✍'],
+    receipt: ['🧾'],
+    bulb: ['💡'],
+    repeat: ['🔁'],
+    pointer: ['👆'],
+    speech: ['📢', '🗣', '💬'],
+    alert: ['⚠', '🚨', '❓', '🔥'],
+    check: ['✅'],
+    baby: ['👶', '🧒', '🤱', '😴'],
+    lungs: ['😮', '🤧'],
+    drop: ['💧', '🧊', '🥛'],
+    stomach: ['🤢'],
+    growth: ['📏', '🎲', '☀', '⚖'],
+    food: ['🥗', '🍒', '🍌', '🥚', '🍭'],
+    syringe: ['💉'],
+    shield: ['🦟'],
+    home: ['🏠'],
+    mail: ['✉', '📤'],
+    globe: ['🌐'],
+    link: ['🔗'],
+    printer: ['🖨'],
+    info: ['ℹ', 'ℹ️'],
+    thermometer: ['🌡', '🤒'],
+    soap: ['🧼'],
+    pill: ['💊', '🧴'],
+    user: ['👨'],
+    cross: ['🩺', '⚕', '🩻', '🏥', '🚑', '👨‍⚕']
+  };
+  const iconByEmoji = {};
+  Object.entries(aliases).forEach(([key, values]) => values.forEach(value => { iconByEmoji[value] = key; }));
+  const emojiPattern = /(?:\p{Emoji_Presentation}|[\u{1F000}-\u{1FAFF}]|[☰☀☎⚕⚖⚠✉✍ℹ✕✖])(?:\uFE0F)?(?:\u200D(?:\p{Emoji_Presentation}|[\u{1F000}-\u{1FAFF}]|[☰☀☎⚕⚖⚠✉✍ℹ✕✖])(?:\uFE0F)?)*/gu;
+  const ignoredParents = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE|PRE|SVG)$/;
+
+  function iconKey(emoji) {
+    const normalized = emoji.replace(/\uFE0F/g, '');
+    return iconByEmoji[normalized] || iconByEmoji[String.fromCodePoint(normalized.codePointAt(0))] || 'cross';
+  }
+  function makeIcon(emoji) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'sd-inline-icon');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.8');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.innerHTML = paths[iconKey(emoji)] || paths.cross;
+    return svg;
+  }
+  function replaceInText(node) {
+    if (!node.isConnected) return;
+    const text = node.nodeValue;
+    emojiPattern.lastIndex = 0;
+    const matches = Array.from(text.matchAll(emojiPattern));
+    if (!matches.length) return;
+    const fragment = document.createDocumentFragment();
+    let last = 0;
+    matches.forEach(match => {
+      if (match.index > last) fragment.appendChild(document.createTextNode(text.slice(last, match.index)));
+      fragment.appendChild(makeIcon(match[0]));
+      last = match.index + match[0].length;
+    });
+    if (last < text.length) fragment.appendChild(document.createTextNode(text.slice(last)));
+    node.replaceWith(fragment);
+  }
+  function replaceTree(root) {
+    if (!root) return;
+    if (root.nodeType === Node.TEXT_NODE) { replaceInText(root); return; }
+    if (![Node.ELEMENT_NODE, Node.DOCUMENT_NODE, Node.DOCUMENT_FRAGMENT_NODE].includes(root.nodeType)) return;
+    if (root.nodeType === Node.ELEMENT_NODE && ignoredParents.test(root.tagName)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        return parent && !ignoredParents.test(parent.tagName) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(replaceInText);
+  }
+  function init() {
+    replaceTree(document);
+    if (typeof MutationObserver === 'undefined') return;
+    const observer = new MutationObserver(mutations => {
+      mutations.forEach(mutation => mutation.addedNodes.forEach(node => replaceTree(node)));
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
+
 const CONFIG = {
   chambers: {
     dl: {
@@ -620,7 +766,8 @@ if (navToggle && mainNav) {
     if (event.key === 'Escape' && mainNav.classList.contains('open')) setNav(false, true);
   });
   document.addEventListener('click', (event) => {
-    if (mainNav.classList.contains('open') && !mainNav.contains(event.target) && !navToggle.contains(event.target)) setNav(false);
+    const eventPath = event.composedPath();
+    if (mainNav.classList.contains('open') && !eventPath.includes(mainNav) && !eventPath.includes(navToggle)) setNav(false);
   });
   window.addEventListener('resize', () => { if (window.innerWidth > 1024) setNav(false); });
 }
