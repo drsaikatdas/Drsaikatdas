@@ -19,22 +19,6 @@
   font-family: 'Hind Siliguri';
   font-style: normal;
   font-display: swap;
-  font-weight: 500;
-  src: url(../fonts/hind-siliguri-bengali-500-normal.woff2) format(woff2);
-  unicode-range: U+20, U+964-965, U+980-983, U+985-98C, U+98F-990, U+993-9A8, U+9AA-9B0, U+9B2, U+9B6-9B9, U+9BC-9C4, U+9C7-9C8, U+9CB-9CE, U+9D7, U+9DC-9DD, U+9DF-9E3, U+9E6-9F1, U+9F3-9FB, U+200C-200D, U+20B9, U+25CC;
-}
-@font-face {
-  font-family: 'Hind Siliguri';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 500;
-  src: url(../fonts/hind-siliguri-latin-500-normal.woff2) format(woff2);
-  unicode-range: U+20-7E, U+A1-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
-}
-@font-face {
-  font-family: 'Hind Siliguri';
-  font-style: normal;
-  font-display: swap;
   font-weight: 600;
   src: url(../fonts/hind-siliguri-bengali-600-normal.woff2) format(woff2);
   unicode-range: U+20, U+964-965, U+980-983, U+985-98C, U+98F-990, U+993-9A8, U+9AA-9B0, U+9B2, U+9B6-9B9, U+9BC-9C4, U+9C7-9C8, U+9CB-9CE, U+9D7, U+9DC-9DD, U+9DF-9E3, U+9E6-9F1, U+9F3-9FB, U+200C-200D, U+20B9, U+25CC;
@@ -267,7 +251,7 @@ button { cursor: pointer; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 46px; padding: 11px 20px; border: 1px solid transparent; border-radius: 11px;
-  font-family: var(--sd-font-display); font-size: 14px; font-weight: 750; line-height: 1.35;
+  font-family: var(--sd-font-display); font-size: 14px; font-weight: 800; line-height: 1.35;
   transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 .btn:hover { transform: translateY(-1px); }
@@ -287,6 +271,7 @@ button { cursor: pointer; }
 [data-theme="dark"] .btn-primary,
 [data-theme="dark"] .cred-badge,
 [data-theme="dark"] .chamber-badge,
+[data-theme="dark"] .age-card .age-badge,
 [data-theme="dark"] .schedule-table th,
 [data-theme="dark"] .vaccine-table th,
 [data-theme="dark"] .disease-table th,
@@ -304,7 +289,7 @@ button { cursor: pointer; }
 .emergency-phone { color: #a8321c; }
 [data-theme="dark"] .emergency-phone { color: #ffc0b2; }
 .btn-danger { background: var(--sd-danger); color: #fff; }
-.text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--sd-blue); font-weight: 750; }
+.text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--sd-blue); font-weight: 800; }
 .text-link:hover { color: var(--sd-teal); }
 .sd-eyebrow, .section-eyebrow {
   margin: 0 0 10px; color: var(--sd-teal); font-family: var(--sd-font-display);
@@ -354,7 +339,7 @@ html[lang="bn"] .sd-section-heading h2, html[lang="bn"] .section-title { font-fa
 html[lang="bn"] .brand-text strong, html[lang="bn"] .sd-brand-text strong { font-family: "Noto Serif Bengali", var(--sd-font-display); }
 .brand-text small, .sd-brand-text small { margin-top: 3px; color: var(--sd-muted); font-size: 11px; font-weight: 600; }
 .nav, .sd-nav { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
-.nav a, .sd-nav > a:not(.btn) { position: relative; padding: 7px 0; color: var(--sd-ink); font-family: var(--sd-font-display); font-size: 13px; font-weight: 650; white-space: nowrap; }
+.nav a, .sd-nav > a:not(.btn) { position: relative; padding: 7px 0; color: var(--sd-ink); font-family: var(--sd-font-display); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .nav a:hover, .sd-nav > a:not(.btn):hover, .nav a.active-nav, .sd-nav > a.active-nav { color: var(--sd-blue); }
 .nav a.active-nav::after, .sd-nav > a.active-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--sd-teal); }
 .nav-cta { margin-left: 2px; }
@@ -385,12 +370,12 @@ html[lang="bn"] .brand-text strong, html[lang="bn"] .sd-brand-text strong { font
 .sd-kicker-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sd-teal); box-shadow: 0 0 0 4px rgba(20, 127, 120, .12); }
 .sd-hero h1 { margin: 0; color: var(--sd-heading); font-family: var(--sd-font-display); font-size: clamp(43px, 5.1vw, 68px); font-weight: 800; letter-spacing: -.055em; line-height: 1.08; }
 html[lang="bn"] .sd-hero h1 { font-family: "Noto Serif Bengali", var(--sd-font-display); letter-spacing: -.02em; line-height: 1.25; }
-.sd-hero-specialty { display: block; margin-top: 15px; color: var(--sd-teal); font-family: var(--sd-font-display); font-size: clamp(18px, 2vw, 23px); font-weight: 650; letter-spacing: -.025em; line-height: 1.35; }
+.sd-hero-specialty { display: block; margin-top: 15px; color: var(--sd-teal); font-family: var(--sd-font-display); font-size: clamp(18px, 2vw, 23px); font-weight: 700; letter-spacing: -.025em; line-height: 1.35; }
 html[lang="bn"] .sd-hero-specialty { font-family: "Hind Siliguri", var(--sd-font-display); font-weight: 700; }
 .sd-hero-statement { max-width: 580px; margin: 24px 0 10px; color: var(--sd-heading); font-size: clamp(19px, 2vw, 23px); font-weight: 600; line-height: 1.5; }
 .sd-hero-lead { max-width: 590px; margin: 0 0 22px; color: var(--sd-muted); font-size: 16px; line-height: 1.8; }
 .sd-qualifications { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
-.sd-qualification { display: inline-flex; align-items: center; min-height: 31px; padding: 5px 11px; border: 1px solid var(--sd-line-strong); border-radius: 7px; background: rgba(255, 255, 255, .62); color: var(--sd-blue); font-family: var(--sd-font-display); font-size: 12px; font-weight: 750; }
+.sd-qualification { display: inline-flex; align-items: center; min-height: 31px; padding: 5px 11px; border: 1px solid var(--sd-line-strong); border-radius: 7px; background: rgba(255, 255, 255, .62); color: var(--sd-blue); font-family: var(--sd-font-display); font-size: 12px; font-weight: 800; }
 [data-theme="dark"] .sd-qualification { background: rgba(20, 48, 58, .65); }
 .sd-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
 .sd-trust-row { display: flex; flex-wrap: wrap; gap: 9px 18px; color: var(--sd-muted); font-size: 12px; }
@@ -401,7 +386,7 @@ html[lang="bn"] .sd-hero-specialty { font-family: "Hind Siliguri", var(--sd-font
 .sd-portrait-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 3px 12px; color: var(--sd-muted); font-size: 11px; font-weight: 700; }
 .sd-portrait-label { display: inline-flex; align-items: center; gap: 6px; letter-spacing: .06em; text-transform: uppercase; }
 .sd-portrait-label .sd-icon { width: 15px; height: 15px; color: var(--sd-blue); }
-.sd-status-pill { display: inline-flex; align-items: center; gap: 6px; max-width: 230px; padding: 5px 9px; border-radius: 999px; background: var(--sd-mint); color: var(--sd-teal-dark); font-size: 10px; font-weight: 750; line-height: 1.35; text-align: left; }
+.sd-status-pill { display: inline-flex; align-items: center; gap: 6px; max-width: 230px; padding: 5px 9px; border-radius: 999px; background: var(--sd-mint); color: var(--sd-teal-dark); font-size: 10px; font-weight: 800; line-height: 1.35; text-align: left; }
 .sd-status-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--sd-muted); }
 .sd-status-dot.open { background: #1b9b62; }
 .sd-status-dot.closed { background: #c56555; }
@@ -463,7 +448,7 @@ html[lang="bn"] .sd-hero-specialty { font-family: "Hind Siliguri", var(--sd-font
 .sd-service-number { position: absolute; top: 23px; right: 23px; color: var(--sd-muted); font-family: var(--sd-font-display); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
 .sd-service-icon { width: 47px; height: 47px; display: grid; place-items: center; margin-bottom: 19px; border-radius: 13px; background: var(--sd-mint); color: var(--sd-teal); }
 .sd-service-icon .sd-icon { width: 25px; height: 25px; }
-.sd-service-card h3 { margin: 0 0 9px; color: var(--sd-heading); font-family: var(--sd-font-display); font-size: 18px; font-weight: 750; line-height: 1.4; }
+.sd-service-card h3 { margin: 0 0 9px; color: var(--sd-heading); font-family: var(--sd-font-display); font-size: 18px; font-weight: 800; line-height: 1.4; }
 html[lang="bn"] .sd-service-card h3 { font-family: "Noto Serif Bengali", var(--sd-font-display); font-size: 19px; }
 .sd-service-card p { margin: 0 0 17px; color: var(--sd-muted); font-size: 14px; line-height: 1.75; }
 .sd-service-card .text-link { font-size: 12px; }
@@ -475,7 +460,7 @@ html[lang="bn"] .sd-service-card h3 { font-family: "Noto Serif Bengali", var(--s
 /* ---------- Symptom helper ---------- */
 .sd-symptom-wrap { padding: 26px; border: 1px solid var(--sd-line); border-radius: var(--sd-radius); background: var(--sd-surface); box-shadow: var(--sd-shadow); }
 .sd-symptom-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 20px; }
-.sd-symptom-chip { min-height: 40px; padding: 8px 14px; border: 1px solid var(--sd-line); border-radius: 9px; background: var(--sd-alt); color: var(--sd-ink); font-family: var(--sd-font-display); font-size: 12px; font-weight: 650; }
+.sd-symptom-chip { min-height: 40px; padding: 8px 14px; border: 1px solid var(--sd-line); border-radius: 9px; background: var(--sd-alt); color: var(--sd-ink); font-family: var(--sd-font-display); font-size: 12px; font-weight: 700; }
 .sd-symptom-chip:hover { border-color: var(--sd-blue); color: var(--sd-blue); }
 .sd-symptom-chip.active { border-color: var(--sd-blue); background: var(--sd-blue); color: #fff; }
 .sd-symptom-detail { min-height: 100px; padding: 21px; border-left: 4px solid var(--sd-teal); border-radius: 10px; background: var(--sd-alt); }
@@ -484,7 +469,7 @@ html[lang="bn"] .sd-service-card h3 { font-family: "Noto Serif Bengali", var(--s
 .sd-symptom-detail p { margin: 0 0 12px; color: var(--sd-muted); font-size: 14px; }
 .sd-symptom-detail .hero-actions { margin: 0; }
 .sym-placeholder { color: var(--sd-muted); }
-.sym-urgency { display: inline-block; margin-bottom: 12px; padding: 4px 9px; border-radius: 6px; background: var(--sd-mint); color: var(--sd-teal-dark); font-size: 11px; font-weight: 750; }
+.sym-urgency { display: inline-block; margin-bottom: 12px; padding: 4px 9px; border-radius: 6px; background: var(--sd-mint); color: var(--sd-teal-dark); font-size: 11px; font-weight: 800; }
 .sd-symptom-detail.urgent .sym-urgency { background: var(--sd-danger-soft); color: var(--sd-danger); }
 
 /* ---------- Chambers and schedule ---------- */
@@ -497,19 +482,19 @@ html[lang="bn"] .sd-service-card h3 { font-family: "Noto Serif Bengali", var(--s
 .sd-chamber-card h3 { margin: 0 0 4px; color: var(--sd-heading); font-family: var(--sd-font-display); font-size: 23px; font-weight: 800; letter-spacing: -.025em; line-height: 1.3; }
 html[lang="bn"] .sd-chamber-card h3 { font-family: "Noto Serif Bengali", var(--sd-font-display); letter-spacing: 0; }
 .sd-chamber-subtitle { margin: 0 0 19px; color: var(--sd-muted); font-size: 13px; }
-.sd-chamber-status { display: flex; align-items: center; gap: 7px; margin: 0 0 18px; padding: 9px 11px; border-radius: 8px; background: var(--sd-alt); color: var(--sd-muted); font-size: 12px; font-weight: 650; }
+.sd-chamber-status { display: flex; align-items: center; gap: 7px; margin: 0 0 18px; padding: 9px 11px; border-radius: 8px; background: var(--sd-alt); color: var(--sd-muted); font-size: 12px; font-weight: 700; }
 .sd-chamber-meta { display: grid; gap: 14px; margin: 0 0 22px; }
 .sd-chamber-meta > div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; }
-.sd-chamber-meta dt { color: var(--sd-muted); font-family: var(--sd-font-display); font-size: 11px; font-weight: 750; }
+.sd-chamber-meta dt { color: var(--sd-muted); font-family: var(--sd-font-display); font-size: 11px; font-weight: 800; }
 .sd-chamber-meta dd { margin: 0; color: var(--sd-ink); font-size: 14px; line-height: 1.65; }
-.sd-chamber-meta dd a { color: var(--sd-blue); font-weight: 700; }
+.sd-chamber-meta dd a { display: inline-flex; align-items: center; min-height: 24px; color: var(--sd-blue); font-weight: 700; }
 .sd-chamber-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .sd-chamber-actions .btn { flex: 1 1 auto; min-height: 40px; padding: 8px 12px; font-size: 12px; }
 .sd-schedule-panel { margin-top: 26px; padding: 26px; border: 1px solid var(--sd-line); border-radius: var(--sd-radius); background: var(--sd-surface); }
 .sd-schedule-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
 .sd-schedule-header h3 { margin: 0; color: var(--sd-heading); font-family: var(--sd-font-display); font-size: 20px; }
 .sd-schedule-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--sd-alt); }
-.sd-schedule-tab { min-height: 34px; padding: 6px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--sd-muted); font-family: var(--sd-font-display); font-size: 11px; font-weight: 750; }
+.sd-schedule-tab { min-height: 34px; padding: 6px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--sd-muted); font-family: var(--sd-font-display); font-size: 11px; font-weight: 800; }
 .sd-schedule-tab.active { background: var(--sd-surface); color: var(--sd-blue); box-shadow: 0 2px 7px rgba(18, 59, 73, .09); }
 .sd-schedule-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
 .sd-day-card { min-width: 0; padding: 12px 9px; border: 1px solid var(--sd-line); border-radius: 10px; background: var(--sd-alt); }
@@ -559,10 +544,10 @@ html[lang="bn"] .sd-booking-copy h2 { font-family: "Noto Serif Bengali", var(--s
 .appointment-form input:focus, .appointment-form select:focus, .appointment-form textarea:focus { border-color: var(--sd-blue); background: var(--sd-surface); box-shadow: 0 0 0 3px rgba(36, 111, 150, .13); }
 .sd-field input.invalid, .sd-field select.invalid, .sd-field textarea.invalid,
 .appointment-form input.invalid, .appointment-form select.invalid, .appointment-form textarea.invalid { border-color: var(--sd-danger); background: var(--sd-danger-soft); }
-.field-error { color: var(--sd-danger); font-size: 11px; font-weight: 650; line-height: 1.45; }
-.sd-field .sd-field-hint { color: var(--sd-muted); font-size: 11px; font-weight: 500; line-height: 1.45; }
+.field-error { color: var(--sd-danger); font-size: 11px; font-weight: 700; line-height: 1.45; }
+.sd-field .sd-field-hint { color: var(--sd-muted); font-size: 11px; font-weight: 400; line-height: 1.45; }
 .sd-field-hint { color: var(--sd-muted); font-size: 11px; font-weight: 400; }
-.sd-slot-hint, .slot-hint { min-height: 20px; margin: -5px 0 0; color: var(--sd-teal-dark); font-size: 11px; font-weight: 650; }
+.sd-slot-hint, .slot-hint { min-height: 20px; margin: -5px 0 0; color: var(--sd-teal-dark); font-size: 11px; font-weight: 700; }
 .sd-slot-hint.warn, .slot-hint.warn { color: var(--sd-danger); }
 .sd-form-note { margin: -4px 0 0; color: var(--sd-muted); font-size: 11px; line-height: 1.6; text-align: center; }
 .sd-form-status { padding: 13px 15px; border: 1px solid #b9ddd0; border-radius: 9px; background: var(--sd-mint); color: var(--sd-teal-dark); font-size: 12px; line-height: 1.6; }
@@ -586,8 +571,8 @@ html[lang="bn"] .sd-booking-copy h2 { font-family: "Noto Serif Bengali", var(--s
 .sd-article-category { padding: 4px 8px; border-radius: 5px; background: rgba(255, 255, 255, .65); color: var(--sd-blue); font-family: var(--sd-font-display); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
 [data-theme="dark"] .sd-article-category { background: rgba(20, 48, 58, .7); }
 .sd-article-body { padding: 20px; }
-.sd-article-meta { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 9px; color: var(--sd-muted); font-size: 10px; font-weight: 650; }
-.sd-article-body h3 { margin: 0 0 8px; color: var(--sd-heading); font-family: var(--sd-font-display); font-size: 17px; font-weight: 750; line-height: 1.45; }
+.sd-article-meta { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 9px; color: var(--sd-muted); font-size: 10px; font-weight: 700; }
+.sd-article-body h3 { margin: 0 0 8px; color: var(--sd-heading); font-family: var(--sd-font-display); font-size: 17px; font-weight: 800; line-height: 1.45; }
 html[lang="bn"] .sd-article-body h3 { font-family: "Noto Serif Bengali", var(--sd-font-display); }
 .sd-article-body p { margin: 0 0 15px; color: var(--sd-muted); font-size: 13px; line-height: 1.7; }
 .sd-article-body .text-link { font-size: 12px; }
