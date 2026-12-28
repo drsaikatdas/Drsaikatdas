@@ -29,6 +29,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/css/pages.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,17 +90,17 @@ try {
     <button class="nav-toggle" id="navToggle" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="nav" id="mainNav" aria-label="প্রধান মেনু">
       <a href="#home" data-i18n="nav_home">হোম</a>
-      <a href="#about" data-i18n="nav_about">সম্পর্কে</a>
-      <a href="#services" data-i18n="nav_services">সেবাসমূহ</a>
-      <a href="#chamber" data-i18n="nav_chamber">চেম্বার ও সময়</a>
-      <a href="#tips" data-i18n="nav_tips">স্বাস্থ্য টিপস</a>
-      <a href="#faq" data-i18n="nav_faq">জিজ্ঞাসা</a>
+      <a href="about.html" data-i18n="nav_about">সম্পর্কে</a>
+      <a href="services.html" data-i18n="nav_services">সেবাসমূহ</a>
+      <a href="chamber.html" data-i18n="nav_chamber">চেম্বার ও সময়</a>
+      <a href="health.html" data-i18n="nav_tips">স্বাস্থ্য টিপস</a>
+      <a href="faq.html" data-i18n="nav_faq">জিজ্ঞাসা</a>
       <button type="button" class="util-btn" id="langToggle" aria-label="Switch language to English">EN</button>
       <button type="button" class="util-btn util-btn-icon" id="themeToggle" aria-label="Toggle dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <a href="#appointment" class="nav-cta" data-i18n="nav_book">সিরিয়াল করুন</a>
+      <a href="appointment.html" class="nav-cta" data-i18n="nav_book">সিরিয়াল করুন</a>
     </nav>
   </div>
 </header>
@@ -460,6 +461,26 @@ try {
     </div>
   </section>
 
+
+  <!-- Explore mega section -->
+  <section class="section section-alt" id="explore">
+    <div class="container">
+      <p class="section-eyebrow" data-i18n="exp_eyebrow">আরও জানুন</p>
+      <h2 class="section-title" data-i18n="exp_title">সম্পূর্ণ ওয়েবসাইট ঘুরে দেখুন</h2>
+      <p class="section-lead" data-i18n="exp_lead">স্যারের পরিচিতি থেকে টিকা সূচি পর্যন্ত — প্রতিটি বিষয়ের বিস্তারিত আলাদা পেজে সাজানো আছে।</p>
+      <div class="explore-grid">
+        <a class="explore-card reveal" href="about.html"><span class="ex-icon" aria-hidden="true">👨‍⚕️</span><h3 data-i18n="exp1t">সম্পর্কে</h3><p data-i18n="exp1d">শিক্ষা, কর্মজীবন ও সংগঠনিক যাত্রা</p><span class="ex-go"><span data-i18n="exp_go">পেজটি দেখুন</span> →</span></a>
+        <a class="explore-card reveal" href="services.html"><span class="ex-icon" aria-hidden="true">🩻</span><h3 data-i18n="exp2t">সেবাসমূহ</h3><p data-i18n="exp2d">১২টি সেবার বিস্তারিত বিবরণ ও সতর্কতা</p><span class="ex-go"><span data-i18n="exp_go">পেজটি দেখুন</span> →</span></a>
+        <a class="explore-card reveal" href="chamber.html"><span class="ex-icon" aria-hidden="true">🕐</span><h3 data-i18n="exp3t">চেম্বার ও সময়সূচী</h3><p data-i18n="exp3d">সাপ্তাহিক timetable, ঠিকানা ও মানচিত্র</p><span class="ex-go"><span data-i18n="exp_go">পেজটি দেখুন</span> →</span></a>
+        <a class="explore-card reveal" href="health.html"><span class="ex-icon" aria-hidden="true">📚</span><h3 data-i18n="exp4t">স্বাস্থ্য টিপস</h3><p data-i18n="exp4d">৩৬টি ব্যবহারিক টিপস — সার্চ ও ফিল্টারসহ</p><span class="ex-go"><span data-i18n="exp_go">পেজটি দেখুন</span> →</span></a>
+        <a class="explore-card reveal" href="articles.html"><span class="ex-icon" aria-hidden="true">📰</span><h3 data-i18n="exp5t">নিবন্ধসমূহ</h3><p data-i18n="exp5d">পত্রিকায় প্রকাশিত লেখাসহ ১০টি নিবন্ধ</p><span class="ex-go"><span data-i18n="exp_go">পেজটি দেখুন</span> →</span></a>
+        <a class="explore-card reveal" href="vaccine.html"><span class="ex-icon" aria-hidden="true">💉</span><h3 data-i18n="exp6t">EPI টিকা সূচি</h3><p data-i18n="exp6d">জন্ম থেকে ১৫ মাস — সম্পূর্ণ টেবিল ও গাইড</p><span class="ex-go"><span data-i18n="exp_go">পেজটি দেখুন</span> →</span></a>
+        <a class="explore-card reveal" href="faq.html"><span class="ex-icon" aria-hidden="true">❓</span><h3 data-i18n="exp7t">জিজ্ঞাসা ও উত্তর</h3><p data-i18n="exp7d">২৪টি সাধারণ প্রশ্নের উত্তর</p><span class="ex-go"><span data-i18n="exp_go">পেজটি দেখুন</span> →</span></a>
+        <a class="explore-card reveal" href="resources.html"><span class="ex-icon" aria-hidden="true">🔗</span><h3 data-i18n="exp8t">দরকারি লিংক</h3><p data-i18n="exp8d">অফিসিয়াল স্বাস্থ্য রিসোর্স ও জরুরি নম্বর</p><span class="ex-go"><span data-i18n="exp_go">পেজটি দেখুন</span> →</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section section-alt" id="faq">
     <div class="container narrow">
@@ -527,11 +548,11 @@ try {
     </div>
     <nav class="footer-nav" aria-label="ফুটার মেনু">
       <strong data-i18n="footer_menu">মেনু</strong>
-      <a href="#about" data-i18n="nav_about2">সম্পর্কে</a>
-      <a href="#services" data-i18n="nav_services2">সেবাসমূহ</a>
-      <a href="#chamber" data-i18n="nav_chamber2">চেম্বার ও সময়</a>
-      <a href="#tips" data-i18n="nav_tips2">স্বাস্থ্য টিপস</a>
-      <a href="#appointment" data-i18n="footer_book">সিরিয়াল করুন</a>
+      <a href="about.html" data-i18n="nav_about2">সম্পর্কে</a>
+      <a href="services.html" data-i18n="nav_services2">সেবাসমূহ</a>
+      <a href="chamber.html" data-i18n="nav_chamber2">চেম্বার ও সময়</a>
+      <a href="health.html" data-i18n="nav_tips2">স্বাস্থ্য টিপস</a>
+      <a href="appointment.html" data-i18n="footer_book">সিরিয়াল করুন</a>
     </nav>
     <div class="footer-nav">
       <strong data-i18n="footer_contact">যোগাযোগ</strong>

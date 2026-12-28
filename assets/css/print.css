@@ -1,0 +1,26 @@
+/* ============================================================
+   Dr. Saikat Das — Print stylesheet
+   (টিকা কার্ড / চেম্বার সময়সূচী / সিরিয়াল তথ্য ছাপার জন্য)
+   ============================================================ */
+@media print {
+  .header, .topbar, .footer, .mobile-bar, .wa-float, .to-top, .toast,
+  .scroll-progress, .hero-actions, .chamber-actions, .quick-grid,
+  .share-box, .filter-row, .library-toolbar, .load-more-wrap,
+  .breadcrumb, .nav-toggle, .util-btn, .sym-chips, .steps {
+    display: none !important;
+  }
+  body { background: #fff !important; color: #000 !important; font-size: 14px; padding: 0 !important; }
+  .section, .page-main { padding: 12px 0 !important; }
+  .section-alt, .page-hero { background: #fff !important; border: none !important; }
+  .hide-on-print { display: none !important; }
+  a { color: #000 !important; text-decoration: none !important; }
+  .vaccine-table th, .schedule-table th, .disease-table th {
+    background: #07332f !important; color: #fff !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .vaccine-table td, .schedule-table td, .disease-table td, .card, .info-card {
+    border-color: #999 !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  @page { margin: 14mm; }
+}
