@@ -29,7 +29,29 @@ const ARTICLES_DATA = [
     },
     en: {
       title: 'Unripe lychee can cause seizures in children — beware…',
-      excerpt: 'Hypoglycin A and methylenecyclopropylglycine (MCPG) in unripe lychee can harm children — even causing seizures or death. Awareness is prevention.'
+      excerpt: 'Hypoglycin A and methylenecyclopropylglycine (MCPG) in unripe lychee can harm children — even causing seizures or death. Awareness is prevention.',
+      body: [
+            "During lychee season, hospitals often receive children who become ill. One less widely known cause is toxic substances in unripe, or raw, lychee: hypoglycin A and methylenecyclopropylglycine (MCPG).",
+            {
+                  "h": "Why are children at greater risk?"
+            },
+            "Children have smaller glycogen stores. Eating raw lychee on an empty stomach can disrupt the body’s glucose-production process, causing blood sugar to fall suddenly—a condition called hypoglycaemia. Symptoms can include sweating, weakness, restlessness, seizures and, in some cases, loss of consciousness.",
+            {
+                  "h": "What parents can do"
+            },
+            {
+                  "ul": [
+                        "Do not give children raw or unripe lychee. Remove fallen fruit from the garden carefully as well.",
+                        "Do not feed lychee on an empty stomach; offer a moderate amount after food.",
+                        "Wash and peel the lychee before serving. Take care with young children, who may choke.",
+                        "If you see seizures, excessive sweating, restlessness or unusual drowsiness, take the child to hospital without delay."
+                  ]
+            },
+            {
+                  "key": "Key message: Lychee is a tasty fruit, but unripe lychee or too much lychee on an empty stomach can be dangerous for a child. Awareness is prevention."
+            },
+            "Before serving seasonal fruit, consider the child’s age, the amount and their condition. If you are unsure, ask a doctor for advice."
+      ]
     }
   },
   {
@@ -57,7 +79,30 @@ const ARTICLES_DATA = [
     },
     en: {
       title: 'Some words about conjunctivitis (eye infection)',
-      excerpt: 'Conjunctivitis is highly contagious. Separate towels, frequent hand washing and not rubbing the eyes are key preventive habits.'
+      excerpt: 'Conjunctivitis is highly contagious. Separate towels, frequent hand washing and not rubbing the eyes are key preventive habits.',
+      body: [
+            "Conjunctivitis, commonly called “eye coming up” in Bengali, is inflammation of the white of the eye and the inner eyelid membrane. Viruses, bacteria or allergies can cause it. Redness, itching, watering and stuck eyelids in the morning are common symptoms.",
+            {
+                  "h": "Why does it spread easily?"
+            },
+            "It is highly contagious. After rubbing an infected eye, touching a door handle, book or toy with the same hand can carry the germs to another person’s eye. This is why it spreads quickly among schoolchildren.",
+            {
+                  "h": "Prevention and care"
+            },
+            {
+                  "ul": [
+                        "Everyone in the family should use a separate towel and handkerchief.",
+                        "Wash hands frequently with soap and stop children from rubbing their eyes.",
+                        "Wash pillowcases and towels in hot water and dry them in the sun.",
+                        "Do not use eye drops or medicine without a doctor’s advice.",
+                        "Seek prompt medical care for eye pain, reduced vision or sensitivity to light."
+                  ]
+            },
+            {
+                  "key": "Key message: Washing hands and using separate towels are the two most effective habits for preventing conjunctivitis."
+            },
+            "Viral conjunctivitis often clears on its own within a few days. If symptoms become complicated or persist, be sure to consult a doctor."
+      ]
     }
   },
   {
@@ -91,7 +136,38 @@ const ARTICLES_DATA = [
     },
     en: {
       title: 'Childhood fever: home care and when to go to hospital',
-      excerpt: 'Fever is a sign of the body’s defence, not a disease itself. Good home care and recognising danger signs reduces a child’s suffering.'
+      excerpt: 'Fever is a sign of the body’s defence, not a disease itself. Good home care and recognising danger signs reduces a child’s suffering.',
+      body: [
+            "A child’s fever is one of the most worrying things for parents. Remember that fever is not a disease itself—it is a sign of the body’s defences responding to infection. The goal is not only to reduce fever; observing other symptoms is also important.",
+            {
+                  "h": "How to care for your child at home"
+            },
+            {
+                  "ul": [
+                        "Measure the temperature with a thermometer—38°C or higher is a fever.",
+                        "Give fever medicine only as advised by a doctor for the child’s age; do not start antibiotics yourself.",
+                        "Offer plenty of fluids—breast milk, water or ORS—frequently in small amounts.",
+                        "Dress the child in light clothing. Use lukewarm water for sponging, not ice-cold water.",
+                        "Ensure rest and reduce play during the fever."
+                  ]
+            },
+            {
+                  "h": "Go to hospital if you see these signs"
+            },
+            {
+                  "ul": [
+                        "The child is drowsy, responds poorly or seems unconscious",
+                        "A seizure occurs",
+                        "Difficulty breathing or chest indrawing",
+                        "A dry mouth or greatly reduced urination (dehydration)",
+                        "Fever lasting more than three days or repeatedly returning",
+                        "Any fever in a baby younger than three months"
+                  ]
+            },
+            {
+                  "key": "Key message: Measure the fever, give fluids and watch the symptoms—and go to hospital without delay if danger signs appear."
+            }
+      ]
     }
   },
   {
@@ -123,7 +199,36 @@ const ARTICLES_DATA = [
     },
     en: {
       title: 'Diarrhoea and ORS: a simple life-saving measure',
-      excerpt: 'Dehydration — not the germ — is the main killer in diarrhoea. Correct ORS use prevents most hospitalisations.'
+      excerpt: 'Dehydration — not the germ — is the main killer in diarrhoea. Correct ORS use prevents most hospitalisations.',
+      body: [
+            "Worldwide, dehydration—not the germ itself—is the main cause of death from diarrhoea. Water and salts leave the body through repeated stools and vomiting, and this can quickly become dangerous for a child. The good news is that correct use of ORS (oral rehydration salts) can prevent much of this risk.",
+            {
+                  "h": "How to give ORS"
+            },
+            {
+                  "ul": [
+                        "Mix one packet of ORS with the specified amount of safe water—do not use more or less water.",
+                        "After every stool, give small amounts frequently.",
+                        "Do not give up if the child vomits—wait five to ten minutes and try again.",
+                        "Use mixed ORS within 24 hours and discard the remainder."
+                  ]
+            },
+            {
+                  "h": "Signs of dehydration—go to hospital if you see these"
+            },
+            {
+                  "ul": [
+                        "A dry mouth and tongue and increased thirst",
+                        "Much reduced urination or no urination",
+                        "Sunken eyes",
+                        "A limp, drowsy child who responds poorly"
+                  ]
+            },
+            {
+                  "key": "Key message: Start ORS as soon as diarrhoea begins—do this simple step before waiting for medical advice."
+            },
+            "Continue breastfeeding. A doctor may advise zinc supplementation. Be sure to see a doctor if there is blood in the stool, a high fever or no improvement in symptoms."
+      ]
     }
   },
   {
@@ -156,7 +261,37 @@ const ARTICLES_DATA = [
     },
     en: {
       title: 'A newborn’s first month: a guide for parents',
-      excerpt: 'The first month is the most delicate period. Cleanliness, warmth and breastfeeding form the foundation of newborn safety.'
+      excerpt: 'The first month is the most delicate period. Cleanliness, warmth and breastfeeding form the foundation of newborn safety.',
+      body: [
+            "A newborn’s immune system is still immature, so even a slight illness during the first month should be taken seriously. Cleanliness, warmth and breastfeeding form the foundation of care during this time.",
+            {
+                  "h": "Essential care during the first month"
+            },
+            {
+                  "ul": [
+                        "Start breastfeeding as soon as possible after birth; breast milk alone is sufficient for the first six months.",
+                        "Wash your hands with soap before holding the baby, and keep anyone who is ill away.",
+                        "Keep the umbilical cord clean and dry; do not apply anything to it unless a doctor instructs you.",
+                        "Place the baby on their back in their own bed, with no soft pillows or toys.",
+                        "Make sure the scheduled vaccines at birth (BCG, OPV-0 and Hepatitis-B) are given."
+                  ]
+            },
+            {
+                  "h": "Do not delay if you see these signs"
+            },
+            {
+                  "ul": [
+                        "An unusually hot or cold body",
+                        "Refusal to feed or weak sucking",
+                        "Excessive sleep or failure to respond",
+                        "Difficulty breathing or sounds like breathing stopping",
+                        "A seizure"
+                  ]
+            },
+            {
+                  "key": "Key message: For a newborn, do not simply “wait and see”—speak with a doctor as soon as you have concerns."
+            }
+      ]
     }
   },
   {
@@ -187,7 +322,35 @@ const ARTICLES_DATA = [
     },
     en: {
       title: 'Starting complementary foods after 6 months',
-      excerpt: 'Breast milk alone until six months, then gradual, one-at-a-time introduction of soft foods builds nutrition safely.'
+      excerpt: 'Breast milk alone until six months, then gradual, one-at-a-time introduction of soft foods builds nutrition safely.',
+      body: [
+            "From six months of age, a child’s nutritional needs increase and breast milk alone no longer meets them. This is the right time to begin complementary foods gradually. Move forward step by step without rushing.",
+            {
+                  "h": "How to begin"
+            },
+            {
+                  "ul": [
+                        "Start with soft, easily digestible foods—mashed rice, lentil water, boiled potato or pumpkin, and banana.",
+                        "Offer one new food at a time, then another after two or three days, so any allergy or problem can be identified.",
+                        "Gradually add well-cooked egg, fish, chicken, lentils and green leafy vegetables.",
+                        "Keep salt and sugar to a minimum; do not give honey before one year of age.",
+                        "Make sure food cannot cause choking—use small pieces and ensure it is soft enough."
+                  ]
+            },
+            {
+                  "h": "Foods to avoid"
+            },
+            {
+                  "ul": [
+                        "Whole nuts and whole pieces of grapes, which can cause choking",
+                        "Packaged snacks, chips, soft drinks and excess sugar",
+                        "Raw or undercooked egg and meat"
+                  ]
+            },
+            {
+                  "key": "Key message: Introduce complementary foods gradually, one at a time and in a soft form. Increase the amount according to the child’s interest and digestion."
+            }
+      ]
     }
   },
   {
@@ -212,7 +375,29 @@ const ARTICLES_DATA = [
     },
     en: {
       title: 'Common vaccine myths — and the facts',
-      excerpt: '“My child is healthy so vaccines aren’t needed” and similar myths raise the risk of preventable diseases.'
+      excerpt: '“My child is healthy so vaccines aren’t needed” and similar myths raise the risk of preventable diseases.',
+      body: [
+            "Immunisation is one of the most successful public-health initiatives in the world. Yet many misconceptions make parents hesitant. Let us examine a few common myths.",
+            {
+                  "h": "Myth 1: “My child is healthy, so vaccines are not needed”"
+            },
+            "This is wrong. Vaccines build protection before disease occurs; they do not work after a disease has appeared. Timely vaccination is therefore essential.",
+            {
+                  "h": "Myth 2: “Vaccines cause fever, so they are harmful”"
+            },
+            "A mild fever or swelling for one or two days after vaccination can be a normal sign that the immune system is responding and usually resolves on its own. In contrast, the actual diseases—measles, polio and tetanus—can cause life-threatening complications.",
+            {
+                  "h": "Myth 3: “If one dose is missed, the entire schedule must start again”"
+            },
+            "Usually this is not necessary. Go to a centre as soon as possible to complete the remaining doses, and keep the immunisation card with you.",
+            {
+                  "h": "Myth 4: “A vaccine cannot be given during a mild cold”"
+            },
+            "A mild cold usually does not prevent vaccination. If the child is more ill or has a fever, the dose may need to be postponed; centre staff and a doctor will decide.",
+            {
+                  "key": "Key message: Vaccination is protection. Complete every dose on time according to the immunisation card to protect your child."
+            }
+      ]
     }
   },
   {
@@ -244,7 +429,36 @@ const ARTICLES_DATA = [
     },
     en: {
       title: 'Common cold-cough or pneumonia? Know the difference',
-      excerpt: 'Most coughs are ordinary colds, but certain signs mean urgent care. Learn which warning signs matter.'
+      excerpt: 'Most coughs are ordinary colds, but certain signs mean urgent care. Learn which warning signs matter.',
+      body: [
+            "Colds and coughs are very common in children. Most viral colds clear on their own within a few days. But pneumonia—an infection of the lungs—can quickly become dangerous for a child, so recognising the difference is important.",
+            {
+                  "h": "Signs that may suggest an ordinary cold"
+            },
+            {
+                  "ul": [
+                        "Mild nasal congestion or a runny nose and occasional cough",
+                        "The child is active, playing and eating normally",
+                        "Breathing is not rapid and there is no difficulty breathing"
+                  ]
+            },
+            {
+                  "h": "Seek prompt care or go to hospital if these signs appear"
+            },
+            {
+                  "ul": [
+                        "Rapid breathing or difficulty breathing, including chest indrawing",
+                        "The child cannot eat or drink",
+                        "Bluish lips or face",
+                        "Cough with a high fever or a fever that does not improve",
+                        "The child is limp or excessively drowsy"
+                  ]
+            },
+            {
+                  "key": "Key message: Breathing difficulty must never be ignored—go to hospital immediately if you see it."
+            },
+            "If you are unsure, do not simply observe at home; have the child examined by a doctor. Keeping the child away from smoke and dust and completing vaccinations reduces the risk of pneumonia."
+      ]
     }
   },
   {
@@ -271,7 +485,29 @@ const ARTICLES_DATA = [
     },
     en: {
       title: 'Hand washing: the simplest, strongest medicine',
-      excerpt: 'Soap and water prevent diarrhoea, conjunctivitis and colds. Teach children — and practise it yourself.'
+      excerpt: 'Soap and water prevent diarrhoea, conjunctivitis and colds. Teach children — and practise it yourself.',
+      body: [
+            "According to the World Health Organization, handwashing can reduce deaths from diarrhoea by nearly half. Yet the action is extremely simple: soap and water.",
+            {
+                  "h": "When to wash hands"
+            },
+            {
+                  "ul": [
+                        "Before eating and before feeding a child",
+                        "After using the toilet",
+                        "After returning home from outside",
+                        "After changing a child’s nappy",
+                        "After contact with someone who is ill"
+                  ]
+            },
+            {
+                  "h": "How to wash"
+            },
+            "Rub with soap for at least 20 seconds—palms, backs of hands, between fingers and under nails—then rinse with clean water and dry.",
+            {
+                  "key": "Key message: Teaching handwashing from an early age is a lifelong gift of protection for your child."
+            }
+      ]
     }
   },
   {
@@ -298,7 +534,27 @@ const ARTICLES_DATA = [
     },
     en: {
       title: 'Safe use of medicine at home: 7 rules',
-      excerpt: 'Wrong medicine or dose can seriously harm a child. Follow these simple rules for storing and giving medicine at home.'
+      excerpt: 'Wrong medicine or dose can seriously harm a child. Follow these simple rules for storing and giving medicine at home.',
+      body: [
+            "Children’s medicine doses are determined according to weight and age—dividing an adult’s medicine is dangerous. Following a few simple rules for storing and giving medicine at home can help prevent major accidents.",
+            {
+                  "h": "Seven rules"
+            },
+            {
+                  "ul": [
+                        "Keep all medicine out of children’s reach with the cap closed.",
+                        "Do not start antibiotics, steroids or sleeping medicine without a doctor’s prescription.",
+                        "Check expiry dates regularly and discard expired medicine.",
+                        "Always use the same measuring spoon or syringe to measure a dose of the same medicine.",
+                        "Do not estimate doses yourself—follow the label instructions and your doctor’s advice.",
+                        "Report a medicine reaction immediately, such as a rash, breathing difficulty or unusual sleepiness.",
+                        "Tell the doctor about any other medicine being used, including homeopathic or herbal products."
+                  ]
+            },
+            {
+                  "key": "Key message: Do not rely on advice heard from others about medicine—a doctor’s prescription is the only reliable guide."
+            }
+      ]
     }
   }
 ];
