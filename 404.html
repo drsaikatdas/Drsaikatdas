@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পৃষ্ঠাটি পাওয়া যায়নি | ডাঃ সৈকত দাস</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Hind Siliguri","Noto Sans Bengali","Segoe UI",sans-serif; background:#07332f; color:#dcefe9; min-height:100vh; display:grid; place-items:center; text-align:center; padding:24px; line-height:1.7; }
+  .code { font-size:84px; font-weight:800; color:#e8a33d; line-height:1; }
+  h1 { font-size:30px; color:#fff; margin:14px 0 8px; }
+  p { color:#9fc6bc; max-width:440px; margin:0 auto 26px; }
+  a.btn { display:inline-block; background:#0e665c; color:#fff; text-decoration:none; font-weight:700; padding:13px 30px; border-radius:999px; }
+  a.btn:hover { background:#12806f; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="code">404</div>
+    <h1>পৃষ্ঠাটি পাওয়া যায়নি</h1>
+    <p>দুঃখিত, আপনি যে পৃষ্ঠাটি খুঁজছেন সেটি নেই বা সরানো হয়েছে। মূল পৃষ্ঠায় ফিরে যান — সেখানে চেম্বার ও সিরিয়ালের সব তথ্য পাবেন।</p>
+    <a class="btn" id="homeLink" href="./index.html">হোমপেজে ফিরে যান →</a>
+  </main>
+  <script>
+    // GitHub Pages-এ সঠিক base path ঠিক করা
+    (function () {
+      var link = document.getElementById('homeLink');
+      var parts = location.pathname.split('/').filter(Boolean);
+      if (location.hostname.endsWith('github.io') && parts.length > 0) {
+        link.href = location.origin + '/' + parts[0] + '/';
+      } else {
+        link.href = location.origin + '/';
+      }
+    })();
+  </script>
+</body>
+</html>
