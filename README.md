@@ -66,7 +66,9 @@ Static site (HTML + CSS + JavaScript) — GitHub Pages-এ সরাসরি de
 স্যারের ছবি `doctor.jpg` হিসেবে repo-র root-এ আছে (স্যারের Facebook থেকে নেওয়া) এবং homepage hero কার্ড ও about page-এ বসানো হয়েছে:
 
 ```html
-<img class="doctor-photo" src="doctor.jpg" alt="ডাঃ সৈকত দাস — নবজাতক ও শিশুরোগ চিকিৎসক, সুনামগঞ্জ" width="150" height="150">
+<figure class="doctor-frame">
+  <img class="doctor-photo" src="doctor.jpg" alt="ডাঃ সৈকত দাস — নবজাতক ও শিশুরোগ চিকিৎসক, সুনামগঞ্জ" width="750" height="1000">
+</figure>
 ```
 
 ছবি বদলাতে চাইলে একই নামে নতুন ফাইল আপলোড করলেই হবে। স্যারের Facebook: https://www.facebook.com/somudro.saikat2
