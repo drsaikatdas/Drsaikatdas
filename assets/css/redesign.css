@@ -239,6 +239,7 @@ button { cursor: pointer; }
 .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .sd-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .sd-icon--fill { fill: currentColor; stroke: none; }
+.sd-inline-icon { width: 1em; height: 1em; display: inline-block; flex: none; vertical-align: -.125em; }
 .skip-link {
   position: fixed; left: 16px; top: -100px; z-index: 1000;
   padding: 12px 20px; border-radius: 10px; background: var(--sd-sand); color: #172f38;
