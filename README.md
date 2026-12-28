@@ -62,14 +62,14 @@ Static site (HTML + CSS + JavaScript) — GitHub Pages-এ সরাসরি de
 
 > ⚠️ ফোন নম্বর `index.html`-এও লেখা আছে (call buttons)। নম্বর বদলালে **দুই জায়গাতেই** মিলিয়ে বদলান।
 
-### আসল ছবি যোগ করা
-`index.html`-এ hero কার্ডে `.avatar` ব্লকের জায়গায় (comment-এ নির্দেশনা দেওয়া আছে):
+### আসল ছবি (যোগ করা হয়েছে ✅)
+স্যারের ছবি `doctor.jpg` হিসেবে repo-র root-এ আছে (স্যারের Facebook থেকে নেওয়া) এবং homepage hero কার্ড ও about page-এ বসানো হয়েছে:
 
 ```html
-<img class="doctor-photo" src="doctor.jpg" alt="ডাঃ সৈকত দাস" width="150" height="150">
+<img class="doctor-photo" src="doctor.jpg" alt="ডাঃ সৈকত দাস — নবজাতক ও শিশুরোগ চিকিৎসক, সুনামগঞ্জ" width="150" height="150">
 ```
 
-ছবিটি repo-র root-এ রেখে এইভাবে বসান। **ছবির অনুমতি/মালিকানা নিশ্চিত করে তারপরই যোগ করুন** — বর্তমানে পরিচয় বোঝাতে monogram (সৈ) ব্যবহার করা হয়েছে, কোনো ভুয়া ছবি নয়।
+ছবি বদলাতে চাইলে একই নামে নতুন ফাইল আপলোড করলেই হবে। স্যারের Facebook: https://www.facebook.com/somudro.saikat2
 
 ### লেখা/অনুবাদ বদলানো
 `script.js`-এর `I18N.bn` ও `I18N.en` dictionary-তে। `index.html`-এর বাংলা লেখা হলো no-JS অবস্থার default — দুটো মিলিয়ে রাখুন।
@@ -83,7 +83,7 @@ Static site (HTML + CSS + JavaScript) — GitHub Pages-এ সরাসরি de
 - [ ] দুই চেম্বারের বর্তমান সময় ও visit fee
 - [ ] BMDC Reg. No. 81395 — BMDC portal-এ যাচাই
 - [ ] ব্যক্তিগত মোবাইল (01726-701012) সাইটে **ইচ্ছাকৃতভাবে দেওয়া হয়নি** — দিতে চাইলে নিশ্চিত হয়ে যোগ করুন
-- [ ] প্রোফাইলের আসল ছবি ও ব্যবহারের অনুমতি
+- [x] প্রোফাইলের আসল ছবি — স্যারের Facebook থেকে পাওয়া `doctor.jpg` যোগ করা হয়েছে
 
 ## 💻 Local-এ দেখা
 
