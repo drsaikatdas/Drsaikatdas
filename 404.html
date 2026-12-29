@@ -8,16 +8,37 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:"Hind Siliguri","Noto Sans Bengali","Segoe UI",sans-serif; background:#07332f; color:#dcefe9; min-height:100vh; display:grid; place-items:center; text-align:center; padding:24px; line-height:1.7; }
-  .code { font-size:84px; font-weight:800; color:#e8a33d; line-height:1; }
-  h1 { font-size:30px; color:#fff; margin:14px 0 8px; }
-  p { color:#9fc6bc; max-width:440px; margin:0 auto 26px; }
-  a.btn { display:inline-block; background:#0e665c; color:#fff; text-decoration:none; font-weight:700; padding:13px 30px; border-radius:999px; }
-  a.btn:hover { background:#12806f; }
+  body {
+    font-family:"Hind Siliguri","Noto Sans Bengali","Segoe UI",sans-serif;
+    background:
+      radial-gradient(560px 320px at 85% 0%, rgba(117,201,187,.16), transparent 62%),
+      linear-gradient(150deg, #0a2733 0%, #0d3542 58%, #0c4045 100%);
+    color:#cfe0e5; min-height:100vh; display:grid; place-items:center;
+    text-align:center; padding:24px; line-height:1.75;
+  }
+  .mark {
+    width:56px; height:56px; margin:0 auto 22px; display:grid; place-items:center;
+    border-radius:16px; background:linear-gradient(135deg,#0d766e,#15608c);
+    box-shadow:0 14px 30px rgba(3,18,25,.4);
+  }
+  .mark svg { width:30px; height:30px; fill:#fff; }
+  .code { font-size:72px; font-weight:800; color:#9adbd0; line-height:1; letter-spacing:.01em; }
+  h1 { font-size:29px; color:#fff; margin:12px 0 8px; }
+  p { color:#a9c6cf; max-width:450px; margin:0 auto 28px; font-size:16px; }
+  a.btn {
+    display:inline-block; background:linear-gradient(135deg,#17648f,#0f4a6e); color:#fff;
+    text-decoration:none; font-weight:700; font-size:15px;
+    padding:13px 30px; border-radius:12px; box-shadow:0 10px 24px rgba(3,18,25,.35);
+    transition:background .18s ease, transform .18s ease;
+  }
+  a.btn:hover { background:linear-gradient(135deg,#0f557d,#0b3b5c); transform:translateY(-1px); }
+  a.btn:focus-visible { outline:3px solid rgba(243,207,139,.85); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce) { a.btn { transition:none; } }
 </style>
 </head>
 <body>
   <main>
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></div>
     <div class="code">404</div>
     <h1>পৃষ্ঠাটি পাওয়া যায়নি</h1>
     <p>দুঃখিত, আপনি যে পৃষ্ঠাটি খুঁজছেন সেটি নেই বা সরানো হয়েছে। মূল পৃষ্ঠায় ফিরে যান — সেখানে চেম্বার ও সিরিয়ালের সব তথ্য পাবেন।</p>

@@ -283,7 +283,7 @@ const I18N = {
     vac_wk3: '১৪ সপ্তাহ', vac_r4v: 'Pentavalent-3, OPV-3, PCV-3, Rotavirus-3',
     vac_r5a: '৯ মাস', vac_r5v: 'MR-1 (হাম-রুবেলা)', vac_r5n: 'কিছু এলাকায় JE টিকা যোগ হতে পারে',
     vac_r6a: '১৫ মাস', vac_r6v: 'MR-2 (হাম-রুবেলা)', vac_r6n: 'দ্বিতীয় ডোজ',
-    vac_note: '⚠️ টিকার সময় হালকা জ্বর বা ফোলা স্বাভাবিক হতে পারে। শিশু অসুস্থ থাকলে টিকা দেওয়ার আগে চিকিৎসকের পরামর্শ নিন। সঠিক ও হালনাগাদ সূচির জন্য EPI কেন্দ্রে যোগাযোগ করুন।',
+    vac_note: 'টিকার সময় হালকা জ্বর বা ফোলা স্বাভাবিক হতে পারে। শিশু অসুস্থ থাকলে টিকা দেওয়ার আগে চিকিৎসকের পরামর্শ নিন। সঠিক ও হালনাগাদ সূচির জন্য EPI কেন্দ্রে যোগাযোগ করুন।',
     faq_eyebrow: 'সাধারণ প্রশ্ন', faq_title: 'জিজ্ঞাসা ও উত্তর',
     q1: 'সিরিয়াল কীভাবে নেব?', q1a: 'ডক্টর\'স ল্যাব সুনামগঞ্জের জন্য 01791-526158 নম্বরে এবং জামালগঞ্জের মেডিকো ডিজিটালের জন্য 01741-852610 নম্বরে কল করে সিরিয়াল নিন। এই পেজের ফর্ম থেকে তারিখ ও সময় বেছে WhatsApp বার্তাও পাঠাতে পারেন।',
     q2: 'প্রথমবার দেখাতে কী কী সঙ্গে আনব?', q2a: 'শিশুর টিকাদান কার্ড (যদি থাকে), আগের ব্যবস্থাপত্র ও ল্যাব রিপোর্ট সঙ্গে আনুন। শিশুর সমস্যা কবে থেকে শুরু হয়েছে তা সংক্ষেপে মনে রাখুন।',
@@ -301,7 +301,7 @@ const I18N = {
     footer_dl: 'ডক্টর\'স ল্যাব', footer_med: 'মেডিকো ডিজিটাল, জামালগঞ্জ',
     footer_addr: 'হাছন নগর, সুনামগঞ্জ সদর, সিলেট',
     rights: 'ডাঃ সৈকত দাস, সুনামগঞ্জ। সর্বস্বত্ব সংরক্ষিত।',
-    disclaimer: 'এই ওয়েবসাইটের চেম্বার তথ্য পাবলিক listing অনুযায়ী — সময়সূচী পরিবর্তন হতে পারে, ফোন করে নিশ্চিত করুন। জরুরি চিকিৎসার জন্য সরাসরি নিকটস্থ হাসপাতালে যোগাযোগ করুন। এই সাইটের স্বাস্থ্য তথ্য সাধারণ সচেতনতার জন্য, চিকিৎসকের পরামর্শের বিকল্প নয়।',
+    disclaimer: 'এই ওয়েবসাইটের চেম্বার তথ্য পাবলিক তালিকা অনুযায়ী — সময়সূচী পরিবর্তন হতে পারে, ফোন করে নিশ্চিত করুন। জরুরি চিকিৎসার জন্য সরাসরি নিকটস্থ হাসপাতালে যোগাযোগ করুন। এই সাইটের স্বাস্থ্য তথ্য সাধারণ সচেতনতার জন্য, চিকিৎসকের পরামর্শের বিকল্প নয়।',
     mb1: 'সুনামগঞ্জ সিরিয়াল', mb2: 'জামালগঞ্জ সিরিয়াল', mb3: 'সিরিয়াল নিন',
     /* dynamic / JS-only */
     status_open_until: 'এখন খোলা আছে — বন্ধ হবে {time}টায়',
@@ -333,7 +333,7 @@ const I18N = {
     footer_info: 'তথ্য ও টিপস',
     pg_about_t: 'ডাঃ সৈকত দাস সম্পর্কে',
     pg_about_lead: 'সুনামগঞ্জের নিজের মানুষের শিশুদের সেবায় নিবেদিত একজন নবজাতক ও শিশুরোগ চিকিৎসক — শিক্ষা, কর্মজীবন ও সংগঠনিক যাত্রার গল্প।',
-    pg_about_card: 'নবজাতক ও শিশুরোগ চিকিৎসক। বিএমডিসি রেজিস্ট্রেশন নং: ৮১৩৯৫। সরকারি স্বাস্থ্য সেবায় অভিজ্ঞতার পাশাপাশি সুনামগঞ্জ সদর ও জামালগঞ্জে চেম্বার সেবার listing থেকে তথ্য সংকলিত; আসার আগে ফোনে বর্তমান তথ্য নিশ্চিত করুন।',
+    pg_about_card: 'নবজাতক ও শিশুরোগ চিকিৎসক। বিএমডিসি রেজিস্ট্রেশন নং: ৮১৩৯৫। সরকারি স্বাস্থ্য সেবায় অভিজ্ঞতার পাশাপাশি সুনামগঞ্জ সদর ও জামালগঞ্জে চেম্বার সেবার তথ্য তালিকা থেকে সংকলিত; আসার আগে ফোনে বর্তমান তথ্য নিশ্চিত করুন।',
     pg_services_t: 'কোন সমস্যায় দেখাতে পারেন',
     pg_services_lead: 'নবজাতক থেকে কৈশোর — সাধারণ থেকে জটিল, প্রতিটি সমস্যার প্রাথমিক মূল্যায়ন, চিকিৎসা ও প্রয়োজনীয় ব্যবস্থাপনা। প্রতিটি সেবার বিস্তারিত নিচে দেওয়া হলো।',
     pg_chamber_t: 'কোথায়, কখন রোগী দেখেন',
@@ -486,7 +486,7 @@ const I18N = {
     vac_wk3: '14 weeks', vac_r4v: 'Pentavalent-3, OPV-3, PCV-3, Rotavirus-3',
     vac_r5a: '9 months', vac_r5v: 'MR-1 (Measles-Rubella)', vac_r5n: 'JE vaccine may be added in some areas',
     vac_r6a: '15 months', vac_r6v: 'MR-2 (Measles-Rubella)', vac_r6n: 'Second dose',
-    vac_note: '⚠️ Mild fever or swelling after vaccination can be normal. If your child is unwell, consult a doctor before vaccinating. For the correct, up-to-date schedule, contact your EPI centre.',
+    vac_note: 'Mild fever or swelling after vaccination can be normal. If your child is unwell, consult a doctor before vaccinating. For the correct, up-to-date schedule, contact your EPI centre.',
     faq_eyebrow: 'Common Questions', faq_title: 'Questions & Answers',
     q1: 'How do I get a serial?', q1a: 'Call Doctors Lab Sunamganj at 01791-526158, or Medico Digital Jamalganj at 01741-852610. You can also pick a date and time and send a WhatsApp message from the form on this page.',
     q2: 'What should I bring on the first visit?', q2a: 'Bring your child\'s immunisation card (if available), previous prescriptions and lab reports. Try to remember when the problem started.',
@@ -799,9 +799,7 @@ function setNav(open, returnFocus) {
   mainNav.classList.toggle('open', open);
   navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   navToggle.setAttribute('aria-label', open ? t('nav_close') : t('nav_open'));
-  const icon = navToggle.querySelector('span');
-  if (icon) icon.textContent = open ? '✕' : '☰';
-  else navToggle.textContent = open ? '✕' : '☰';
+  navToggle.classList.toggle('is-open', open);
   if (!open && returnFocus) navToggle.focus();
 }
 if (navToggle && mainNav) {
@@ -850,15 +848,19 @@ if ('IntersectionObserver' in window) {
   });
 }
 
-/* Reveal is intentionally subtle; content remains visible without JS. */
+/* Reveal is intentionally subtle; content remains visible without JS
+   (the html.sd-reveal gate is only added when IO + motion are OK). */
 const revealEls = $$('.reveal');
-if ('IntersectionObserver' in window && revealEls.length) {
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('IntersectionObserver' in window && revealEls.length && !reducedMotion) {
   const revealObs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObs.unobserve(entry.target); }
     });
   }, { threshold: 0.08 });
   revealEls.forEach((el) => revealObs.observe(el));
+  /* Safety net: never leave content hidden if observation stalls. */
+  setTimeout(() => revealEls.forEach((el) => el.classList.add('visible')), 4000);
 } else revealEls.forEach((el) => el.classList.add('visible'));
 
 /* ---------------- Counters (legacy homepage) ---------------- */
