@@ -209,6 +209,30 @@
       }
     }
   }
+  function updateChamberDetails() {
+    const preview = $('#chamberPreview');
+    if (!preview || !elements) return;
+    const item = chamber(elements.chamber.value);
+    if (!item) return;
+    const utils = global.SDChamberUtils;
+    preview.setAttribute('data-chamber', item.id);
+
+    const name = $('#chamberPreviewName');
+    const hours = $('#chamberPreviewHours');
+    if (name) name.textContent = utils ? utils.text(item.name, language()) : item.name.bn;
+    if (hours) hours.textContent = utils ? utils.scheduleLines(item, language()).join('; ') : '';
+
+    const call = $('#chamberPreviewCall');
+    if (call) call.href = 'tel:' + item.phone;
+    const phone = $('#chamberPreviewPhone');
+    if (phone) phone.textContent = item.phoneDisplay;
+
+    const whatsapp = $('#chamberPreviewWhatsapp');
+    if (whatsapp) whatsapp.href = 'https://wa.me/' + item.whatsapp;
+    const whatsappNumber = $('#chamberPreviewWhatsappNumber');
+    if (whatsappNumber) whatsappNumber.textContent = item.phoneDisplay;
+  }
+
   function renderChamberOptions() {
     if (!elements) return;
     const selected = elements.chamber.value || 'dl';
@@ -409,6 +433,7 @@
       renderDateOptions();
       buildSlots();
       updateBookingCall();
+      updateChamberDetails();
       clearError(elements.date, errorField('err-date'));
       clearError(elements.slot, errorField('err-slot'));
     });
@@ -446,6 +471,7 @@
     renderDateOptions();
     buildSlots();
     updateBookingCall();
+    updateChamberDetails();
   }
   function init() {
     const form = $('#bookingForm');
@@ -469,10 +495,11 @@
     renderDateOptions();
     buildSlots();
     updateBookingCall();
+    updateChamberDetails();
     bind();
   }
 
-  const api = { init, refresh, buildSlots, updateBookingCall, getSlots, firstAvailableDate, buildMessage, buildWhatsAppUrl, normalizePhone, isValidPhone, parseDate, localISODate };
+  const api = { init, refresh, buildSlots, updateBookingCall, updateChamberDetails, getSlots, firstAvailableDate, buildMessage, buildWhatsAppUrl, normalizePhone, isValidPhone, parseDate, localISODate };
   global.SDBooking = api;
   init();
   document.addEventListener('sd:languagechange', () => { invalidateReview(); refresh(); });

@@ -188,7 +188,7 @@
     return '<a class="btn btn-primary" data-chamber-phone="' + chamber.id + '" data-phone-index="0" href="tel:' + escapeHTML(chamber.phone) + '">' + escapeHTML(label.call) + '</a>' +
       '<a class="btn btn-outline" data-chamber-whatsapp="' + chamber.id + '" href="https://wa.me/' + escapeHTML(chamber.whatsapp) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(label.whatsapp) + '</a>' +
       '<a class="btn btn-outline" data-chamber-map="' + chamber.id + '" href="' + escapeHTML(safeUrl(chamber.maps)) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(label.map) + ' ↗</a>' +
-      '<a class="btn btn-outline" href="appointment.html?chamber=' + encodeURIComponent(chamber.id) + '">' + escapeHTML(label.book) + '</a>';
+      '<a class="btn btn-outline" href="appointment.html?chamber=' + encodeURIComponent(chamber.id) + '#bookingForm">' + escapeHTML(label.book) + '</a>';
   }
   function statusHTML(id) {
     return '<span class="live-dot" id="dot-' + id + '" aria-hidden="true"></span><span id="status-' + id + '">…</span>';

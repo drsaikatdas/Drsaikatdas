@@ -302,7 +302,7 @@ const I18N = {
     footer_addr: 'হাছন নগর, সুনামগঞ্জ সদর, সিলেট',
     rights: 'ডাঃ সৈকত দাস, সুনামগঞ্জ। সর্বস্বত্ব সংরক্ষিত।',
     disclaimer: 'এই ওয়েবসাইটের চেম্বার তথ্য পাবলিক listing অনুযায়ী — সময়সূচী পরিবর্তন হতে পারে, ফোন করে নিশ্চিত করুন। জরুরি চিকিৎসার জন্য সরাসরি নিকটস্থ হাসপাতালে যোগাযোগ করুন। এই সাইটের স্বাস্থ্য তথ্য সাধারণ সচেতনতার জন্য, চিকিৎসকের পরামর্শের বিকল্প নয়।',
-    mb1: 'সুনামগঞ্জ সিরিয়াল', mb2: 'জামালগঞ্জ সিরিয়াল', mb3: 'বার্তা পাঠান',
+    mb1: 'সুনামগঞ্জ সিরিয়াল', mb2: 'জামালগঞ্জ সিরিয়াল', mb3: 'সিরিয়াল নিন',
     /* dynamic / JS-only */
     status_open_until: 'এখন খোলা আছে — বন্ধ হবে {time}টায়',
     status_opens_today: 'এখন বন্ধ — আজ {time}টায় খুলবে',
@@ -505,7 +505,7 @@ const I18N = {
     footer_addr: 'Hasnanagar, Sunamganj Sadar, Sylhet',
     rights: 'Dr. Saikat Das, Sunamganj. All rights reserved.',
     disclaimer: 'Chamber information on this website is based on public listings — schedules may change, please confirm by phone. For emergency care, contact your nearest hospital directly. Health information here is for general awareness and is not a substitute for a doctor\'s advice.',
-    mb1: 'Sunamganj Serial', mb2: 'Jamalganj Serial', mb3: 'Send Message',
+    mb1: 'Sunamganj Serial', mb2: 'Jamalganj Serial', mb3: 'Book appointment',
     status_open_until: 'Open now — closes at {time}',
     status_opens_today: 'Closed now — opens today at {time}',
     status_opens_tomorrow: 'Closed now — opens tomorrow at {time}',
@@ -584,6 +584,8 @@ Object.assign(I18N.bn, {
   booking_whatsapp_opened: 'WhatsApp খুলেছে। এটি নিশ্চিতকৃত সিরিয়াল নয়—চেম্বারের উত্তর অপেক্ষা করুন।',
   call_dl_short: "ডক্টর'স ল্যাব: 01791-526158",
   call_med_short: 'মেডিকো ডিজিটাল: 01741-852610',
+  selected_chamber: 'নির্বাচিত চেম্বার',
+  selected_chamber_hint: 'চেম্বার বদলালে সময় ও WhatsApp নম্বর স্বয়ংক্রিয়ভাবে আপডেট হবে।',
   nav_open: 'মেনু খুলুন', nav_close: 'মেনু বন্ধ করুন'
 });
 Object.assign(I18N.en, {
@@ -597,6 +599,8 @@ Object.assign(I18N.en, {
   booking_whatsapp_opened: 'WhatsApp should open. This is not a confirmed appointment—wait for the chamber to reply.',
   call_dl_short: 'Doctors Lab: 01791-526158',
   call_med_short: 'Medico Digital: 01741-852610',
+  selected_chamber: 'Selected chamber',
+  selected_chamber_hint: 'The schedule and WhatsApp number update automatically when you change chambers.',
   nav_open: 'Open navigation menu', nav_close: 'Close navigation menu'
 });
 
