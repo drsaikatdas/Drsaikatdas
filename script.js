@@ -151,19 +151,17 @@
 })();
 
 const CONFIG = {
-  chambers: {
-    dl: {
-      whatsapp: '8801791526158',
-      // JS day: 0=Sun ... 5=Fri, 6=Sat | Doctors Lab: Fri 9-20, others 15-22
-      hoursForDay: (day) => (day === 5 ? [9, 20] : [15, 22])
-    },
-    med: {
-      whatsapp: '8801741852610',
-      // Medico Jamalganj: Sunday only 14-19
-      hoursForDay: (day) => (day === 0 ? [14, 19] : null)
-    }
-  }
+  chambers: {}
 };
+// Chamber details live in assets/js/chambers.js so every view and the
+// booking controller use one source. That module is loaded before this file.
+if (typeof window !== 'undefined' && window.SD_CHAMBERS) {
+  Object.entries(window.SD_CHAMBERS).forEach(([id, chamber]) => {
+    CONFIG.chambers[id] = Object.assign({}, chamber, {
+      hoursForDay: (day) => window.SDChamberUtils.hoursForDay(id, day)
+    });
+  });
+}
 
 /* ---------------- i18n dictionary ---------------- */
 const I18N = {
@@ -602,6 +600,45 @@ Object.assign(I18N.en, {
   nav_open: 'Open navigation menu', nav_close: 'Close navigation menu'
 });
 
+Object.assign(I18N.bn, {
+  err_chamber: 'অনুগ্রহ করে একটি চেম্বার বেছে নিন।',
+  err_date_closed: 'এই চেম্বারে নির্বাচিত দিনে রোগী দেখা হয় না — অন্য তারিখ বেছে নিন।',
+  quick_date_label: 'দ্রুত তারিখ বেছে নিন',
+  quick_date_pick: '— সময়সূচীর তারিখ বেছে নিন —',
+  quick_date_note: 'বন্ধ দিনের তালিকা নিষ্ক্রিয়; এটি লাইভ উপলব্ধতা নয়। চেম্বার নিশ্চিত করবে।',
+  slot_availability_note: 'এই সময়গুলো অনুরোধের জন্য; লাইভ উপলব্ধতা নয়। চেম্বার নিশ্চিত করবে।',
+  review_title: 'সিরিয়ালের অনুরোধ পর্যালোচনা করুন',
+  review_note: 'WhatsApp খোলার আগে তথ্য মিলিয়ে নিন। চেম্বার নিশ্চিত না করলে সিরিয়াল নিশ্চিত নয়।',
+  review_open: 'WhatsApp-এ অনুরোধ খুলুন', review_edit: 'তথ্য বদলান', review_submit: 'অনুরোধ পর্যালোচনা করুন',
+  booking_opened: 'WhatsApp খোলা হয়েছে। বার্তাটি পাঠিয়ে চেম্বারের উত্তর অপেক্ষা করুন।',
+  booking_fallback: 'WhatsApp স্বয়ংক্রিয়ভাবে খুলল না। নিচের নিরাপদ লিংকটি ব্যবহার করুন।',
+  booking_error: 'WhatsApp খোলা যায়নি। নিচের লিংকটি ব্যবহার করে আবার চেষ্টা করুন।',
+  booking_duplicate: 'এই অনুরোধ ইতিমধ্যে প্রস্তুত আছে। তথ্য বদলালে নতুন করে পর্যালোচনা করুন।',
+  closed: 'বন্ধ',
+  booking_privacy: 'প্রথমে তথ্য পর্যালোচনা করুন, তারপর WhatsApp-এ অনুরোধ খুলুন। এই সাইটে রোগীর তথ্য সংরক্ষণ করা হয় না।',
+  contact_privacy: 'বার্তাটি WhatsApp-এ খুলবে। পাঠানো আপনার সিদ্ধান্ত; এই সাইটে তথ্য সংরক্ষণ করা হয় না।',
+  privacy_link: 'গোপনীয়তা নীতি'
+});
+Object.assign(I18N.en, {
+  err_chamber: 'Please choose a chamber.',
+  err_date_closed: 'This chamber does not see patients on the selected day — please choose another date.',
+  quick_date_label: 'Choose an upcoming schedule date',
+  quick_date_pick: '— choose a schedule date —',
+  quick_date_note: 'Closed days are disabled in this list; this is not live availability. The chamber will confirm.',
+  slot_availability_note: 'These are request times, not live availability. The chamber will confirm.',
+  review_title: 'Review your appointment request',
+  review_note: 'Check the details before opening WhatsApp. The chamber must confirm before the appointment is final.',
+  review_open: 'Open request in WhatsApp', review_edit: 'Edit details', review_submit: 'Review request',
+  booking_opened: 'WhatsApp should have opened. Send the message and wait for the chamber to reply.',
+  booking_fallback: 'WhatsApp did not open automatically. Use the safe link below.',
+  booking_error: 'WhatsApp could not be opened. Please try the link below.',
+  booking_duplicate: 'This request is already prepared. Edit the details to start a new review.',
+  closed: 'Closed',
+  booking_privacy: 'Review the details first, then open the request in WhatsApp. Patient information is not stored on this website.',
+  contact_privacy: 'The message will open in WhatsApp. Sending it is your choice; information is not stored on this website.',
+  privacy_link: 'Privacy notice'
+});
+
 /* Fix a typo guard: ensure bn q3a is clean */
 I18N.bn.q3a = I18N.bn.q3a.replace('পর্যায়... ', '');
 
@@ -626,6 +663,8 @@ try {
 const $ = (s, c) => (c || document).querySelector(s);
 const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
 const t = (key) => (I18N[LANG] && I18N[LANG][key]) || I18N.bn[key] || key;
+// Shared read-only text bridge for the dedicated booking controller.
+window.SDText = { t: (key) => t(key), getLang: () => LANG };
 const dayName = (d) => (I18N[LANG].days || I18N.bn.days)[d.getDay()];
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -707,7 +746,7 @@ function applyLanguage(lang) {
     const inline = inlineTranslation(el, LANG);
     const key = el.getAttribute('data-i18n');
     const val = inline !== undefined ? inline : ((I18N[LANG] && I18N[LANG][key]) || I18N.bn[key]);
-    if (val !== undefined) el.innerHTML = val;
+    if (val !== undefined) el.innerHTML = window.SDUtils ? window.SDUtils.sanitizeHTML(val) : val;
   });
   $$('[data-i18n-ph], [data-bn-ph][data-en-ph]').forEach((el) => {
     const inline = inlineTranslation(el, LANG, '-ph');
@@ -725,8 +764,10 @@ function applyLanguage(lang) {
   }
   $$('.counter').forEach((el) => { el.textContent = fmtDigits(el.getAttribute('data-count')); });
   updateShareLink();
-  refreshDynamic();
+  // Renderers listen for this event first; live status is refreshed afterwards
+  // so replacing a chamber card cannot leave a stale “…” status behind.
   document.dispatchEvent(new CustomEvent('sd:languagechange', { detail: { lang: LANG } }));
+  refreshDynamic();
 }
 
 const langToggle = $('#langToggle');
@@ -866,8 +907,7 @@ function refreshStatus() {
 
 function refreshDynamic() {
   refreshStatus();
-  buildSlots();
-  updateBookingCall();
+  if (window.SDBooking) window.SDBooking.refresh();
   if (activeSymptom) renderSymptom(activeSymptom);
 }
 
@@ -908,204 +948,6 @@ $$('.sym-chip').forEach((chip, index, chips) => {
     chips[next].focus(); chips[next].click();
   });
 });
-
-/* ---------------- Appointment form: slots + WhatsApp ---------------- */
-const form = $('#bookingForm');
-const chamberSelect = $('#chamberSelect');
-const dateInput = $('#visitDate');
-const slotSelect = $('#slotSelect');
-const slotHint = $('#slotHint');
-
-function updateBookingCall() {
-  const call = $('#bookingCall');
-  if (!call || !chamberSelect) return;
-  const isMed = chamberSelect.value === 'med';
-  call.href = isMed ? 'tel:+8801741852610' : 'tel:+8801791526158';
-  const label = call.querySelector('span');
-  if (label) label.textContent = t(isMed ? 'call_med_short' : 'call_dl_short');
-}
-
-function buildSlots() {
-  if (!slotSelect || !chamberSelect || !dateInput) return;
-  const chamberId = chamberSelect.value;
-  const dateStr = dateInput.value;
-  const previous = slotSelect.value;
-  slotSelect.innerHTML = '';
-  const placeholder = document.createElement('option');
-  placeholder.value = '';
-  placeholder.textContent = dateStr ? t('slot_pick') : t('slot_pick_date');
-  slotSelect.appendChild(placeholder);
-  slotSelect.disabled = false;
-  slotSelect.removeAttribute('data-available');
-  if (slotHint) { slotHint.textContent = ''; slotHint.classList.remove('warn'); }
-  if (!dateStr) return;
-
-  const date = parseLocalDate(dateStr);
-  if (Number.isNaN(date.getTime())) {
-    if (slotHint) { slotHint.textContent = t('err_date'); slotHint.classList.add('warn'); }
-    slotSelect.disabled = true;
-    return;
-  }
-  const hours = CONFIG.chambers[chamberId] && CONFIG.chambers[chamberId].hoursForDay(date.getDay());
-  if (!hours) {
-    if (slotHint) { slotHint.textContent = t('slot_hint_med_closed'); slotHint.classList.add('warn'); }
-    slotSelect.disabled = true;
-    return;
-  }
-
-  const now = new Date();
-  const isToday = localISODate(date) === localISODate(now);
-  let count = 0;
-  const available = [];
-  for (let mins = hours[0] * 60; mins < hours[1] * 60; mins += 30) {
-    if (isToday) {
-      const slotDate = new Date(date);
-      slotDate.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
-      if (slotDate <= now) continue;
-    }
-    const value = pad(Math.floor(mins / 60)) + ':' + pad(mins % 60);
-    available.push(value);
-    const opt = document.createElement('option');
-    opt.value = value;
-    opt.textContent = fmtTime(Math.floor(mins / 60), mins % 60);
-    slotSelect.appendChild(opt);
-    count++;
-  }
-  slotSelect.setAttribute('data-available', available.join(','));
-  if (available.includes(previous)) slotSelect.value = previous;
-  if (count === 0) {
-    slotSelect.disabled = true;
-    if (slotHint) { slotHint.textContent = t('slot_hint_none'); slotHint.classList.add('warn'); }
-  } else if (slotHint) {
-    const key = chamberId === 'med' ? 'slot_hint_med_ok' : 'slot_hint_dl';
-    slotHint.textContent = t(key).replace('{day}', dayName(date)).replace('{range}', fmtRange(hours));
-  }
-}
-
-function setFieldError(inputId, errId, msgKey) {
-  const input = document.getElementById(inputId);
-  const err = document.getElementById(errId);
-  if (input) {
-    input.classList.toggle('invalid', !!msgKey);
-    input.setAttribute('aria-invalid', msgKey ? 'true' : 'false');
-  }
-  if (err) {
-    err.hidden = !msgKey;
-    err.textContent = msgKey ? t(msgKey) : '';
-  }
-  return !msgKey;
-}
-
-function clearFieldError(input, errId) {
-  if (!input) return;
-  input.classList.remove('invalid');
-  input.setAttribute('aria-invalid', 'false');
-  const err = document.getElementById(errId);
-  if (err) { err.hidden = true; err.textContent = ''; }
-}
-
-function showBookingStatus(url) {
-  const status = $('#bookingStatus');
-  if (!status) { toast(t('booking_whatsapp_opened')); return; }
-  status.hidden = false;
-  status.classList.remove('error');
-  status.innerHTML = '';
-  const strong = document.createElement('strong');
-  strong.textContent = t('booking_request_ready');
-  const note = document.createElement('span');
-  note.textContent = ' ' + t('wa_request_note') + ' ';
-  const fallback = document.createElement('a');
-  fallback.href = url;
-  fallback.target = '_blank';
-  fallback.rel = 'noopener noreferrer';
-  fallback.textContent = t('booking_open_whatsapp');
-  status.append(strong, note, fallback);
-}
-
-if (form) {
-  const todayISO = localISODate(new Date());
-  dateInput.min = todayISO;
-  if (!dateInput.value) dateInput.value = todayISO;
-
-  const refreshChamber = () => { buildSlots(); updateBookingCall(); };
-  [chamberSelect, dateInput].forEach((el) => el.addEventListener('change', () => {
-    refreshChamber();
-    clearFieldError(dateInput, 'err-date');
-    clearFieldError(slotSelect, 'err-slot');
-  }));
-  slotSelect.addEventListener('change', () => clearFieldError(slotSelect, 'err-slot'));
-  [['patientName', 'err-name'], ['patientAge', 'err-age'], ['guardianPhone', 'err-phone'], ['problemText', 'err-problem']].forEach(([id, errId]) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('input', () => clearFieldError(el, errId));
-  });
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const name = $('#patientName').value.trim();
-    const age = $('#patientAge').value.trim();
-    const phoneRaw = $('#guardianPhone').value.trim();
-    const chamberId = chamberSelect.value;
-    const dateStr = dateInput.value;
-    const slot = slotSelect.value;
-    const problem = $('#problemText').value.trim();
-    const today = localISODate(new Date());
-    let ok = true;
-    let firstBad = null;
-    const check = (good, inputId, errId, key) => {
-      const valid = setFieldError(inputId, errId, good ? null : key);
-      if (!valid) { ok = false; if (!firstBad) firstBad = document.getElementById(inputId); }
-    };
-
-    check(name.length >= 2, 'patientName', 'err-name', 'err_name');
-    check(age.length >= 1 && age.length <= 80, 'patientAge', 'err-age', 'err_age');
-    const phoneClean = normalizeDigits(phoneRaw).replace(/[\s\-()]/g, '');
-    check(/^(?:\+880|00880|0)1[3-9]\d{8}$/.test(phoneClean), 'guardianPhone', 'err-phone', 'err_phone');
-    const date = parseLocalDate(dateStr);
-    const dateOk = !!dateStr && !Number.isNaN(date.getTime()) && dateStr >= today;
-    check(dateOk, 'visitDate', 'err-date', 'err_date');
-    if (dateOk && chamberId === 'med' && date.getDay() !== 0) {
-      check(false, 'visitDate', 'err-date', 'err_date_med');
-    }
-    const available = (slotSelect.getAttribute('data-available') || '').split(',').filter(Boolean);
-    check(!!slot && available.includes(slot) && !slotSelect.disabled, 'slotSelect', 'err-slot', 'err_slot_invalid');
-    check(problem.length >= 3 && problem.length <= 300, 'problemText', 'err-problem', 'err_problem');
-
-    if (!ok) {
-      toast(t('toast_fix'), true);
-      if (firstBad) firstBad.focus();
-      return;
-    }
-
-    const dateLabel = date.toLocaleDateString(LANG === 'bn' ? 'bn-BD' : 'en-GB', {
-      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-    });
-    const [sh, sm] = slot.split(':').map(Number);
-    const slotLabel = fmtTime(sh, sm);
-    const chamberName = chamberId === 'med' ? t('chamber_med_long') : t('chamber_dl_long');
-    const lines = [
-      t('wa_greeting'), '',
-      t('wa_name') + ': ' + name,
-      t('wa_age') + ': ' + age,
-      t('wa_phone') + ': ' + phoneRaw,
-      t('wa_chamber') + ': ' + chamberName,
-      t('wa_date') + ': ' + dateLabel,
-      t('wa_time') + ': ' + slotLabel,
-      t('wa_problem') + ': ' + problem,
-      '', t('wa_request_note')
-    ];
-    const number = CONFIG.chambers[chamberId].whatsapp;
-    const url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(lines.join('\n'));
-    showBookingStatus(url);
-    // A user-initiated link click avoids popup-blocker surprises and keeps a fallback visible.
-    const whatsappLink = document.createElement('a');
-    whatsappLink.href = url;
-    whatsappLink.target = '_blank';
-    whatsappLink.rel = 'noopener noreferrer';
-    document.body.appendChild(whatsappLink);
-    whatsappLink.click();
-    whatsappLink.remove();
-  });
-}
 
 /* ---------------- Share / copy ---------------- */
 function updateShareLink() {
@@ -1150,8 +992,7 @@ $$('.faq-list details').forEach((d) => {
   if (yearEl) yearEl.textContent = fmtDigits(new Date().getFullYear());
   applyLanguage(LANG);
   refreshStatus();
-  buildSlots();
-  updateBookingCall();
+  if (window.SDBooking) window.SDBooking.refresh();
   onScroll();
   setInterval(refreshStatus, 60000);
 })();

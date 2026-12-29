@@ -317,7 +317,7 @@ try {
       <div class="sd-booking-copy">
         <p class="sd-eyebrow" data-bn="সিরিয়াল বুকিং" data-en="Appointment request">সিরিয়াল বুকিং</p>
         <h2 id="bookingTitle" data-bn="আপনার পছন্দের চেম্বারে সিরিয়ালের অনুরোধ পাঠান" data-en="Request a serial at your preferred chamber">আপনার পছন্দের চেম্বারে সিরিয়ালের অনুরোধ পাঠান</h2>
-        <p data-bn="ফর্ম পূরণ করলে WhatsApp-এ প্রস্তুত বার্তা খুলে যাবে। এটি সিরিয়ালের অনুরোধ; চেম্বার থেকে নিশ্চিতকরণ পাওয়ার পরই সময় চূড়ান্ত হবে।" data-en="Complete the form to open a prepared WhatsApp message. This is a request—the chamber must confirm before the appointment is final.">ফর্ম পূরণ করলে WhatsApp-এ প্রস্তুত বার্তা খুলে যাবে। এটি সিরিয়ালের অনুরোধ; চেম্বার থেকে নিশ্চিতকরণ পাওয়ার পরই সময় চূড়ান্ত হবে।</p>
+        <p data-bn="প্রথমে তথ্য পর্যালোচনা করুন, তারপর WhatsApp-এ অনুরোধ খুলুন। চেম্বার নিশ্চিত না করলে সিরিয়াল নিশ্চিত নয়।" data-en="Review the details first, then open the request in WhatsApp. The appointment is not final until the chamber confirms.">প্রথমে তথ্য পর্যালোচনা করুন, তারপর WhatsApp-এ অনুরোধ খুলুন। চেম্বার নিশ্চিত না করলে সিরিয়াল নিশ্চিত নয়।</p>
         <ol class="sd-booking-steps">
           <li data-bn="চেম্বার ও পছন্দের তারিখ বেছে নিন" data-en="Choose a chamber and preferred date">চেম্বার ও পছন্দের তারিখ বেছে নিন</li>
           <li data-bn="উপলব্ধ সময়-স্লট থেকে পছন্দের সময় seçin" data-en="Choose a preferred time from the chamber schedule">উপলব্ধ সময়-স্লট থেকে পছন্দের সময় seçin</li>
@@ -325,23 +325,32 @@ try {
         </ol>
         <div class="sd-direct-card"><strong data-bn="সরাসরি কল করতে চান?" data-en="Prefer to call?">সরাসরি কল করতে চান?</strong><div class="sd-direct-links"><a id="bookingCall" href="tel:+8801791526158"><span data-bn="ডক্টর'স ল্যাব: 01791-526158" data-en="Doctors Lab: 01791-526158">ডক্টর'স ল্যাব: 01791-526158</span><svg class="sd-icon" aria-hidden="true"><use href="#i-phone"></use></svg></a><a href="tel:+8801741852610"><span data-bn="মেডিকো ডিজিটাল: 01741-852610" data-en="Medico Digital: 01741-852610">মেডিকো ডিজিটাল: 01741-852610</span><svg class="sd-icon" aria-hidden="true"><use href="#i-phone"></use></svg></a></div></div>
       </div>
-      <form class="sd-form" id="bookingForm" novalidate>
+      <form class="sd-form" id="bookingForm" novalidate onsubmit="return false">
         <div class="sd-form-heading"><p class="sd-eyebrow" data-bn="সিরিয়ালের অনুরোধ" data-en="Appointment request">সিরিয়ালের অনুরোধ</p><h3 data-bn="আপনার তথ্য দিন" data-en="Tell us about the visit">আপনার তথ্য দিন</h3><p data-bn="* চিহ্নিত ঘরগুলো পূরণ করুন" data-en="Complete the required fields marked *">* চিহ্নিত ঘরগুলো পূরণ করুন</p></div>
         <label class="sd-field" for="patientName"><span data-bn="অভিভাবক / রোগীর নাম *" data-en="Parent / patient name *">অভিভাবক / রোগীর নাম *</span><input type="text" id="patientName" name="patientName" required autocomplete="name" placeholder="যেমন: আরিফুল ইসলাম" data-i18n-ph="f_name_ph" aria-describedby="err-name"><small class="field-error" id="err-name" role="alert" hidden></small></label>
         <div class="sd-form-grid">
           <label class="sd-field" for="patientAge"><span data-bn="শিশুর বয়স *" data-en="Child's age *">শিশুর বয়স *</span><input type="text" id="patientAge" name="patientAge" required placeholder="যেমন: ২ বছর ৩ মাস" data-i18n-ph="f_age_ph" aria-describedby="err-age"><small class="field-error" id="err-age" role="alert" hidden></small></label>
           <label class="sd-field" for="guardianPhone"><span data-bn="অভিভাবকের মোবাইল *" data-en="Guardian's mobile *">অভিভাবকের মোবাইল *</span><input type="tel" id="guardianPhone" name="guardianPhone" required autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX" aria-describedby="err-phone"><small class="field-error" id="err-phone" role="alert" hidden></small></label>
         </div>
-        <label class="sd-field" for="chamberSelect"><span data-bn="পছন্দের চেম্বার *" data-en="Preferred chamber *">পছন্দের চেম্বার *</span><select id="chamberSelect" name="chamberSelect" required aria-describedby="slotHint"><option value="dl" data-i18n="opt_dl">ডক্টর'স ল্যাব, সুনামগঞ্জ</option><option value="med" data-i18n="opt_med">মেডিকো ডিজিটাল, জামালগঞ্জ (শুধু রবিবার)</option></select></label>
+        <label class="sd-field" for="chamberSelect"><span data-bn="পছন্দের চেম্বার *" data-en="Preferred chamber *">পছন্দের চেম্বার *</span><select id="chamberSelect" name="chamberSelect" required aria-describedby="slotHint err-chamber"><option value="dl" data-i18n="opt_dl">ডক্টর'স ল্যাব, সুনামগঞ্জ</option><option value="med" data-i18n="opt_med">মেডিকো ডিজিটাল, জামালগঞ্জ (শুধু রবিবার)</option></select><small class="field-error" id="err-chamber" role="alert" hidden></small></label>
         <div class="sd-form-grid">
           <label class="sd-field" for="visitDate"><span data-bn="পছন্দের তারিখ *" data-en="Preferred date *">পছন্দের তারিখ *</span><input type="date" id="visitDate" name="visitDate" required aria-describedby="err-date"><small class="field-error" id="err-date" role="alert" hidden></small></label>
           <label class="sd-field" for="slotSelect"><span data-bn="পছন্দের সময় *" data-en="Preferred time *">পছন্দের সময় *</span><select id="slotSelect" name="slotSelect" required aria-describedby="slotHint err-slot"><option value="" data-i18n="slot_pick">— সময় বেছে নিন —</option></select><small class="field-error" id="err-slot" role="alert" hidden></small></label>
         </div>
         <p class="sd-slot-hint slot-hint" id="slotHint" role="status"></p>
         <label class="sd-field" for="problemText"><span data-bn="সমস্যার সংক্ষিপ্ত বিবরণ *" data-en="Short description of the problem *">সমস্যার সংক্ষিপ্ত বিবরণ *</span><textarea id="problemText" name="problemText" rows="4" required maxlength="300" placeholder="যেমন: ২ দিন ধরে জ্বর, সর্দি-কাশি আছে…" data-i18n-ph="f_problem_ph" aria-describedby="problemHint err-problem"></textarea><small class="sd-field-hint" id="problemHint" data-bn="শুধু সংক্ষিপ্ত বর্ণনা লিখুন; বিস্তারিত সংবেদনশীল চিকিৎসা তথ্য দেবেন না।" data-en="Keep it brief. Please do not share detailed medical history or documents.">শুধু সংক্ষিপ্ত বর্ণনা লিখুন; বিস্তারিত সংবেদনশীল চিকিৎসা তথ্য দেবেন না।</small><small class="field-error" id="err-problem" role="alert" hidden></small></label>
-        <button type="submit" class="btn btn-whatsapp btn-block btn-lg"><svg class="sd-icon sd-icon--fill" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-bn="WhatsApp-এ সিরিয়ালের অনুরোধ পাঠান" data-en="Send request via WhatsApp">WhatsApp-এ সিরিয়ালের অনুরোধ পাঠান</span><svg class="sd-icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
-        <p class="sd-form-note" data-bn="এই সাইটে তথ্য সংরক্ষণ করা হয় না। WhatsApp খুললেই সিরিয়াল নিশ্চিত হয় না—চেম্বারের নিশ্চিতকরণ প্রয়োজন।" data-en="No information is stored on this website. Opening WhatsApp does not confirm an appointment; confirmation must come from the chamber.">এই সাইটে তথ্য সংরক্ষণ করা হয় না। WhatsApp খুললেই সিরিয়াল নিশ্চিত হয় না—চেম্বারের নিশ্চিতকরণ প্রয়োজন।</p>
+        <button type="submit" id="bookingSubmit" class="btn btn-primary btn-block btn-lg"><span data-i18n="review_submit">অনুরোধ পর্যালোচনা করুন</span> →</button>
+        <p class="sd-form-note"><span data-i18n="booking_privacy">প্রথমে তথ্য পর্যালোচনা করুন, তারপর WhatsApp-এ অনুরোধ খুলুন। এই সাইটে রোগীর তথ্য সংরক্ষণ করা হয় না।</span> <a href="privacy.html" data-i18n="privacy_link">গোপনীয়তা নীতি</a></p>
         <div class="sd-form-status" id="bookingStatus" role="status" aria-live="polite" hidden></div>
+        <section id="bookingReview" class="booking-review" aria-labelledby="reviewTitle" hidden>
+          <h3 id="reviewTitle" data-i18n="review_title">সিরিয়ালের অনুরোধ পর্যালোচনা করুন</h3>
+          <p data-i18n="review_note">WhatsApp খোলার আগে তথ্য মিলিয়ে নিন। চেম্বার নিশ্চিত না করলে সিরিয়াল নিশ্চিত নয়।</p>
+          <dl id="bookingReviewList"></dl>
+          <div class="booking-review-actions">
+            <button type="button" id="confirmWhatsApp" class="btn btn-whatsapp" data-i18n="review_open">WhatsApp-এ অনুরোধ খুলুন</button>
+            <button type="button" id="editRequest" class="btn btn-secondary" data-i18n="review_edit">তথ্য বদলান</button>
+          </div>
+        </section>
       </form>
     </div>
   </section>
@@ -406,7 +415,9 @@ try {
 <button type="button" class="to-top" id="toTop" aria-label="Back to top">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="text-align:center;padding:16px;background:#fff5e7;color:#705019;">Interactive booking and language switching need JavaScript. You can always call Doctors Lab: 01791-526158 or Medico Digital: 01741-852610.</p></noscript>
+<script src="assets/js/chambers.js"></script>
 <script src="script.js"></script>
+<script src="assets/js/booking.js"></script>
 <script src="assets/js/data-articles.js"></script>
 <script src="assets/js/home.js"></script>
 </body>
