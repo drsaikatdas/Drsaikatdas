@@ -1,0 +1,118 @@
+/* ============================================================
+   Real 3D Scene Styles — Three.js WebGL Integration
+   Dr. Saikat Das | Premium Pediatric Healthcare Website
+   ============================================================
+   Provides canvas containers for Three.js scenes and hides
+   CSS-based floating elements when real 3D is active.
+   ============================================================ */
+
+/* ---------- Hero 3D Canvas Container ---------- */
+.sd-hero-3d-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.sd-hero-3d-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: auto;
+}
+
+/* ---------- Hero content sits above 3D canvas ---------- */
+.sd-hero-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.sd-portrait-card {
+  position: relative;
+  z-index: 3;
+}
+
+/* ---------- Hide CSS-based 3D when real 3D is active ---------- */
+.sd-3d-active .sd-hero-3d-composition {
+  display: none !important;
+}
+
+.sd-3d-active .sd-3d-object {
+  display: none !important;
+}
+
+/* ---------- Service Card 3D Canvas ---------- */
+.sd-card-3d-canvas {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 90px;
+  height: 90px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.85;
+}
+
+.sd-card-3d-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.sd-service-card {
+  position: relative;
+  overflow: visible;
+}
+
+/* ---------- Card service icon sits above 3D canvas ---------- */
+.sd-service-icon {
+  position: relative;
+  z-index: 2;
+  background: var(--sd-bg-white);
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(18, 59, 73, 0.1);
+}
+
+/* ---------- Responsive adjustments ---------- */
+@media (max-width: 767px) {
+  .sd-card-3d-canvas {
+    width: 70px;
+    height: 70px;
+    top: -5px;
+    right: -5px;
+    opacity: 0.75;
+  }
+
+  .sd-hero-3d-canvas {
+    pointer-events: none;
+  }
+}
+
+/* ---------- Reduced motion — disable floating ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sd-card-3d-canvas canvas,
+  .sd-hero-3d-canvas canvas {
+    animation: none !important;
+  }
+}
+
+/* ---------- High contrast mode ---------- */
+@media (prefers-contrast: high) {
+  .sd-card-3d-canvas {
+    opacity: 1;
+  }
+}
+
+/* ---------- Print styles — hide 3D ---------- */
+@media print {
+  .sd-hero-3d-canvas,
+  .sd-card-3d-canvas {
+    display: none !important;
+  }
+}
