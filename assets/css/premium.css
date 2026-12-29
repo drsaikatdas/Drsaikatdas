@@ -751,3 +751,32 @@ html.sd-reveal .tips-grid > .reveal:nth-child(3) { transition-delay: .12s; }
   html.sd-reveal .reveal { opacity: 1; transform: none; transition: none; }
   .nav a::after, .sd-nav > a:not(.btn)::after { transition: none; }
 }
+
+
+/* Article polish: Bengali-safe prose, centered hero icon, muted covers */
+.article-prose p:first-of-type::first-letter { all: unset; }
+html:lang(en) .article-prose p:first-of-type::first-letter {
+  font-family: "Noto Serif Bengali", serif; font-size: 52px; font-weight: 800;
+  color: var(--p-teal-dark); float: left; line-height: 1; padding: 6px 10px 0 0;
+}
+.article-detail-hero .article-emoji-big {
+  display: grid; place-items: center; margin-left: auto; margin-right: auto;
+  color: var(--p-teal-dark);
+}
+.article-detail-meta .ic { width: 15px; height: 15px; vertical-align: -2px; margin-right: 5px; }
+.thumb-grad-1 { background: linear-gradient(135deg, #8a5a1e, #6f4513); }
+.thumb-grad-2 { background: linear-gradient(135deg, #15608c, #0e3242); }
+.thumb-grad-3 { background: linear-gradient(135deg, #1d4e89, #173c6a); }
+.thumb-grad-4 { background: linear-gradient(135deg, #8e3a5b, #6d2c46); }
+.thumb-grad-5 { background: linear-gradient(135deg, #0d766e, #0a5c56); }
+.thumb-grad-6 { background: linear-gradient(135deg, #5b4a8a, #46386b); }
+.thumb-grad-7 { background: linear-gradient(135deg, #9a4a1f, #7a3a17); }
+.thumb-grad-8 { background: linear-gradient(135deg, #0e6b7a, #0c4a5e); }
+
+
+/* Mobile topbar: emergency item only, on every page */
+@media (max-width: 760px) {
+  .topbar-inner { flex-wrap: nowrap; justify-content: center; }
+  .topbar-inner .topbar-item:not(.topbar-emergency),
+  .sd-topbar .sd-topbar-item:not(.sd-topbar-emergency) { display: none; }
+}
