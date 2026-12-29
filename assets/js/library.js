@@ -29,7 +29,9 @@
       artSearchPh: 'নিবন্ধ খুঁজুন… (যেমন: জ্বর, লিচু, টিকা)',
       artResults: 'টি নিবন্ধ পাওয়া গেছে', artEmptyT: 'কোনো নিবন্ধ মিলল না', artEmptyD: 'অন্য শব্দ দিয়ে খুঁজে দেখুন।',
       faqSearchPh: 'প্রশ্ন খুঁজুন… (যেমন: সিরিয়াল, টিকা, ফি)',
-      contactErr: 'অনুগ্রহ করে নাম, সঠিক মোবাইল নম্বর ও বার্তা দিন।'
+      contactErr: 'অনুগ্রহ করে নাম, সঠিক মোবাইল নম্বর ও বার্তা দিন।',
+      contactFallback: 'WhatsApp খুলেছে কি না দেখুন। না খুললে নিরাপদ লিংকটি ব্যবহার করুন:',
+      contactOpenWhatsApp: 'WhatsApp আবার খুলুন'
     },
     en: {
       all: 'All', searchPh: 'Search tips… (e.g. fever, ORS, vaccine)', results: 'tips found',
@@ -46,7 +48,9 @@
       artSearchPh: 'Search articles… (e.g. fever, lychee, vaccine)',
       artResults: 'articles found', artEmptyT: 'No articles matched', artEmptyD: 'Try different words.',
       faqSearchPh: 'Search questions… (e.g. serial, vaccine, fee)',
-      contactErr: 'Please enter your name, a valid mobile number and a message.'
+      contactErr: 'Please enter your name, a valid mobile number and a message.',
+      contactFallback: 'Check whether WhatsApp opened. If it did not, use this safe link:',
+      contactOpenWhatsApp: 'Open WhatsApp again'
     }
   };
   const s = () => STR[L()];
@@ -200,11 +204,16 @@
   }
 
   /* ---------- ARTICLE DETAIL PAGE ---------- */
+  function escapeHTML(value) {
+    return String(value == null ? '' : value).replace(/[&<>'"]/g, (character) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+    })[character]);
+  }
   function blockHTML(block) {
-    if (typeof block === 'string') return '<p>' + block + '</p>';
-    if (block.h) return '<h2>' + block.h + '</h2>';
-    if (block.ul) return '<ul>' + block.ul.map((li) => '<li>' + li + '</li>').join('') + '</ul>';
-    if (block.key) return '<div class="key-box">' + block.key + '</div>';
+    if (typeof block === 'string') return '<p>' + escapeHTML(block) + '</p>';
+    if (block.h) return '<h2>' + escapeHTML(block.h) + '</h2>';
+    if (block.ul) return '<ul>' + block.ul.map((li) => '<li>' + escapeHTML(li) + '</li>').join('') + '</ul>';
+    if (block.key) return '<div class="key-box">' + escapeHTML(block.key) + '</div>';
     return '';
   }
 
@@ -224,8 +233,10 @@
     if (!art) {
       if (heroEmoji) heroEmoji.textContent = '🔍';
       if (heroTitle) heroTitle.textContent = s().notFound;
-      prose.innerHTML = '<p>' + s().notFoundD + '</p>';
+      prose.innerHTML = '<p>' + escapeHTML(s().notFoundD) + '</p>';
       if (noteEl) noteEl.hidden = true;
+      const missingByline = $('#articleByline');
+      if (missingByline) missingByline.hidden = true;
       return;
     }
 
@@ -243,15 +254,24 @@
     }
     if (noteEl) {
       if (isPub) {
-        noteEl.hidden = false;
-        noteEl.innerHTML = '<p>' + s().summaryNote + '</p>' +
-          '<p style="margin-top:12px"><a class="btn btn-primary" href="' + art.source.url + '" target="_blank" rel="noopener">' + s().readOriginal + ' (' + art.source.label + ') ↗</a></p>';
+        const sourceUrl = window.SDUtils ? window.SDUtils.safeUrl(art.source.url) : '';
+        noteEl.hidden = !sourceUrl;
+        if (sourceUrl) {
+          noteEl.innerHTML = '<p>' + escapeHTML(s().summaryNote) + '</p>' +
+            '<p style="margin-top:12px"><a class="btn btn-primary" href="' + escapeHTML(sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(s().readOriginal + ' (' + art.source.label + ') ↗') + '</a></p>';
+        }
       } else {
         noteEl.hidden = true;
       }
     }
-    // Body is authored in Bengali; English view shows Bengali body with English title/excerpt context.
-    prose.innerHTML = (art.bn.body || []).map(blockHTML).join('');
+    const byline = $('#articleByline');
+    if (byline) {
+      byline.textContent = isPub
+        ? (lang === 'bn' ? 'উৎস: ' + art.source.label + ' · এই ওয়েবসাইটে মূল লেখার সারাংশ' : 'Source: ' + art.source.label + ' · Summary of the original on this website')
+        : (lang === 'bn' ? 'প্রকাশনা: ডাঃ সৈকত দাসের ওয়েবসাইট · শিশুস্বাস্থ্য সচেতনতা' : 'Published on Dr. Saikat Das’s website · Child health awareness');
+    }
+    const localizedBody = c.body || art.bn.body || [];
+    prose.innerHTML = localizedBody.map(blockHTML).join('');
 
     const back = $('#articleBackLink');
     if (back) back.textContent = s().backToArticles;
@@ -317,16 +337,29 @@
       const topicSel = $('#contactTopic');
       const topic = topicSel ? topicSel.options[topicSel.selectedIndex].textContent : '';
       const msg = $('#contactMsg').value.trim();
-      const phoneClean = (typeof normalizeDigits === 'function' ? normalizeDigits(phone) : phone).replace(/[\s\-()]/g, '');
-      const phoneOk = /^(\+880|00880|0)1[3-9]\d{8}$/.test(phoneClean);
-      if (name.length < 2 || !phoneOk || msg.length < 3) {
+      const phoneClean = window.SDUtils ? window.SDUtils.normalizePhone(phone) : phone.replace(/[\s\-()]/g, '');
+      const phoneOk = window.SDUtils ? window.SDUtils.isValidPhone(phone) : /^\+8801[3-9]\d{8}$/.test(phoneClean);
+      const chamber = window.SD_CHAMBERS && window.SD_CHAMBERS.dl;
+      if (name.length < 2 || !phoneOk || msg.length < 3 || !chamber) {
         if (typeof toast === 'function') toast(s().contactErr, true);
         return;
       }
       const lines = L() === 'en'
-        ? ['Assalamu Alaikum, Dr. Saikat Das chamber.', '', 'Name: ' + name, 'Mobile: ' + phone, 'Topic: ' + topic, '', 'Message:', msg]
-        : ['আসসালামু আলাইকুম, ডাঃ সৈকত দাসের চেম্বার।', '', 'নাম: ' + name, 'মোবাইল: ' + phone, 'বিষয়: ' + topic, '', 'বার্তা:', msg];
-      window.open('https://wa.me/8801791526158?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+        ? ['Assalamu Alaikum, Dr. Saikat Das chamber.', '', 'Name: ' + name, 'Mobile: ' + phoneClean, 'Topic: ' + topic, '', 'Message:', msg]
+        : ['আসসালামু আলাইকুম, ডাঃ সৈকত দাসের চেম্বার।', '', 'নাম: ' + name, 'মোবাইল: ' + phoneClean, 'বিষয়: ' + topic, '', 'বার্তা:', msg];
+      const url = 'https://wa.me/' + chamber.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
+      const popup = window.open(url, '_blank', 'noopener,noreferrer');
+      if (popup) popup.opener = null;
+      const note = form.querySelector('.form-note');
+      if (note) {
+        note.textContent = s().contactFallback + ' ';
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = s().contactOpenWhatsApp;
+        note.appendChild(link);
+      }
     });
   }
 
@@ -341,17 +374,6 @@
 
   initAll();
 
-  // Re-render when language toggles (script.js handler runs first)
-  const langBtn = $('#langToggle');
-  if (langBtn) langBtn.addEventListener('click', () => setTimeout(initAll, 0));
-  // Also watch <html lang> changes
-  if (typeof MutationObserver !== 'undefined') {
-    let lastLang = document.documentElement.lang;
-    new MutationObserver(() => {
-      if (document.documentElement.lang !== lastLang) {
-        lastLang = document.documentElement.lang;
-        initAll();
-      }
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  }
+  // script.js emits this after applying shared and inline translations.
+  document.addEventListener('sd:languagechange', initAll);
 })();

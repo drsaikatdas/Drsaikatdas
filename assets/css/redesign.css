@@ -573,6 +573,16 @@ html[lang="bn"] .sd-booking-copy h2 { font-family: "Noto Serif Bengali", var(--s
 .sd-form-status strong { display: block; margin-bottom: 3px; }
 .sd-form-status a { color: inherit; font-weight: 800; text-decoration: underline; }
 .sd-form-status.error { border-color: #efc4ba; background: var(--sd-danger-soft); color: var(--sd-danger); }
+.sd-form-status.warning { border-color: #e5c88f; background: var(--sd-sand-soft); color: var(--sd-ink); }
+.booking-review { padding: 20px; border: 1px solid var(--sd-line-strong); border-radius: 12px; background: var(--sd-alt); }
+.booking-review h3 { margin: 0 0 8px; color: var(--sd-heading); font-size: 20px; }
+.booking-review > p { margin: 0 0 16px; color: var(--sd-muted); font-size: 13px; line-height: 1.6; }
+.booking-review dl { display: grid; grid-template-columns: minmax(110px, .8fr) 1.2fr; gap: 9px 16px; margin: 0 0 20px; font-size: 13px; line-height: 1.5; }
+.booking-review dt { color: var(--sd-muted); font-weight: 700; }
+.booking-review dd { min-width: 0; margin: 0; color: var(--sd-ink); overflow-wrap: anywhere; white-space: pre-wrap; }
+.booking-review-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.booking-review-actions .btn { flex: 1 1 180px; }
+.appointment-form label > label { display: block; margin-top: 8px; }
 .sd-booking .appointment-form { color: var(--sd-ink); }
 
 /* ---------- Articles / resources ---------- */

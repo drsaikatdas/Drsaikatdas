@@ -128,30 +128,32 @@ try {
           </div>
         </div>
 
-        <form class="appointment-form sd-form reveal" id="bookingForm" novalidate>
+        <form class="appointment-form sd-form reveal" id="bookingForm" novalidate onsubmit="return false">
           <label>
             <span data-i18n="f_name">রোগীর নাম *</span>
-            <input type="text" id="patientName" name="patientName" required autocomplete="name" placeholder="যেমন: আরিফুল ইসলাম" data-i18n-ph="f_name_ph">
-            <small class="field-error" id="err-name" hidden></small>
+            <input type="text" id="patientName" name="patientName" required autocomplete="name" maxlength="80" placeholder="যেমন: আরিফুল ইসলাম" data-i18n-ph="f_name_ph" aria-describedby="err-name">
+            <small class="field-error" id="err-name" role="alert" hidden></small>
           </label>
           <div class="form-row">
             <label>
               <span data-i18n="f_age">শিশুর বয়স *</span>
-              <input type="text" id="patientAge" name="patientAge" required placeholder="যেমন: ২ বছর ৩ মাস" data-i18n-ph="f_age_ph">
-              <small class="field-error" id="err-age" hidden></small>
+              <input type="text" id="patientAge" name="patientAge" required maxlength="80" placeholder="যেমন: ২ বছর ৩ মাস" data-i18n-ph="f_age_ph" aria-describedby="err-age">
+              <small class="field-error" id="err-age" role="alert" hidden></small>
             </label>
             <label>
               <span data-i18n="f_phone">অভিভাবকের মোবাইল *</span>
-              <input type="tel" id="guardianPhone" name="guardianPhone" required autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX">
-              <small class="field-error" id="err-phone" hidden></small>
+              <input type="tel" id="guardianPhone" name="guardianPhone" required autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX" aria-describedby="err-phone">
+              <small class="field-error" id="err-phone" role="alert" hidden></small>
             </label>
           </div>
           <label>
             <span data-i18n="f_chamber">কোন চেম্বার?</span>
-            <select id="chamberSelect" name="chamberSelect">
+            <select id="chamberSelect" name="chamberSelect" required aria-describedby="chamberHelp err-chamber">
               <option value="dl" data-i18n="opt_dl">ডক্টর'স ল্যাব, সুনামগঞ্জ</option>
               <option value="med" data-i18n="opt_med">মেডিকো ডিজিটাল, জামালগঞ্জ (শুধু রবিবার)</option>
             </select>
+              <small class="field-hint" id="chamberHelp" data-i18n="f_chamber_hint">চেম্বারের সময়সূচী অনুযায়ী অনুরোধ পাঠাতে পারবেন।</small>
+              <small class="field-error" id="err-chamber" role="alert" hidden></small>
           </label>
           <div class="sd-chamber-preview" id="chamberPreview" data-chamber="dl">
             <div class="sd-chamber-preview-info" aria-live="polite" aria-atomic="true">
@@ -166,17 +168,20 @@ try {
             <p class="sd-chamber-preview-hint" data-i18n="selected_chamber_hint">চেম্বার বদলালে সময় ও WhatsApp নম্বর স্বয়ংক্রিয়ভাবে আপডেট হবে।</p>
           </div>
           <div class="form-row">
-            <label>
-              <span data-i18n="f_date">পছন্দের তারিখ *</span>
-              <input type="date" id="visitDate" name="visitDate" required>
-              <small class="field-error" id="err-date" hidden></small>
-            </label>
+            <div class="sd-field">
+              <label for="visitDate" data-i18n="f_date">পছন্দের তারিখ *</label>
+              <input type="date" id="visitDate" name="visitDate" required aria-describedby="quickDateHint err-date">
+              <small class="sd-field-hint" id="quickDateHint" data-i18n="quick_date_note"></small>
+              <label for="dateQuickSelect" class="sd-field-hint" data-i18n="quick_date_label"></label>
+              <select id="dateQuickSelect" aria-label="Schedule date shortcut"></select>
+              <small class="field-error" id="err-date" role="alert" hidden></small>
+            </div>
             <label>
               <span data-i18n="f_slot">পছন্দের সময় *</span>
-              <select id="slotSelect" name="slotSelect" required>
+              <select id="slotSelect" name="slotSelect" required aria-describedby="err-slot slotHint">
                 <option value="" data-i18n="slot_pick">— প্রথমে তারিখ বেছে নিন —</option>
               </select>
-              <small class="field-error" id="err-slot" hidden></small>
+              <small class="field-error" id="err-slot" role="alert" hidden></small>
             </label>
           </div>
           <p class="slot-hint" id="slotHint" role="status"></p>
@@ -186,9 +191,18 @@ try {
           <small class="sd-field-hint" id="problemHint" data-bn="শুধু সংক্ষিপ্ত বর্ণনা লিখুন; বিস্তারিত সংবেদনশীল চিকিৎসা তথ্য দেবেন না।" data-en="Keep it brief. Please do not share detailed medical history or documents.">শুধু সংক্ষিপ্ত বর্ণনা লিখুন; বিস্তারিত সংবেদনশীল চিকিৎসা তথ্য দেবেন না।</small>
           <small class="field-error" id="err-problem" role="alert" hidden></small>
           </label>
-          <button type="submit" class="btn btn-whatsapp btn-block btn-lg"><span data-i18n="f_submit">WhatsApp-এ সিরিয়ালের বার্তা পাঠান</span> →</button>
-          <p class="form-note" data-i18n="f_note">বোতামটি আপনার WhatsApp খুলবে — এখানে কোনো তথ্য সংরক্ষণ বা পাঠানো হয় না।</p>
+          <button type="submit" id="bookingSubmit" class="btn btn-primary btn-block btn-lg"><span data-i18n="review_submit">অনুরোধ পর্যালোচনা করুন</span> →</button>
+          <p class="form-note"><span data-i18n="booking_privacy">প্রথমে তথ্য পর্যালোচনা করুন, তারপর WhatsApp-এ অনুরোধ খুলুন। এই সাইটে রোগীর তথ্য সংরক্ষণ করা হয় না।</span> <a href="privacy.html" data-i18n="privacy_link">গোপনীয়তা নীতি</a></p>
           <div class="sd-form-status" id="bookingStatus" role="status" aria-live="polite" hidden></div>
+          <section id="bookingReview" class="booking-review" aria-labelledby="reviewTitle" hidden>
+            <h3 id="reviewTitle" data-i18n="review_title">সিরিয়ালের অনুরোধ পর্যালোচনা করুন</h3>
+            <p data-i18n="review_note">WhatsApp খোলার আগে তথ্য মিলিয়ে নিন। চেম্বার নিশ্চিত না করলে সিরিয়াল নিশ্চিত নয়।</p>
+            <dl id="bookingReviewList"></dl>
+            <div class="booking-review-actions">
+              <button type="button" id="confirmWhatsApp" class="btn btn-whatsapp" data-i18n="review_open">WhatsApp-এ অনুরোধ খুলুন</button>
+              <button type="button" id="editRequest" class="btn btn-secondary" data-i18n="review_edit">তথ্য বদলান</button>
+            </div>
+          </section>
         </form>
 
       </div>
@@ -246,6 +260,8 @@ try {
 <button type="button" class="to-top" id="toTop" aria-label="উপরে যান">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/js/chambers.js"></script>
 <script src="script.js"></script>
+<script src="assets/js/booking.js"></script>
 </body>
 </html>
