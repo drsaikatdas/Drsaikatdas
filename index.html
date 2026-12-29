@@ -34,7 +34,9 @@ try {
   if (lg === 'en' || lg === 'bn') document.documentElement.lang = lg;
 } catch (e) {}
 </script>
+<script>try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('sd-reveal');}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/redesign.css">
+<link rel="stylesheet" href="assets/css/premium.css" media="screen">
 <link rel="stylesheet" href="assets/css/print.css" media="print">
 <script type="application/ld+json">
 {
@@ -127,7 +129,7 @@ try {
         <small>Dr. Saikat Das · <span data-i18n="brand_sub">শিশুরোগ বিশেষজ্ঞ</span></small>
       </span>
     </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav"><span aria-hidden="true">☰</span></button>
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav"><svg class="sd-icon nav-icon-menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="sd-icon nav-icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <nav class="sd-nav nav" id="mainNav" aria-label="Primary navigation">
       <a href="#home" class="active-nav" data-i18n="nav_home">হোম</a>
       <a href="#profile" data-i18n="nav_about">সম্পর্কে</a>
@@ -165,11 +167,6 @@ try {
           <a class="btn btn-primary btn-lg" href="#booking"><svg class="sd-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span data-bn="সিরিয়ালের অনুরোধ করুন" data-en="Request an appointment">সিরিয়ালের অনুরোধ করুন</span><svg class="sd-icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
           <a class="btn btn-secondary btn-lg" href="tel:+8801791526158"><svg class="sd-icon" aria-hidden="true"><use href="#i-phone"></use></svg><span>01791-526158</span></a>
         </div>
-        <div class="sd-trust-row">
-          <span class="sd-trust-item"><svg class="sd-icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-bn="BMDC Reg. No. 81395" data-en="BMDC Reg. No. 81395">BMDC Reg. No. 81395</span></span>
-          <span class="sd-trust-item"><svg class="sd-icon" aria-hidden="true"><use href="#i-map"></use></svg><span data-bn="দুটি চেম্বার লোকেশন" data-en="Two chamber locations">দুটি চেম্বার লোকেশন</span></span>
-          <span class="sd-trust-item"><svg class="sd-icon" aria-hidden="true"><use href="#i-clock"></use></svg><span data-bn="চেম্বার নিশ্চিতকরণ প্রয়োজন" data-en="Chamber confirmation required">চেম্বার নিশ্চিতকরণ প্রয়োজন</span></span>
-        </div>
       </div>
       <div class="sd-hero-visual">
         <div class="sd-portrait-card">
@@ -188,11 +185,18 @@ try {
             <svg class="sd-icon" aria-hidden="true"><use href="#i-shield"></use></svg>
           </div>
         </div>
-        <div class="sd-floating-card sd-floating-credential"><svg class="sd-icon" aria-hidden="true"><use href="#i-baby"></use></svg><div><strong data-bn="ডিসিএইচ · বিএসএমএমইউ" data-en="DCH · BSMMU">ডিসিএইচ · বিএসএমএমইউ</strong><small data-bn="শিশুস্বাস্থ্য প্রশিক্ষণ" data-en="Child health training">শিশুস্বাস্থ্য প্রশিক্ষণ</small></div></div>
-        <div class="sd-floating-card sd-floating-locations"><svg class="sd-icon" aria-hidden="true"><use href="#i-map"></use></svg><div><strong data-bn="সুনামগঞ্জ + জামালগঞ্জ" data-en="Sunamganj + Jamalganj">সুনামগঞ্জ + জামালগঞ্জ</strong><small data-bn="চেম্বার সেবা" data-en="Chamber care">চেম্বার সেবা</small></div></div>
+        <div class="sd-floating-card sd-floating-credential"><span class="sd-float-icon"><svg class="sd-icon" aria-hidden="true"><use href="#i-baby"></use></svg></span><div><strong data-bn="ডিসিএইচ · বিএসএমএমইউ" data-en="DCH · BSMMU">ডিসিএইচ · বিএসএমএমইউ</strong><small data-bn="শিশুস্বাস্থ্য প্রশিক্ষণ" data-en="Child health training">শিশুস্বাস্থ্য প্রশিক্ষণ</small></div></div>
+        <div class="sd-floating-card sd-floating-locations"><span class="sd-float-icon"><svg class="sd-icon" aria-hidden="true"><use href="#i-map"></use></svg></span><div><strong data-bn="সুনামগঞ্জ + জামালগঞ্জ" data-en="Sunamganj + Jamalganj">সুনামগঞ্জ + জামালগঞ্জ</strong><small data-bn="চেম্বার সেবা" data-en="Chamber care">চেম্বার সেবা</small></div></div>
       </div>
     </div>
-    <div class="container sd-hero-footnote"><svg class="sd-icon" aria-hidden="true"><use href="#i-alert"></use></svg><span data-bn="অনলাইনে বার্তা পাঠানো সিরিয়ালের অনুরোধ — চেম্বার থেকে নিশ্চিতকরণ পাওয়ার পরই সময় চূড়ান্ত হবে।" data-en="Sending a WhatsApp message is an appointment request. The time is confirmed only when the chamber replies.">অনলাইনে বার্তা পাঠানো সিরিয়ালের অনুরোধ — চেম্বার থেকে নিশ্চিতকরণ পাওয়ার পরই সময় চূড়ান্ত হবে।</span></div>
+    <div class="container sd-trust-wrap">
+      <div class="sd-trust-strip">
+        <div class="sd-trust-fact"><span class="sd-trust-icon"><svg class="sd-icon" aria-hidden="true"><use href="#i-shield"></use></svg></span><span><strong>BMDC Reg. No. 81395</strong><small data-bn="বাংলাদেশ মেডিকেল ও ডেন্টাল কাউন্সিলে নিবন্ধিত" data-en="Registered with Bangladesh Medical & Dental Council">বাংলাদেশ মেডিকেল ও ডেন্টাল কাউন্সিলে নিবন্ধিত</small></span></div>
+        <div class="sd-trust-fact"><span class="sd-trust-icon"><svg class="sd-icon" aria-hidden="true"><use href="#i-baby"></use></svg></span><span><strong data-bn="শিশুস্বাস্থ্যে DCH" data-en="DCH in Child Health">শিশুস্বাস্থ্যে DCH</strong><small data-bn="BSMMU, ঢাকা থেকে প্রশিক্ষণ" data-en="Training from BSMMU, Dhaka">BSMMU, ঢাকা থেকে প্রশিক্ষণ</small></span></div>
+        <div class="sd-trust-fact"><span class="sd-trust-icon"><svg class="sd-icon" aria-hidden="true"><use href="#i-map"></use></svg></span><span><strong data-bn="দুটি চেম্বার লোকেশন" data-en="Two chamber locations">দুটি চেম্বার লোকেশন</strong><small data-bn="সুনামগঞ্জ সদর ও জামালগঞ্জ" data-en="Sunamganj Sadar & Jamalganj">সুনামগঞ্জ সদর ও জামালগঞ্জ</small></span></div>
+      </div>
+      <p class="sd-hero-note"><svg class="sd-icon" aria-hidden="true"><use href="#i-alert"></use></svg><span data-bn="অনলাইনে বার্তা পাঠানো সিরিয়ালের অনুরোধ — চেম্বার থেকে নিশ্চিতকরণ পাওয়ার পরই সময় চূড়ান্ত হবে।" data-en="Sending a WhatsApp message is an appointment request. The time is confirmed only when the chamber replies.">অনলাইনে বার্তা পাঠানো সিরিয়ালের অনুরোধ — চেম্বার থেকে নিশ্চিতকরণ পাওয়ার পরই সময় চূড়ান্ত হবে।</span></p>
+    </div>
   </section>
 
   <section class="sd-quickbar" aria-label="Quick actions">
@@ -228,7 +232,7 @@ try {
             <li><time datetime="2019/2021">2019–2021</time><strong data-bn="বিএমএ, সুনামগঞ্জ জেলা শাখা" data-en="BMA, Sunamganj District Branch">বিএমএ, সুনামগঞ্জ জেলা শাখা</strong><p data-bn="সাংগঠনিক সম্পাদক — প্রকাশিত সংবাদের তথ্য অনুযায়ী।" data-en="Organising Secretary — according to public reporting.">সাংগঠনিক সম্পাদক — প্রকাশিত সংবাদের তথ্য অনুযায়ী।</p></li>
             <li><time datetime="2021/2022">2021–2022</time><strong data-bn="জেলা সদর হাসপাতাল, সুনামগঞ্জ" data-en="District Sadar Hospital, Sunamganj">জেলা সদর হাসপাতাল, সুনামগঞ্জ</strong><p data-bn="মেডিকেল অফিসার / সহকারী সার্জন (শিশু) — ২৫০ শয্যা হাসপাতাল।" data-en="Medical Officer / Assistant Surgeon (Child) — 250-bed hospital.">মেডিকেল অফিসার / সহকারী সার্জন (শিশু) — ২৫০ শয্যা হাসপাতাল।</p></li>
           </ol>
-          <p class="sd-source-note" data-bn="পেশাগত তথ্য পাবলিক সংবাদ ও listing থেকে সংকলিত। বর্তমান পদ ও রেজিস্ট্রেশন সরাসরি নিশ্চিত করা প্রয়োজন।" data-en="Professional details are compiled from public reports and listings. Please confirm current roles and registration directly.">পেশাগত তথ্য পাবলিক সংবাদ ও listing থেকে সংকলিত। বর্তমান পদ ও রেজিস্ট্রেশন সরাসরি নিশ্চিত করা প্রয়োজন।</p>
+          <p class="sd-source-note" data-bn="পেশাগত তথ্য পাবলিক সংবাদ ও তালিকা থেকে সংকলিত। বর্তমান পদ ও রেজিস্ট্রেশন সরাসরি নিশ্চিত করা প্রয়োজন।" data-en="Professional details are compiled from public reports and listings. Please confirm current roles and registration directly.">পেশাগত তথ্য পাবলিক সংবাদ ও তালিকা থেকে সংকলিত। বর্তমান পদ ও রেজিস্ট্রেশন সরাসরি নিশ্চিত করা প্রয়োজন।</p>
         </div>
       </div>
     </div>
@@ -320,10 +324,15 @@ try {
         <p data-bn="প্রথমে তথ্য পর্যালোচনা করুন, তারপর WhatsApp-এ অনুরোধ খুলুন। চেম্বার নিশ্চিত না করলে সিরিয়াল নিশ্চিত নয়।" data-en="Review the details first, then open the request in WhatsApp. The appointment is not final until the chamber confirms.">প্রথমে তথ্য পর্যালোচনা করুন, তারপর WhatsApp-এ অনুরোধ খুলুন। চেম্বার নিশ্চিত না করলে সিরিয়াল নিশ্চিত নয়।</p>
         <ol class="sd-booking-steps">
           <li data-bn="চেম্বার ও পছন্দের তারিখ বেছে নিন" data-en="Choose a chamber and preferred date">চেম্বার ও পছন্দের তারিখ বেছে নিন</li>
-          <li data-bn="উপলব্ধ সময়-স্লট থেকে পছন্দের সময় seçin" data-en="Choose a preferred time from the chamber schedule">উপলব্ধ সময়-স্লট থেকে পছন্দের সময় seçin</li>
+          <li data-bn="উপলব্ধ সময়-স্লট থেকে পছন্দের সময় বেছে নিন" data-en="Choose a preferred time from the chamber schedule">উপলব্ধ সময়-স্লট থেকে পছন্দের সময় বেছে নিন</li>
           <li data-bn="WhatsApp বার্তা পাঠিয়ে চেম্বারের উত্তর অপেক্ষা করুন" data-en="Send the WhatsApp message and wait for the chamber's reply">WhatsApp বার্তা পাঠিয়ে চেম্বারের উত্তর অপেক্ষা করুন</li>
         </ol>
         <div class="sd-direct-card"><strong data-bn="সরাসরি কল করতে চান?" data-en="Prefer to call?">সরাসরি কল করতে চান?</strong><div class="sd-direct-links"><a id="bookingCall" href="tel:+8801791526158"><span data-bn="ডক্টর'স ল্যাব: 01791-526158" data-en="Doctors Lab: 01791-526158">ডক্টর'স ল্যাব: 01791-526158</span><svg class="sd-icon" aria-hidden="true"><use href="#i-phone"></use></svg></a><a href="tel:+8801741852610"><span data-bn="মেডিকো ডিজিটাল: 01741-852610" data-en="Medico Digital: 01741-852610">মেডিকো ডিজিটাল: 01741-852610</span><svg class="sd-icon" aria-hidden="true"><use href="#i-phone"></use></svg></a></div></div>
+        <div class="sd-hours-card">
+          <strong data-bn="চেম্বারের সময় এক নজরে" data-en="Chamber hours at a glance">চেম্বারের সময় এক নজরে</strong>
+          <div class="sd-hours-row"><span class="sd-hours-name" data-bn="ডক্টর'স ল্যাব, সুনামগঞ্জ" data-en="Doctors Lab, Sunamganj">ডক্টর'স ল্যাব, সুনামগঞ্জ</span><span class="sd-hours-time" data-bn="শনি–বৃহস্পতি: বিকাল ৩:০০ – রাত ১০:০০ · শুক্র: সকাল ৯:০০ – রাত ৮:০০" data-en="Sat–Thu: 3:00–10:00 PM · Fri: 9:00 AM–8:00 PM">শনি–বৃহস্পতি: বিকাল ৩:০০ – রাত ১০:০০ · শুক্র: সকাল ৯:০০ – রাত ৮:০০</span></div>
+          <div class="sd-hours-row"><span class="sd-hours-name" data-bn="মেডিকো ডিজিটাল, জামালগঞ্জ" data-en="Medico Digital, Jamalganj">মেডিকো ডিজিটাল, জামালগঞ্জ</span><span class="sd-hours-time" data-bn="রবিবার: দুপুর ২:০০ – সন্ধ্যা ৭:০০" data-en="Sunday: 2:00–7:00 PM">রবিবার: দুপুর ২:০০ – সন্ধ্যা ৭:০০</span></div>
+        </div>
       </div>
       <form class="sd-form" id="bookingForm" novalidate onsubmit="return false">
         <div class="sd-form-heading"><p class="sd-eyebrow" data-bn="সিরিয়ালের অনুরোধ" data-en="Appointment request">সিরিয়ালের অনুরোধ</p><h3 data-bn="আপনার তথ্য দিন" data-en="Tell us about the visit">আপনার তথ্য দিন</h3><p data-bn="* চিহ্নিত ঘরগুলো পূরণ করুন" data-en="Complete the required fields marked *">* চিহ্নিত ঘরগুলো পূরণ করুন</p></div>
@@ -415,7 +424,7 @@ try {
     <div class="sd-footer-column footer-nav"><strong data-bn="তথ্য ও টিপস" data-en="Information & tips">তথ্য ও টিপস</strong><a href="articles.html" data-i18n="nav_articles2">নিবন্ধ</a><a href="vaccine.html" data-i18n="nav_vaccine2">টিকা সূচি</a><a href="faq.html" data-i18n="nav_faq2">জিজ্ঞাসা ও উত্তর</a><a href="contact.html" data-i18n="nav_contact">যোগাযোগ</a><a href="resources.html" data-bn="দরকারি লিংক" data-en="Useful links">দরকারি লিংক</a></div>
     <div class="sd-footer-column footer-nav"><strong data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</strong><a href="tel:+8801791526158"><span data-i18n="footer_dl">ডক্টর'স ল্যাব</span>: 01791-526158</a><a href="tel:+8801741852610"><span data-i18n="footer_med">মেডিকো ডিজিটাল, জামালগঞ্জ</span>: 01741-852610</a><a href="mailto:doctorslabsunam67@gmail.com">doctorslabsunam67@gmail.com</a><a href="https://www.facebook.com/somudro.saikat2" target="_blank" rel="noopener">Facebook: somudro.saikat2 ↗</a><span data-i18n="footer_addr">হাছন নগর, সুনামগঞ্জ সদর, সিলেট</span></div>
   </div>
-  <div class="container sd-footer-bottom footer-bottom"><p>© <span id="year">2026</span> <span data-i18n="rights">ডাঃ সৈকত দাস, সুনামগঞ্জ। সর্বস্বত্ব সংরক্ষিত।</span></p><p class="disclaimer" data-i18n="disclaimer">এই ওয়েবসাইটের চেম্বার তথ্য পাবলিক listing অনুযায়ী — সময়সূচী পরিবর্তন হতে পারে, ফোন করে নিশ্চিত করুন। জরুরি চিকিৎসার জন্য সরাসরি নিকটস্থ হাসপাতালে যোগাযোগ করুন। এই সাইটের স্বাস্থ্য তথ্য সাধারণ সচেতনতার জন্য, চিকিৎসকের পরামর্শের বিকল্প নয়।</p></div>
+  <div class="container sd-footer-bottom footer-bottom"><p>© <span id="year">2026</span> <span data-i18n="rights">ডাঃ সৈকত দাস, সুনামগঞ্জ। সর্বস্বত্ব সংরক্ষিত।</span></p><p class="disclaimer" data-i18n="disclaimer">এই ওয়েবসাইটের চেম্বার তথ্য পাবলিক তালিকা অনুযায়ী — সময়সূচী পরিবর্তন হতে পারে, ফোন করে নিশ্চিত করুন। জরুরি চিকিৎসার জন্য সরাসরি নিকটস্থ হাসপাতালে যোগাযোগ করুন। এই সাইটের স্বাস্থ্য তথ্য সাধারণ সচেতনতার জন্য, চিকিৎসকের পরামর্শের বিকল্প নয়।</p></div>
 </footer>
 
 <nav class="sd-mobile-bar mobile-bar" aria-label="Quick actions">

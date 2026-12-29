@@ -231,7 +231,7 @@
     const noteEl = $('#articleSourceNote');
 
     if (!art) {
-      if (heroEmoji) heroEmoji.textContent = '🔍';
+      if (heroEmoji) heroEmoji.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';
       if (heroTitle) heroTitle.textContent = s().notFound;
       prose.innerHTML = '<p>' + escapeHTML(s().notFoundD) + '</p>';
       if (noteEl) noteEl.hidden = true;
@@ -247,9 +247,11 @@
 
     const isPub = art.source && art.source.type === 'published';
     if (metaEl) {
+      const calSvg = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>';
+      const clockSvg = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>';
       metaEl.innerHTML =
-        '<span>📅 ' + (art.date[lang] || art.date.bn) + '</span>' +
-        '<span>⏱ ' + art.mins + ' ' + s().readMins + '</span>' +
+        (isPub ? '<span>' + calSvg + (art.date[lang] || art.date.bn) + '</span>' : '') +
+        '<span>' + clockSvg + art.mins + ' ' + s().readMins + '</span>' +
         '<span>' + (isPub ? s().publishedIn + ' ' + art.source.label : s().websiteArticle) + '</span>';
     }
     if (noteEl) {

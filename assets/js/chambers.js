@@ -34,7 +34,7 @@
         en: 'Please call to confirm your serial before visiting. Bring the immunisation card and previous prescriptions/reports.'
       },
       sourceNote: {
-        bn: 'তথ্য বিদ্যমান পাবলিক listing থেকে নেওয়া; বর্তমান সময়, ঠিকানা ও নম্বর চেম্বারে ফোন করে নিশ্চিত করুন।',
+        bn: 'তথ্য বিদ্যমান পাবলিক তালিকা থেকে নেওয়া; বর্তমান সময়, ঠিকানা ও নম্বর চেম্বারে ফোন করে নিশ্চিত করুন।',
         en: 'Details are retained from existing public listings; please confirm current hours, address and phone numbers with the chamber.'
       }
     },
@@ -61,7 +61,7 @@
         en: 'Patients are seen on Sundays only. Please call to confirm your serial and time before visiting.'
       },
       sourceNote: {
-        bn: 'তথ্য বিদ্যমান পাবলিক listing থেকে নেওয়া; বর্তমান সময়, ঠিকানা ও নম্বর চেম্বারে ফোন করে নিশ্চিত করুন।',
+        bn: 'তথ্য বিদ্যমান পাবলিক তালিকা থেকে নেওয়া; বর্তমান সময়, ঠিকানা ও নম্বর চেম্বারে ফোন করে নিশ্চিত করুন।',
         en: 'Details are retained from existing public listings; please confirm current hours, address and phone numbers with the chamber.'
       }
     }
@@ -172,8 +172,23 @@
       if (!groups.has(key)) groups.set(key, { hours, days: [] });
       groups.get(key).days.push(day);
     });
+    /* Compress runs of 3+ consecutive days (week starting Saturday,
+       as in Bangladesh) into a range such as "Saturday–Thursday". */
+    const weekOrder = [6, 0, 1, 2, 3, 4, 5];
+    function dayRange(dayList) {
+      const ordered = weekOrder.filter((day) => dayList.includes(day));
+      const runs = [];
+      ordered.forEach((day) => {
+        const last = runs[runs.length - 1];
+        if (last && weekOrder.indexOf(day) === weekOrder.indexOf(last[last.length - 1]) + 1) last.push(day);
+        else runs.push([day]);
+      });
+      return runs.map((run) => run.length >= 3
+        ? days[l][run[0]] + '–' + days[l][run[run.length - 1]]
+        : run.map((day) => days[l][day]).join(', ')).join(', ');
+    }
     return Array.from(groups.values()).map((group) =>
-      group.days.map((day) => days[l][day]).join(', ') + ': ' + formatRange(group.hours, l)
+      dayRange(group.days) + ': ' + formatRange(group.hours, l)
     );
   }
   function phoneLinks(chamber, language) {

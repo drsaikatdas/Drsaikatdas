@@ -10,7 +10,7 @@ const ARTICLES_DATA = [
     date: { bn: '৩১ মে ২০১৯', en: '31 May 2019' },
     source: { type: 'published', label: 'Haor24', url: 'https://www.haor24.net/archives/18124' },
     bn: {
-      title: 'অপরিপক্ক লিচু খেলে হতে পারে খিচুনি, সাবধান…',
+      title: 'অপরিপক্ক লিচু খেলে হতে পারে খিচুনি, সাবধান',
       excerpt: 'অপরিপক্ক লিচুতে থাকা হাইপোগ্লাইসিন এ ও মিথাইলিন সাইক্লোপ্রোপাইল গ্লাইসিন শিশুদের জন্য ক্ষতিকর হতে পারে — খিচুনি এমনকি মৃত্যু পর্যন্ত ঝুঁকি।',
       body: [
         'লিচুর মৌসুমে শিশুদের অসুস্থ হয়ে হাসপাতালে ভর্তি হওয়ার খবর প্রায়ই শোনা যায়। এর পেছনে একটি কম জানা কারণ হলো অপরিপক্ক অর্থাৎ কাঁচা লিচুতে থাকা বিষাক্ত উপাদান — হাইপোগ্লাইসিন এ (Hypoglycin A) ও মিথাইলিন সাইক্লোপ্রোপাইল গ্লাইসিন (MCPG)।',
@@ -28,7 +28,7 @@ const ARTICLES_DATA = [
       ]
     },
     en: {
-      title: 'Unripe lychee can cause seizures in children — beware…',
+      title: 'Unripe lychee can cause seizures in children — beware',
       excerpt: 'Hypoglycin A and methylenecyclopropylglycine (MCPG) in unripe lychee can harm children — even causing seizures or death. Awareness is prevention.',
       body: [
             "During lychee season, hospitals often receive children who become ill. One less widely known cause is toxic substances in unripe, or raw, lychee: hypoglycin A and methylenecyclopropylglycine (MCPG).",

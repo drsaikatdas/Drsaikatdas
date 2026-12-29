@@ -26,7 +26,9 @@ try {
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="assets/css/pages.css">
 <link rel="stylesheet" href="assets/css/print.css" media="print">
+<script>try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('sd-reveal');}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/redesign.css">
+<link rel="stylesheet" href="assets/css/premium.css" media="screen">
 <meta property="og:image" content="https://drsaikatdas.github.io/Drsaikatdas/doctor.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://drsaikatdas.github.io/Drsaikatdas/doctor.jpg">
@@ -37,10 +39,10 @@ try {
 
 <div class="topbar">
   <div class="container topbar-inner">
-    <span class="topbar-item">📍 <span data-i18n="top_location">হাছন নগর, সুনামগঞ্জ সদর, সিলেট</span></span>
-    <span class="topbar-item topbar-hide">🩺 <span data-i18n="top_specialty">নবজাতক ও শিশুরোগ চিকিৎসক</span></span>
-    <span class="topbar-item topbar-emergency">🚑 <span data-i18n="top_emergency">জরুরি সেবা 999</span></span>
-    <a class="topbar-item topbar-link" href="tel:+8801791526158">☎ <span data-i18n="top_serial">সিরিয়াল</span>: 01791-526158</a>
+    <span class="topbar-item"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg> <span data-i18n="top_location">হাছন নগর, সুনামগঞ্জ সদর, সিলেট</span></span>
+    <span class="topbar-item topbar-hide"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg> <span data-i18n="top_specialty">নবজাতক ও শিশুরোগ চিকিৎসক</span></span>
+    <span class="topbar-item topbar-emergency"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 20h18.4L12 3.5z"/><path d="M12 10v4.3M12 17.4h.01"/></svg> <span data-i18n="top_emergency">জরুরি সেবা 999</span></span>
+    <a class="topbar-item topbar-link" href="tel:+8801791526158"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg> <span data-i18n="top_serial">সিরিয়াল</span>: 01791-526158</a>
   </div>
 </div>
 
@@ -53,7 +55,7 @@ try {
         <small>Dr. Saikat Das · <span data-i18n="brand_sub">শিশুরোগ বিশেষজ্ঞ</span></small>
       </span>
     </a>
-    <button class="nav-toggle" id="navToggle" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <button class="nav-toggle" id="navToggle" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainNav"><svg class="sd-icon nav-icon-menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="sd-icon nav-icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <nav class="nav" id="mainNav" aria-label="প্রধান মেনু">
       <a href="index.html" data-i18n="nav_home">হোম</a>
       <a href="about.html" data-i18n="nav_about">সম্পর্কে</a>
@@ -90,48 +92,48 @@ try {
     <div class="container">
 
       <div class="emergency-box reveal">
-        <span class="em-icon" aria-hidden="true">🚑</span>
+        <span class="em-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 20h18.4L12 3.5z"/><path d="M12 10v4.3M12 17.4h.01"/></svg></span>
         <div>
           <h3>জরুরি অবস্থায় সবার আগে</h3>
           <p>জীবন-ঝুঁকিপূর্ণ অবস্থায় জাতীয় জরুরি সেবা 999-এ কল করুন অথবা সরাসরি নিকটস্থ হাসপাতালের জরুরি বিভাগে যান।</p>
         </div>
-        <a class="btn" href="tel:999">☎ 999</a>
+        <a class="btn" href="tel:999"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg> 999</a>
       </div>
 
       <h2 class="section-title reveal">অফিসিয়াল স্বাস্থ্য রিসোর্স</h2>
       <div class="resource-grid" style="margin-bottom:36px">
         <a class="resource-card reveal" href="https://www.dghs.gov.bd" target="_blank" rel="noopener">
-          <span class="res-icon" aria-hidden="true">🏛️</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5L16 9"/></svg></span>
           <h3>স্বাস্থ্য অধিদপ্তর (DGHS)</h3>
           <p>বাংলাদেশের জাতীয় স্বাস্থ্য সেবা সংক্রান্ত সরকারি পোর্টাল — নীতি, কর্মসূচি ও হাসপাতাল তথ্য।</p>
           <span class="res-link">dghs.gov.bd ↗</span>
         </a>
         <a class="resource-card reveal" href="https://www.bmdc.org.bd" target="_blank" rel="noopener">
-          <span class="res-icon" aria-hidden="true">🩺</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>
           <h3>BMDC — চিকিৎসক যাচাই</h3>
           <p>বাংলাদেশ মেডিকেল ও ডেন্টাল কাউন্সিল — নিবন্ধিত চিকিৎসকদের তথ্য যাচাই করার অফিসিয়াল প্ল্যাটফর্ম।</p>
           <span class="res-link">bmdc.org.bd ↗</span>
         </a>
         <a class="resource-card reveal" href="tel:999">
-          <span class="res-icon" aria-hidden="true">🚨</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 20h18.4L12 3.5z"/><path d="M12 10v4.3M12 17.4h.01"/></svg></span>
           <h3>জাতীয় জরুরি সেবা — 999</h3>
           <p>পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স — সব জরুরি সেবার এক নম্বর। ২৪ ঘণ্টা চালু।</p>
           <span class="res-link">কল করুন: 999</span>
         </a>
         <a class="resource-card reveal" href="tel:16263">
-          <span class="res-icon" aria-hidden="true">☎️</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></span>
           <h3>স্বাস্থ্য বাতায়ন — 16263</h3>
           <p>সরকারি স্বাস্থ্য পরামর্শ ও সেবা তথ্যের জাতীয় হেল্পলাইন। স্বাস্থ্য সংক্রান্ত সাধারণ তথ্য ও নির্দেশনার জন্য।</p>
           <span class="res-link">কল করুন: 16263</span>
         </a>
         <a class="resource-card reveal" href="vaccine.html">
-          <span class="res-icon" aria-hidden="true">💉</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 4 6 6M17 7l-9 9-4 1 1-4 9-9M12 8l4 4M5 19l-2 2M14 3l7 7"/></svg></span>
           <h3>EPI টিকা সূচি (এই সাইট)</h3>
           <p>জন্ম থেকে ১৫ মাস পর্যন্ত সম্পূর্ণ টিকা সূচি, রোগ প্রতিরোধ ও করণীয় টিপস — ছাপার উপযোগী টেবিলসহ।</p>
           <span class="res-link">সূচি দেখুন →</span>
         </a>
         <a class="resource-card reveal" href="health.html">
-          <span class="res-icon" aria-hidden="true">📚</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
           <h3>স্বাস্থ্য টিপস লাইব্রেরি (এই সাইট)</h3>
           <p>জ্বর, ডায়রিয়া, পুষ্টি, নবজাতকের যত্নসহ ৩৬টি ব্যবহারিক টিপস — সার্চ ও ফিল্টারসহ।</p>
           <span class="res-link">টিপস পড়ুন →</span>
@@ -141,37 +143,37 @@ try {
       <h2 class="section-title reveal">এই ওয়েবসাইটের পেজসমূহ</h2>
       <div class="resource-grid" style="margin-bottom:36px">
         <a class="resource-card reveal" href="index.html">
-          <span class="res-icon" aria-hidden="true">🏠</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></span>
           <h3>হোমপেজ</h3>
           <p>সারসংক্ষেপ, দ্রুত সিরিয়াল, লক্ষণ গাইড ও চেম্বার অবস্থা।</p>
           <span class="res-link">দেখুন →</span>
         </a>
         <a class="resource-card reveal" href="about.html">
-          <span class="res-icon" aria-hidden="true">👨‍⚕️</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
           <h3>সম্পর্কে</h3>
           <p>শিক্ষা, কর্মজীবনের timeline, সংগঠনিক ভূমিকা ও প্রকাশিত লেখা।</p>
           <span class="res-link">দেখুন →</span>
         </a>
         <a class="resource-card reveal" href="services.html">
-          <span class="res-icon" aria-hidden="true">🩻</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span>
           <h3>সেবাসমূহ</h3>
           <p>১২টি সেবার বিস্তারিত বিবরণ, লক্ষণ ও বিপদ-সতর্কতা।</p>
           <span class="res-link">দেখুন →</span>
         </a>
         <a class="resource-card reveal" href="chamber.html">
-          <span class="res-icon" aria-hidden="true">🕐</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
           <h3>চেম্বার ও সময়সূচী</h3>
           <p>সাপ্তাহিক timetable, ঠিকানা, মানচিত্র ও আজকের live অবস্থা।</p>
           <span class="res-link">দেখুন →</span>
         </a>
         <a class="resource-card reveal" href="articles.html">
-          <span class="res-icon" aria-hidden="true">📰</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
           <h3>নিবন্ধসমূহ</h3>
           <p>পত্রিকায় প্রকাশিত লেখাসহ ১০টি সচেতনতামূলক নিবন্ধ।</p>
           <span class="res-link">দেখুন →</span>
         </a>
         <a class="resource-card reveal" href="faq.html">
-          <span class="res-icon" aria-hidden="true">❓</span>
+          <span class="res-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.2c-.8.3-1 .8-1 1.8"/><path d="M12 17h.01"/></svg></span>
           <h3>জিজ্ঞাসা ও উত্তর</h3>
           <p>সিরিয়াল, ফি, টিকা ও জরুরি অবস্থা নিয়ে ২৪টি প্রশ্নের উত্তর।</p>
           <span class="res-link">দেখুন →</span>
@@ -179,7 +181,7 @@ try {
       </div>
 
       <div class="info-box reveal" style="margin-bottom:56px">
-        <h3>ℹ️ লিংক সম্পর্কে নোট</h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg> লিংক সম্পর্কে নোট</h3>
         <p>বাইরের অফিসিয়াল লিংকগুলো যথাযথ সরকারি ওয়েবসাইটের ঠিকানা থেকে নেওয়া। কোনো লিংক কাজ না করলে আমাদের জানান — আমরা ঠিক করে দেব। এই সাইটের স্বাস্থ্য তথ্য সাধারণ সচেতনতার জন্য; চিকিৎসার জন্য চিকিৎসকের সরাসরি পরামর্শ নিন।</p>
       </div>
 
@@ -214,19 +216,19 @@ try {
       <strong data-i18n="footer_contact">যোগাযোগ</strong>
       <a href="tel:+8801791526158"><span data-i18n="footer_dl">ডক্টর'স ল্যাব</span>: 01791-526158</a>
       <a href="tel:+8801741852610"><span data-i18n="footer_med">মেডিকো ডিজিটাল, জামালগঞ্জ</span>: 01741-852610</a>
-      <a href="mailto:doctorslabsunam67@gmail.com">✉ doctorslabsunam67@gmail.com</a><br><a href="https://www.facebook.com/somudro.saikat2" target="_blank" rel="noopener">🌐 Facebook: somudro.saikat2 ↗</a>
+      <a href="mailto:doctorslabsunam67@gmail.com"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> doctorslabsunam67@gmail.com</a><br><a href="https://www.facebook.com/somudro.saikat2" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg> Facebook: somudro.saikat2 ↗</a>
       <span data-i18n="footer_addr">হাছন নগর, সুনামগঞ্জ সদর, সিলেট</span>
     </div>
   </div>
   <div class="container footer-bottom">
     <p>© <span id="year">2026</span> <span data-i18n="rights">ডাঃ সৈকত দাস, সুনামগঞ্জ। সর্বস্বত্ব সংরক্ষিত।</span></p>
-    <p class="disclaimer" data-i18n="disclaimer">এই ওয়েবসাইটের চেম্বার তথ্য পাবলিক listing অনুযায়ী — সময়সূচী পরিবর্তন হতে পারে, ফোন করে নিশ্চিত করুন। জরুরি চিকিৎসার জন্য সরাসরি নিকটস্থ হাসপাতালে যোগাযোগ করুন। এই সাইটের স্বাস্থ্য তথ্য সাধারণ সচেতনতার জন্য, চিকিৎসকের পরামর্শের বিকল্প নয়।</p>
+    <p class="disclaimer" data-i18n="disclaimer">এই ওয়েবসাইটের চেম্বার তথ্য পাবলিক তালিকা অনুযায়ী — সময়সূচী পরিবর্তন হতে পারে, ফোন করে নিশ্চিত করুন। জরুরি চিকিৎসার জন্য সরাসরি নিকটস্থ হাসপাতালে যোগাযোগ করুন। এই সাইটের স্বাস্থ্য তথ্য সাধারণ সচেতনতার জন্য, চিকিৎসকের পরামর্শের বিকল্প নয়।</p>
   </div>
 </footer>
 
 <div class="mobile-bar" aria-label="দ্রুত কল">
-  <a href="tel:+8801791526158">☎ <span data-i18n="mb1">সুনামগঞ্জ সিরিয়াল</span></a>
-  <a href="tel:+8801741852610">☎ <span data-i18n="mb2">জামালগঞ্জ সিরিয়াল</span></a>
+  <a href="tel:+8801791526158"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg> <span data-i18n="mb1">সুনামগঞ্জ সিরিয়াল</span></a>
+  <a href="tel:+8801741852610"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg> <span data-i18n="mb2">জামালগঞ্জ সিরিয়াল</span></a>
   <a href="appointment.html#bookingForm" data-i18n="mb3">সিরিয়াল নিন</a>
 </div>
 <button type="button" class="to-top" id="toTop" aria-label="উপরে যান">↑</button>
