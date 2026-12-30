@@ -1,18 +1,13 @@
 /* ============================================================
    Premium 3D Visual System — Lightweight & Professional
    Dr. Saikat Das | Pediatric Healthcare
-   ============================================================
-   No WebGL. No heavy libraries. Just elegant CSS animations
-   with beautiful PNG illustrations.
    ============================================================ */
 
 (function () {
   'use strict';
 
-  // Check for reduced motion preference
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Image Path Configuration ---------- */
   var IMAGES = {
     stethoscope: 'assets/images/3d/medical/stethoscope.png',
     cross: 'assets/images/3d/medical/medical-cross.png',
@@ -22,65 +17,37 @@
     babyCare: 'assets/images/3d/babies/baby-care.png',
   };
 
-  /* ---------- Helper: Create 3D Image Element ---------- */
-  function create3DImage(src, className, animationClass) {
-    var div = document.createElement('div');
-    div.className = 'sd-3d-img ' + className;
-    if (animationClass) div.classList.add(animationClass);
-    div.setAttribute('aria-hidden', 'true');
-
-    var img = document.createElement('img');
-    img.src = src;
-    img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-
-    div.appendChild(img);
-    return div;
+  function img(src, w, h) {
+    return '<img src="' + src + '" alt="" loading="lazy" width="' + w + '" height="' + h + '">';
   }
 
-  /* ---------- Inject Hero 3D Elements ---------- */
-  function injectHero3D() {
+  /* ---------- Hero ---------- */
+  function injectHero() {
     var hero = document.querySelector('.sd-hero');
     if (!hero || hero.querySelector('.sd-hero-3d-canvas')) return;
 
-    var container = document.createElement('div');
-    container.className = 'sd-hero-3d-canvas';
-    container.setAttribute('aria-hidden', 'true');
+    var c = document.createElement('div');
+    c.className = 'sd-hero-3d-canvas';
+    c.setAttribute('aria-hidden', 'true');
 
-    // Only add animations if user doesn't prefer reduced motion
-    var animClass = prefersReducedMotion ? '' : 'sd3d-float-slow';
-    var animClassGentle = prefersReducedMotion ? '' : 'sd3d-float-gentle';
-    var animClassHorizontal = prefersReducedMotion ? '' : 'sd3d-float-horizontal';
-    var animClassHeartbeat = prefersReducedMotion ? '' : 'sd3d-heartbeat';
+    var f = prefersReducedMotion ? '' : 'sd3d-float';
+    var fa = prefersReducedMotion ? '' : 'sd3d-float-alt';
 
-    container.innerHTML = [
-      '<div class="sd-3d-img sd-hero-stethoscope ' + animClass + ' sd3d-delay-1">' +
-        '<img src="' + IMAGES.stethoscope + '" alt="" loading="eager" width="160" height="160">' +
-      '</div>',
-      '<div class="sd-3d-img sd-hero-cross ' + animClassGentle + ' sd3d-delay-2">' +
-        '<img src="' + IMAGES.cross + '" alt="" loading="eager" width="70" height="70">' +
-      '</div>',
-      '<div class="sd-3d-img sd-hero-heart ' + animClassHeartbeat + '">' +
-        '<img src="' + IMAGES.heart + '" alt="" loading="eager" width="80" height="80">' +
-      '</div>',
-      '<div class="sd-3d-img sd-hero-sphere-1 ' + animClassHorizontal + ' sd3d-delay-3">' +
-        '<img src="' + IMAGES.spheres + '" alt="" loading="lazy" width="50" height="50">' +
-      '</div>',
-      '<div class="sd-3d-img sd-hero-sphere-2 ' + animClassGentle + ' sd3d-delay-4">' +
-        '<img src="' + IMAGES.spheres + '" alt="" loading="lazy" width="40" height="40">' +
-      '</div>',
-      '<div class="sd-3d-img sd-hero-baby-care ' + animClassGentle + ' sd3d-delay-5">' +
-        '<img src="' + IMAGES.babyCare + '" alt="" loading="lazy" width="120" height="120">' +
-      '</div>'
+    c.innerHTML = [
+      '<div class="sd-3d-img sd-hero-stethoscope ' + f + ' sd3d-delay-1">' + img(IMAGES.stethoscope, 120, 120) + '</div>',
+      '<div class="sd-3d-img sd-hero-cross ' + fa + ' sd3d-delay-2">' + img(IMAGES.cross, 50, 50) + '</div>',
+      '<div class="sd-3d-img sd-hero-heart ' + f + ' sd3d-delay-3">' + img(IMAGES.heart, 60, 60) + '</div>',
+      '<div class="sd-3d-img sd-hero-sphere-1 ' + fa + ' sd3d-delay-4">' + img(IMAGES.spheres, 35, 35) + '</div>',
+      '<div class="sd-3d-img sd-hero-sphere-2 ' + f + ' sd3d-delay-5">' + img(IMAGES.spheres, 28, 28) + '</div>',
+      '<div class="sd-3d-img sd-hero-baby-care ' + fa + ' sd3d-delay-2">' + img(IMAGES.babyCare, 90, 90) + '</div>'
     ].join('');
 
-    hero.insertBefore(container, hero.firstChild);
+    hero.insertBefore(c, hero.firstChild);
   }
 
-  /* ---------- Inject Service Card 3D Elements ---------- */
-  function injectServiceCard3D() {
-    var cardMap = {
+  /* ---------- Service Cards ---------- */
+  function injectCards() {
+    var map = {
       0: IMAGES.babyCare,
       1: 'assets/images/3d/medical/thermometer.png',
       2: 'assets/images/3d/medical/capsule.png',
@@ -89,145 +56,90 @@
       5: 'assets/images/3d/babies/vaccination.png',
     };
 
-    var cards = document.querySelectorAll('.sd-service-card');
-    cards.forEach(function (card, index) {
-      if (card.querySelector('.sd-card-3d-canvas')) return;
-      var src = cardMap[index];
-      if (!src) return;
-
-      var canvas = document.createElement('div');
-      canvas.className = 'sd-card-3d-canvas';
-      canvas.setAttribute('aria-hidden', 'true');
-
-      var img = document.createElement('img');
-      img.src = src;
-      img.alt = '';
-      img.loading = 'lazy';
-
-      canvas.appendChild(img);
-      card.appendChild(canvas);
+    document.querySelectorAll('.sd-service-card').forEach(function (card, i) {
+      if (card.querySelector('.sd-card-3d-canvas') || !map[i]) return;
+      var c = document.createElement('div');
+      c.className = 'sd-card-3d-canvas';
+      c.setAttribute('aria-hidden', 'true');
+      c.innerHTML = img(map[i], 70, 70);
+      card.appendChild(c);
     });
   }
 
-  /* ---------- Inject Profile Section 3D ---------- */
-  function injectProfile3D() {
-    var profile = document.getElementById('profile');
-    if (!profile || profile.querySelector('.sd-profile-3d')) return;
-
-    var container = document.createElement('div');
-    container.className = 'sd-profile-3d sd3d-reveal';
-    container.setAttribute('aria-hidden', 'true');
-
-    var animClass = prefersReducedMotion ? '' : 'sd3d-float-gentle';
-
-    container.innerHTML = [
-      '<div class="sd-3d-img sd-profile-cross ' + animClass + '">' +
-        '<img src="' + IMAGES.cross + '" alt="" loading="lazy" width="60" height="60">' +
-      '</div>'
-    ].join('');
-
-    profile.style.position = 'relative';
-    profile.insertBefore(container, profile.firstChild);
+  /* ---------- Profile ---------- */
+  function injectProfile() {
+    var el = document.getElementById('profile');
+    if (!el || el.querySelector('.sd-profile-3d')) return;
+    var c = document.createElement('div');
+    c.className = 'sd-profile-3d sd3d-reveal';
+    c.setAttribute('aria-hidden', 'true');
+    var cls = prefersReducedMotion ? '' : 'sd3d-float-alt';
+    c.innerHTML = '<div class="sd-3d-img sd-profile-cross ' + cls + '">' + img(IMAGES.cross, 45, 45) + '</div>';
+    el.style.position = 'relative';
+    el.insertBefore(c, el.firstChild);
   }
 
-  /* ---------- Inject Chambers Section 3D ---------- */
-  function injectChambers3D() {
-    var chambers = document.getElementById('chambers');
-    if (!chambers || chambers.querySelector('.sd-chambers-3d')) return;
-
-    var container = document.createElement('div');
-    container.className = 'sd-chambers-3d sd3d-reveal';
-    container.setAttribute('aria-hidden', 'true');
-
-    container.innerHTML = [
-      '<div class="sd-3d-img sd-chambers-shield">' +
-        '<img src="' + IMAGES.shield + '" alt="" loading="lazy" width="70" height="70">' +
-      '</div>'
-    ].join('');
-
-    chambers.style.position = 'relative';
-    chambers.insertBefore(container, chambers.firstChild);
+  /* ---------- Chambers ---------- */
+  function injectChambers() {
+    var el = document.getElementById('chambers');
+    if (!el || el.querySelector('.sd-chambers-3d')) return;
+    var c = document.createElement('div');
+    c.className = 'sd-chambers-3d sd3d-reveal';
+    c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = '<div class="sd-3d-img sd-chambers-shield">' + img(IMAGES.shield, 55, 55) + '</div>';
+    el.style.position = 'relative';
+    el.insertBefore(c, el.firstChild);
   }
 
-  /* ---------- Inject Booking Section 3D ---------- */
-  function injectBooking3D() {
-    var booking = document.getElementById('booking');
-    if (!booking || booking.querySelector('.sd-booking-3d')) return;
-
-    var container = document.createElement('div');
-    container.className = 'sd-booking-3d sd3d-reveal';
-    container.setAttribute('aria-hidden', 'true');
-
-    container.innerHTML = [
-      '<div class="sd-3d-img sd-booking-shield">' +
-        '<img src="' + IMAGES.shield + '" alt="" loading="lazy" width="80" height="80">' +
-      '</div>'
-    ].join('');
-
-    booking.style.position = 'relative';
-    booking.insertBefore(container, booking.firstChild);
+  /* ---------- Booking ---------- */
+  function injectBooking() {
+    var el = document.getElementById('booking');
+    if (!el || el.querySelector('.sd-booking-3d')) return;
+    var c = document.createElement('div');
+    c.className = 'sd-booking-3d sd3d-reveal';
+    c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = '<div class="sd-3d-img sd-booking-shield">' + img(IMAGES.shield, 65, 65) + '</div>';
+    el.style.position = 'relative';
+    el.insertBefore(c, el.firstChild);
   }
 
-  /* ---------- Inject Footer 3D ---------- */
-  function injectFooter3D() {
-    var footer = document.querySelector('.sd-footer');
-    if (!footer || footer.querySelector('.sd-footer-3d')) return;
-
-    var container = document.createElement('div');
-    container.className = 'sd-footer-3d';
-    container.setAttribute('aria-hidden', 'true');
-
-    container.innerHTML = [
-      '<div class="sd-3d-img sd-footer-cross">' +
-        '<img src="' + IMAGES.cross + '" alt="" loading="lazy" width="40" height="40">' +
-      '</div>'
-    ].join('');
-
-    footer.style.position = 'relative';
-    footer.insertBefore(container, footer.firstChild);
+  /* ---------- Footer ---------- */
+  function injectFooter() {
+    var el = document.querySelector('.sd-footer');
+    if (!el || el.querySelector('.sd-footer-3d')) return;
+    var c = document.createElement('div');
+    c.className = 'sd-footer-3d';
+    c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = '<div class="sd-3d-img sd-footer-cross">' + img(IMAGES.cross, 35, 35) + '</div>';
+    el.style.position = 'relative';
+    el.insertBefore(c, el.firstChild);
   }
 
-  /* ---------- Scroll Reveal with IntersectionObserver ---------- */
-  function initScrollReveal() {
+  /* ---------- Scroll Reveal ---------- */
+  function initReveal() {
     if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll('.sd3d-reveal').forEach(function (el) {
-        el.classList.add('sd3d-visible');
-      });
+      document.querySelectorAll('.sd3d-reveal').forEach(function (e) { e.classList.add('sd3d-visible'); });
       return;
     }
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('sd3d-visible');
-          observer.unobserve(entry.target);
-        }
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('sd3d-visible'); obs.unobserve(e.target); }
       });
-    }, {
-      threshold: 0.15,
-      rootMargin: '0px 0px -50px 0px'
-    });
-
-    document.querySelectorAll('.sd3d-reveal').forEach(function (el) {
-      observer.observe(el);
-    });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.sd3d-reveal').forEach(function (e) { obs.observe(e); });
   }
 
-  /* ---------- Initialize Everything ---------- */
+  /* ---------- Init ---------- */
   function init() {
-    injectHero3D();
-    injectServiceCard3D();
-    injectProfile3D();
-    injectChambers3D();
-    injectBooking3D();
-    injectFooter3D();
-    initScrollReveal();
+    injectHero();
+    injectCards();
+    injectProfile();
+    injectChambers();
+    injectBooking();
+    injectFooter();
+    initReveal();
   }
 
-  // Run on DOM ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

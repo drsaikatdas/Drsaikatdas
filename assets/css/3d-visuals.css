@@ -1,19 +1,19 @@
 /* ============================================================
-   Premium 3D Visual System — Simplified & Professional
+   Premium 3D Visual System — Professional & Subtle
    Dr. Saikat Das | Pediatric Healthcare
    ============================================================
-   Clean, lightweight, elegant. No WebGL. No heavy libraries.
-   Just beautiful PNG illustrations with tasteful animations.
+   Clean, lightweight, elegant. Tasteful decorations only.
    ============================================================ */
 
-/* ---------- Base Variables ---------- */
 :root {
-  --sd-3d-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --sd-3d-duration: 0.6s;
-  --sd-3d-float-duration: 6s;
+  --sd-3d-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 /* ---------- Hero 3D Container ---------- */
+.sd-hero {
+  position: relative;
+}
+
 .sd-hero-3d-canvas {
   position: absolute;
   top: 0;
@@ -25,158 +25,110 @@
   overflow: hidden;
 }
 
-/* ---------- 3D Image Elements ---------- */
+/* ---------- 3D Image Base ---------- */
 .sd-3d-img {
   position: absolute;
   pointer-events: none;
   user-select: none;
-  will-change: transform;
-  opacity: 0;
-  animation: sd3d-fadeIn 1s var(--sd-3d-ease) forwards;
 }
 
 .sd-3d-img img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 8px 24px rgba(18, 59, 73, 0.12));
+  filter: drop-shadow(0 4px 16px rgba(18, 59, 73, 0.08));
 }
 
-/* ---------- Fade In Animation ---------- */
-@keyframes sd3d-fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* ---------- Float Animations ---------- */
-@keyframes sd3d-float-slow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(1deg); }
-}
-
-@keyframes sd3d-float-gentle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes sd3d-float-horizontal {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(4px, -4px); }
-}
-
-@keyframes sd3d-pulse-subtle {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.02); }
-}
-
-@keyframes sd3d-heartbeat {
-  0%, 100% { transform: scale(1); }
-  14% { transform: scale(1.03); }
-  28% { transform: scale(1); }
-  42% { transform: scale(1.02); }
-  56% { transform: scale(1); }
-}
-
-@keyframes sd3d-rotate-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Animation Classes */
-.sd3d-float-slow {
-  animation: sd3d-float-slow var(--sd-3d-float-duration) var(--sd-3d-ease) infinite;
-}
-
-.sd3d-float-gentle {
-  animation: sd3d-float-gentle 5s var(--sd-3d-ease) infinite;
-}
-
-.sd3d-float-horizontal {
-  animation: sd3d-float-horizontal 8s var(--sd-3d-ease) infinite;
-}
-
-.sd3d-pulse {
-  animation: sd3d-pulse-subtle 4s var(--sd-3d-ease) infinite;
-}
-
-.sd3d-heartbeat {
-  animation: sd3d-heartbeat 3s var(--sd-3d-ease) infinite;
-}
-
-/* Staggered Delays */
-.sd3d-delay-1 { animation-delay: 0.2s; }
-.sd3d-delay-2 { animation-delay: 0.4s; }
-.sd3d-delay-3 { animation-delay: 0.6s; }
-.sd3d-delay-4 { animation-delay: 0.8s; }
-.sd3d-delay-5 { animation-delay: 1s; }
-
-/* ---------- Hero Section 3D Elements ---------- */
+/* ---------- Hero Element Sizes & Positions ---------- */
 .sd-hero-stethoscope {
-  right: 5%;
-  top: 20%;
-  width: 160px;
+  right: 2%;
+  top: 25%;
+  width: 120px;
+  opacity: 0.7;
   z-index: 1;
 }
 
 .sd-hero-cross {
-  right: 8%;
-  top: 10%;
-  width: 70px;
+  right: 6%;
+  top: 12%;
+  width: 50px;
+  opacity: 0.5;
   z-index: 2;
 }
 
 .sd-hero-heart {
-  right: 15%;
-  bottom: 15%;
-  width: 80px;
+  right: 12%;
+  bottom: 18%;
+  width: 60px;
+  opacity: 0.45;
   z-index: 1;
 }
 
 .sd-hero-sphere-1 {
-  left: 5%;
-  top: 25%;
-  width: 50px;
-  opacity: 0.7;
+  left: 4%;
+  top: 30%;
+  width: 35px;
+  opacity: 0.35;
 }
 
 .sd-hero-sphere-2 {
-  left: 3%;
-  bottom: 30%;
-  width: 40px;
-  opacity: 0.6;
+  left: 2%;
+  bottom: 35%;
+  width: 28px;
+  opacity: 0.3;
 }
 
 .sd-hero-baby-care {
-  left: 2%;
-  bottom: 10%;
-  width: 120px;
+  left: 1%;
+  bottom: 8%;
+  width: 90px;
+  opacity: 0.5;
   z-index: 1;
 }
 
-/* ---------- Service Card 3D Elements ---------- */
+/* ---------- Subtle Float Animations ---------- */
+@keyframes sd3d-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes sd3d-float-alt {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.sd3d-float {
+  animation: sd3d-float 7s var(--sd-3d-ease) infinite;
+}
+
+.sd3d-float-alt {
+  animation: sd3d-float-alt 5s var(--sd-3d-ease) infinite;
+}
+
+/* Delays for natural feel */
+.sd3d-delay-1 { animation-delay: 0s; }
+.sd3d-delay-2 { animation-delay: -2s; }
+.sd3d-delay-3 { animation-delay: -4s; }
+.sd3d-delay-4 { animation-delay: -1s; }
+.sd3d-delay-5 { animation-delay: -3s; }
+
+/* ---------- Service Card 3D ---------- */
 .sd-card-3d-canvas {
   position: absolute;
   top: 50%;
-  right: -15px;
+  right: -10px;
   transform: translateY(-50%);
-  width: 100px;
-  height: 100px;
+  width: 70px;
+  height: 70px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.3;
+  opacity: 0.2;
 }
 
 .sd-card-3d-canvas img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 4px 12px rgba(18, 59, 73, 0.1));
 }
 
 .sd-service-card {
@@ -184,67 +136,10 @@
   overflow: visible;
 }
 
-/* ---------- Scroll Reveal ---------- */
-.sd3d-reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s var(--sd-3d-ease), transform 0.8s var(--sd-3d-ease);
-}
-
-.sd3d-reveal.sd3d-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ---------- Profile Section ---------- */
-.sd-profile-3d {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.sd-profile-cross {
-  right: 5%;
-  top: 15%;
-  width: 60px;
-  opacity: 0.4;
-}
-
-/* ---------- Chambers Section ---------- */
-.sd-chambers-3d {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.sd-chambers-shield {
-  right: 5%;
-  top: 10%;
-  width: 70px;
-  opacity: 0.2;
-}
-
-/* ---------- Booking Section ---------- */
-.sd-booking-3d {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.sd-booking-shield {
-  right: 5%;
-  top: 15%;
-  width: 80px;
-  opacity: 0.15;
-}
-
-/* ---------- Footer 3D ---------- */
+/* ---------- Section 3D Containers ---------- */
+.sd-profile-3d,
+.sd-chambers-3d,
+.sd-booking-3d,
 .sd-footer-3d {
   position: absolute;
   inset: 0;
@@ -253,76 +148,95 @@
   overflow: hidden;
 }
 
-.sd-footer-cross {
-  right: 5%;
-  top: 20%;
-  width: 40px;
+/* Section element sizes */
+.sd-profile-cross {
+  right: 4%;
+  top: 15%;
+  width: 45px;
+  opacity: 0.3;
+}
+
+.sd-chambers-shield {
+  right: 4%;
+  top: 12%;
+  width: 55px;
   opacity: 0.15;
 }
 
-/* ---------- Responsive Design ---------- */
+.sd-booking-shield {
+  right: 4%;
+  top: 15%;
+  width: 65px;
+  opacity: 0.1;
+}
+
+.sd-footer-cross {
+  right: 4%;
+  top: 20%;
+  width: 35px;
+  opacity: 0.1;
+}
+
+/* ---------- Scroll Reveal ---------- */
+.sd3d-reveal {
+  opacity: 0;
+  transition: opacity 1s var(--sd-3d-ease);
+}
+
+.sd3d-reveal.sd3d-visible {
+  opacity: 1;
+}
+
+/* ---------- Responsive ---------- */
 
 /* Tablet */
 @media (max-width: 1024px) {
-  .sd-hero-stethoscope { width: 130px; }
-  .sd-hero-cross { width: 60px; }
-  .sd-hero-heart { width: 70px; }
-  .sd-hero-sphere-1 { width: 40px; }
-  .sd-hero-sphere-2 { width: 30px; }
-  .sd-hero-baby-care { width: 100px; }
-  .sd-card-3d-canvas { width: 80px; height: 80px; }
+  .sd-hero-stethoscope { width: 100px; opacity: 0.6; }
+  .sd-hero-cross { width: 40px; }
+  .sd-hero-heart { width: 50px; }
+  .sd-hero-sphere-1 { width: 28px; }
+  .sd-hero-sphere-2 { width: 22px; }
+  .sd-hero-baby-care { width: 75px; }
+  .sd-card-3d-canvas { width: 60px; height: 60px; opacity: 0.15; }
 }
 
 /* Mobile */
 @media (max-width: 768px) {
-  .sd-hero-stethoscope { width: 100px; right: 2%; }
-  .sd-hero-cross { width: 45px; }
-  .sd-hero-heart { width: 55px; }
-  .sd-hero-sphere-1 { width: 30px; }
+  .sd-hero-stethoscope { width: 80px; right: 1%; opacity: 0.5; }
+  .sd-hero-cross { width: 32px; opacity: 0.4; }
+  .sd-hero-heart { width: 42px; opacity: 0.35; }
+  .sd-hero-sphere-1 { width: 22px; }
   .sd-hero-sphere-2 { display: none; }
-  .sd-hero-baby-care { width: 80px; }
-  .sd-card-3d-canvas { width: 60px; height: 60px; right: -10px; opacity: 0.25; }
-  .sd-profile-cross { width: 45px; opacity: 0.3; }
-  .sd-chambers-shield { width: 50px; opacity: 0.15; }
-  .sd-booking-shield { width: 60px; opacity: 0.1; }
+  .sd-hero-baby-care { width: 60px; opacity: 0.4; }
+  .sd-card-3d-canvas { width: 50px; height: 50px; opacity: 0.12; }
+  .sd-profile-cross { width: 35px; opacity: 0.2; }
+  .sd-chambers-shield { width: 40px; opacity: 0.1; }
+  .sd-booking-shield { width: 50px; opacity: 0.08; }
   .sd-footer-cross { display: none; }
 }
 
-/* Small Mobile */
+/* Small mobile */
 @media (max-width: 430px) {
-  .sd-hero-stethoscope { width: 80px; }
-  .sd-hero-cross { width: 35px; }
-  .sd-hero-heart { width: 45px; }
+  .sd-hero-stethoscope { width: 65px; }
+  .sd-hero-cross { width: 26px; }
+  .sd-hero-heart { width: 35px; }
   .sd-hero-sphere-1 { display: none; }
-  .sd-hero-baby-care { width: 65px; }
-  .sd-card-3d-canvas { width: 50px; height: 50px; }
+  .sd-hero-baby-care { width: 50px; }
+  .sd-card-3d-canvas { width: 40px; height: 40px; opacity: 0.1; }
 }
 
-/* ---------- Accessibility: Reduced Motion ---------- */
+/* ---------- Accessibility ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .sd3d-float-slow,
-  .sd3d-float-gentle,
-  .sd3d-float-horizontal,
-  .sd3d-pulse,
-  .sd3d-heartbeat,
-  .sd3d-rotate-slow {
+  .sd3d-float,
+  .sd3d-float-alt {
     animation: none;
   }
-
   .sd3d-reveal {
     opacity: 1;
-    transform: none;
     transition: none;
-  }
-
-  .sd-3d-img {
-    opacity: 1;
-    animation: none;
-    transform: none;
   }
 }
 
-/* ---------- Print Styles ---------- */
 @media print {
   .sd-hero-3d-canvas,
   .sd-card-3d-canvas,
@@ -332,12 +246,5 @@
   .sd-footer-3d,
   .sd-3d-img {
     display: none !important;
-  }
-}
-
-/* ---------- High Contrast Mode ---------- */
-@media (prefers-contrast: high) {
-  .sd-3d-img img {
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
   }
 }
