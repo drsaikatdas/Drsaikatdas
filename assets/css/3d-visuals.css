@@ -1,12 +1,19 @@
 /* ============================================================
-   Real 3D Scene Styles — Three.js WebGL Integration
-   Dr. Saikat Das | Premium Pediatric Healthcare Website
+   Premium 3D Visual System — Simplified & Professional
+   Dr. Saikat Das | Pediatric Healthcare
    ============================================================
-   Provides canvas containers for Three.js scenes and hides
-   CSS-based floating elements when real 3D is active.
+   Clean, lightweight, elegant. No WebGL. No heavy libraries.
+   Just beautiful PNG illustrations with tasteful animations.
    ============================================================ */
 
-/* ---------- Hero 3D Canvas Container ---------- */
+/* ---------- Base Variables ---------- */
+:root {
+  --sd-3d-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --sd-3d-duration: 0.6s;
+  --sd-3d-float-duration: 6s;
+}
+
+/* ---------- Hero 3D Container ---------- */
 .sd-hero-3d-canvas {
   position: absolute;
   top: 0;
@@ -14,54 +21,162 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
   overflow: hidden;
 }
 
-.sd-hero-3d-canvas canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  pointer-events: auto;
+/* ---------- 3D Image Elements ---------- */
+.sd-3d-img {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  opacity: 0;
+  animation: sd3d-fadeIn 1s var(--sd-3d-ease) forwards;
 }
 
-/* ---------- Hero content sits above 3D canvas ---------- */
-.sd-hero-grid {
-  position: relative;
+.sd-3d-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 24px rgba(18, 59, 73, 0.12));
+}
+
+/* ---------- Fade In Animation ---------- */
+@keyframes sd3d-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- Float Animations ---------- */
+@keyframes sd3d-float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes sd3d-float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes sd3d-float-horizontal {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(4px, -4px); }
+}
+
+@keyframes sd3d-pulse-subtle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes sd3d-heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.03); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.02); }
+  56% { transform: scale(1); }
+}
+
+@keyframes sd3d-rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Animation Classes */
+.sd3d-float-slow {
+  animation: sd3d-float-slow var(--sd-3d-float-duration) var(--sd-3d-ease) infinite;
+}
+
+.sd3d-float-gentle {
+  animation: sd3d-float-gentle 5s var(--sd-3d-ease) infinite;
+}
+
+.sd3d-float-horizontal {
+  animation: sd3d-float-horizontal 8s var(--sd-3d-ease) infinite;
+}
+
+.sd3d-pulse {
+  animation: sd3d-pulse-subtle 4s var(--sd-3d-ease) infinite;
+}
+
+.sd3d-heartbeat {
+  animation: sd3d-heartbeat 3s var(--sd-3d-ease) infinite;
+}
+
+/* Staggered Delays */
+.sd3d-delay-1 { animation-delay: 0.2s; }
+.sd3d-delay-2 { animation-delay: 0.4s; }
+.sd3d-delay-3 { animation-delay: 0.6s; }
+.sd3d-delay-4 { animation-delay: 0.8s; }
+.sd3d-delay-5 { animation-delay: 1s; }
+
+/* ---------- Hero Section 3D Elements ---------- */
+.sd-hero-stethoscope {
+  right: 5%;
+  top: 20%;
+  width: 160px;
+  z-index: 1;
+}
+
+.sd-hero-cross {
+  right: 8%;
+  top: 10%;
+  width: 70px;
   z-index: 2;
 }
 
-.sd-portrait-card {
-  position: relative;
-  z-index: 3;
+.sd-hero-heart {
+  right: 15%;
+  bottom: 15%;
+  width: 80px;
+  z-index: 1;
 }
 
-/* ---------- Hide CSS-based 3D when real 3D is active ---------- */
-.sd-3d-active .sd-hero-3d-composition {
-  display: none !important;
+.sd-hero-sphere-1 {
+  left: 5%;
+  top: 25%;
+  width: 50px;
+  opacity: 0.7;
 }
 
-.sd-3d-active .sd-3d-object {
-  display: none !important;
+.sd-hero-sphere-2 {
+  left: 3%;
+  bottom: 30%;
+  width: 40px;
+  opacity: 0.6;
 }
 
-/* ---------- Service Card 3D Canvas ---------- */
+.sd-hero-baby-care {
+  left: 2%;
+  bottom: 10%;
+  width: 120px;
+  z-index: 1;
+}
+
+/* ---------- Service Card 3D Elements ---------- */
 .sd-card-3d-canvas {
   position: absolute;
-  top: -10px;
-  right: -10px;
-  width: 90px;
-  height: 90px;
+  top: 50%;
+  right: -15px;
+  transform: translateY(-50%);
+  width: 100px;
+  height: 100px;
   pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-  opacity: 0.85;
+  z-index: 0;
+  opacity: 0.3;
 }
 
-.sd-card-3d-canvas canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
+.sd-card-3d-canvas img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(18, 59, 73, 0.1));
 }
 
 .sd-service-card {
@@ -69,50 +184,160 @@
   overflow: visible;
 }
 
-/* ---------- Card service icon sits above 3D canvas ---------- */
-.sd-service-icon {
-  position: relative;
-  z-index: 2;
-  background: var(--sd-bg-white);
-  border-radius: 12px;
-  padding: 4px;
-  box-shadow: 0 2px 8px rgba(18, 59, 73, 0.1);
+/* ---------- Scroll Reveal ---------- */
+.sd3d-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s var(--sd-3d-ease), transform 0.8s var(--sd-3d-ease);
 }
 
-/* ---------- Responsive adjustments ---------- */
-@media (max-width: 767px) {
-  .sd-card-3d-canvas {
-    width: 70px;
-    height: 70px;
-    top: -5px;
-    right: -5px;
-    opacity: 0.75;
-  }
-
-  .sd-hero-3d-canvas {
-    pointer-events: none;
-  }
+.sd3d-reveal.sd3d-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* ---------- Reduced motion — disable floating ---------- */
+/* ---------- Profile Section ---------- */
+.sd-profile-3d {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sd-profile-cross {
+  right: 5%;
+  top: 15%;
+  width: 60px;
+  opacity: 0.4;
+}
+
+/* ---------- Chambers Section ---------- */
+.sd-chambers-3d {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sd-chambers-shield {
+  right: 5%;
+  top: 10%;
+  width: 70px;
+  opacity: 0.2;
+}
+
+/* ---------- Booking Section ---------- */
+.sd-booking-3d {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sd-booking-shield {
+  right: 5%;
+  top: 15%;
+  width: 80px;
+  opacity: 0.15;
+}
+
+/* ---------- Footer 3D ---------- */
+.sd-footer-3d {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sd-footer-cross {
+  right: 5%;
+  top: 20%;
+  width: 40px;
+  opacity: 0.15;
+}
+
+/* ---------- Responsive Design ---------- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .sd-hero-stethoscope { width: 130px; }
+  .sd-hero-cross { width: 60px; }
+  .sd-hero-heart { width: 70px; }
+  .sd-hero-sphere-1 { width: 40px; }
+  .sd-hero-sphere-2 { width: 30px; }
+  .sd-hero-baby-care { width: 100px; }
+  .sd-card-3d-canvas { width: 80px; height: 80px; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sd-hero-stethoscope { width: 100px; right: 2%; }
+  .sd-hero-cross { width: 45px; }
+  .sd-hero-heart { width: 55px; }
+  .sd-hero-sphere-1 { width: 30px; }
+  .sd-hero-sphere-2 { display: none; }
+  .sd-hero-baby-care { width: 80px; }
+  .sd-card-3d-canvas { width: 60px; height: 60px; right: -10px; opacity: 0.25; }
+  .sd-profile-cross { width: 45px; opacity: 0.3; }
+  .sd-chambers-shield { width: 50px; opacity: 0.15; }
+  .sd-booking-shield { width: 60px; opacity: 0.1; }
+  .sd-footer-cross { display: none; }
+}
+
+/* Small Mobile */
+@media (max-width: 430px) {
+  .sd-hero-stethoscope { width: 80px; }
+  .sd-hero-cross { width: 35px; }
+  .sd-hero-heart { width: 45px; }
+  .sd-hero-sphere-1 { display: none; }
+  .sd-hero-baby-care { width: 65px; }
+  .sd-card-3d-canvas { width: 50px; height: 50px; }
+}
+
+/* ---------- Accessibility: Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .sd-card-3d-canvas canvas,
-  .sd-hero-3d-canvas canvas {
-    animation: none !important;
+  .sd3d-float-slow,
+  .sd3d-float-gentle,
+  .sd3d-float-horizontal,
+  .sd3d-pulse,
+  .sd3d-heartbeat,
+  .sd3d-rotate-slow {
+    animation: none;
   }
-}
 
-/* ---------- High contrast mode ---------- */
-@media (prefers-contrast: high) {
-  .sd-card-3d-canvas {
+  .sd3d-reveal {
     opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .sd-3d-img {
+    opacity: 1;
+    animation: none;
+    transform: none;
   }
 }
 
-/* ---------- Print styles — hide 3D ---------- */
+/* ---------- Print Styles ---------- */
 @media print {
   .sd-hero-3d-canvas,
-  .sd-card-3d-canvas {
+  .sd-card-3d-canvas,
+  .sd-profile-3d,
+  .sd-chambers-3d,
+  .sd-booking-3d,
+  .sd-footer-3d,
+  .sd-3d-img {
     display: none !important;
+  }
+}
+
+/* ---------- High Contrast Mode ---------- */
+@media (prefers-contrast: high) {
+  .sd-3d-img img {
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
   }
 }
